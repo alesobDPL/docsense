@@ -108,6 +108,12 @@ test("P11 muestra el extracto y las marcas solo en su página", () => {
   const { container, props, rerender } = openViewer();
   act(() => finishRender());
   expect(screen.getByText(citation.quote)).toBeVisible();
+  const note = screen.getByRole("complementary");
+  expect(note).toHaveTextContent(labels.citadoEn(citation.n));
+  const paper = screen.getByTestId("page").closest(".bg-paper");
+  expect(paper).toBeInTheDocument();
+  expect(paper).not.toContainElement(note);
+  expect(note.nextElementSibling).toBe(paper);
   expect(container.querySelectorAll(".bg-hl")).toHaveLength(2);
   rerender(<PdfViewer {...props} page={4} />);
   expect(screen.getByRole("status", { name: labels.cargando })).toBeVisible();

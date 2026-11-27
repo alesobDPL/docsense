@@ -19,12 +19,13 @@ const citation: Citation = {
 const chipName = textos.chat.ariaCita(citation.n, citation.doc_title, citation.page);
 const doc = { ...citation, pages: 3, chunks: 2, has_file: true };
 const config = { data: { demo: false, max_files: 3 } };
+const documents = { data: [doc], isError: false };
 const collections = { data: [] as Collection[], isLoading: false, isError: false, refetch: vi.fn() };
 const chat = { messages: [] as ChatMessage[], send: vi.fn(), retry: vi.fn(), pending: false, error: null };
 const ingest = vi.fn();
 const useIngest = vi.fn<(name: string) => { mutateAsync: typeof ingest }>(() => ({ mutateAsync: ingest }));
 vi.mock("@/lib/api/hooks", () => ({
-  useConfig: () => config, useCollections: () => collections, useDocs: () => ({ data: [doc] }),
+  useConfig: () => config, useCollections: () => collections, useDocs: () => documents,
   useChat: () => chat, useIngest: (name: string) => useIngest(name),
 }));
 
@@ -93,6 +94,8 @@ beforeEach(() => {
   collections.isLoading = false;
   collections.isError = false;
   config.data.demo = false;
+  documents.data = [doc];
+  documents.isError = false;
   chat.messages = [];
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -187,6 +190,7 @@ test("P9 invita a abrir una cita y las preguntas normales se envían sin identif
 
 test("P18 ofrece las cuatro preguntas de demo con su identificador", () => {
   config.data.demo = true;
+  collections.data = [{ name: collection, docs: 1, chunks: 2 }];
   renderWorkspace();
   for (const { text } of textos.demo.sugeridas) expect(screen.getByRole("button", { name: text })).toBeVisible();
   const second = textos.demo.sugeridas[1];
@@ -204,7 +208,10 @@ test.each([1440, 1024, 390])("abrir y cerrar una cita devuelve el foco al chip a
   const close = await screen.findByRole("button", { name: textos.visor.cerrar });
   expect(currentUrl()).toBe(path + "?doc=" + doc.doc_id + "&page=2&cita=1");
   if (width === 390) expect(screen.getByRole("tab", { name: textos.workspace.fuente })).toHaveAttribute("aria-selected", "true");
-  if (width === 1024) expect(screen.getByRole("dialog", { name: textos.visor.titulo })).toContainElement(close);
+  if (width === 1024) {
+    const sheet = screen.getByRole("dialog", { name: textos.visor.titulo });
+    expect(within(sheet).getAllByRole("button", { name: /^Cerrar/ })).toEqual([close]);
+  }
   close.focus();
   if (width === 390) act(() => router.back());
   else fireEvent.click(close);
@@ -252,7 +259,18 @@ test.each([1024, 390])("elegir un documento y volver a subirlo muestra las fuent
   fireEvent.click(await screen.findByRole("button", { name: textos.visor.volverASubir }));
   await waitFor(() => expect(currentUrl()).toBe(path));
   expect(screen.getByLabelText(textos.subida.elegir)).toBeEnabled();
-  if (width === 390) expect(screen.getByRole("dialog", { name: textos.fuentes.titulo })).toBeVisible();
+  if (width === 390) {
+    const sheet = screen.getByRole("dialog", { name: textos.fuentes.titulo });
+    expect(within(sheet).getAllByRole("button", { name: /^Cerrar/ })).toHaveLength(1);
+  }
+});
+
+test("las fuentes aplican el límite de la configuración antes de iniciar una subida", () => {
+  renderWorkspace();
+  expect(screen.getByText(textos.subida.limite(config.data.max_files))).toBeVisible();
+  upload("uno.pdf", "dos.pdf", "tres.pdf", "cuatro.pdf");
+  expect(screen.getByRole("alert")).toHaveTextContent(textos.subida.limite(config.data.max_files));
+  expect(ingest).not.toHaveBeenCalled();
 });
 
 test("P2 bloquea el chat durante la subida e indexación y muestra el resultado por archivo", async () => {
@@ -281,10 +299,37 @@ test("P2 bloquea el chat durante la subida e indexación y muestra el resultado 
 
 test("el selector permite crear una colección con el nombre codificado", async () => {
   const user = userEvent.setup();
-  renderWorkspace();
+  const view = renderWorkspace();
   await user.click(screen.getByRole("button", { name: textos.header.coleccion + ": " + collection }));
   await user.click(screen.getByRole("menuitem", { name: textos.header.nuevaColeccion }));
   await user.type(screen.getByRole("textbox", { name: textos.header.nombreColeccion }), " Guías ");
   await user.click(screen.getByRole("button", { name: textos.header.crearColeccion }));
   expect(router.push).toHaveBeenCalledWith("/c/Gu%C3%ADas");
+  documents.data = [];
+  view.rerender(<Workspace coleccion="Guías" />);
+  expect(screen.getByText(textos.workspace.invitarASubir)).toBeVisible();
+  expect(screen.getByLabelText(textos.subida.elegir)).toBeEnabled();
+  upload("primero.pdf");
+  await screen.findByText(textos.subida.archivoListo);
+  expect(useIngest).toHaveBeenCalledWith("Guías");
+  expect(ingest).toHaveBeenCalledOnce();
+});
+
+test.each([
+  { names: ["Guías y actas", "Otra"], href: "/c/Gu%C3%ADas%20y%20actas" },
+  { names: [], href: "/" },
+])("una colección desconocida en demo ofrece un enlace a $href al terminar la carga", ({ names, href }) => {
+  config.data.demo = true;
+  collections.isLoading = true;
+  documents.isError = true;
+  const view = renderWorkspace();
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: textos.workspace.volverAlInicio })).not.toBeInTheDocument();
+  collections.data = names.map((name) => ({ name, docs: 1, chunks: 2 }));
+  collections.isLoading = false;
+  view.rerender(<Workspace coleccion={collection} />);
+  expect(screen.getByRole("alert")).toHaveTextContent(textos.workspace.coleccionInexistente);
+  const link = names.length ? textos.workspace.abrirColeccion(names[0]) : textos.workspace.volverAlInicio;
+  expect(screen.getByRole("link", { name: link })).toHaveAttribute("href", href);
+  expect(screen.queryByRole("textbox", { name: textos.chat.pregunta })).not.toBeInTheDocument();
 });

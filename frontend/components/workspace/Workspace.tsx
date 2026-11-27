@@ -2,6 +2,7 @@
 
 import { PanelLeft } from "lucide-react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChatThread } from "@/components/chat/ChatThread";
 import { Composer } from "@/components/chat/Composer";
@@ -47,9 +48,25 @@ export function Workspace({ coleccion }: { coleccion: string }) {
     }
   }, [url.doc]);
 
+  const loading = <Skeleton className="min-h-48 w-full" />;
+  if (collections.isLoading) return loading;
+  if (demo && collections.data && !collections.isError &&
+      !collections.data.some(({ name }) => name === coleccion)) {
+    const first = collections.data[0];
+    return (
+      <main className="flex min-h-dvh flex-col items-center justify-center gap-2 bg-bg px-4 text-center text-ink">
+        <p role="alert" className="text-title font-semibold">{textos.workspace.coleccionInexistente}</p>
+        <Link href={first ? "/c/" + encodeURIComponent(first.name) : "/"}
+          className="inline-flex min-h-11 min-w-11 max-w-full items-center break-all rounded-control px-3 underline focus-visible:ring-2 focus-visible:ring-focus">
+          {first ? textos.workspace.abrirColeccion(first.name) : textos.workspace.volverAlInicio}
+        </Link>
+      </main>
+    );
+  }
+
   const failed = [config, collections, documents].find((query) => query.isError);
   if (failed) return <ErrorBanner message={textos.errores.imprevisto} onRetry={() => void failed.refetch()} />;
-  if (!config.data || !documents.data || !collections.data) return <Skeleton className="min-h-48 w-full" />;
+  if (!config.data || !documents.data || !collections.data) return loading;
 
   const matchesCitation = (citation: { doc_id: string; n: number }) =>
     citation.doc_id === url.doc && citation.n === url.cita;
@@ -70,7 +87,7 @@ export function Workspace({ coleccion }: { coleccion: string }) {
   );
   const sources = (
     <div className="min-h-0 min-w-0 overflow-y-auto bg-side [&>aside]:min-h-full">
-      <SourcesSidebar docs={docs} openDocId={url.doc} uploads={uploads} demo={demo} onUpload={upload}
+      <SourcesSidebar docs={docs} openDocId={url.doc} uploads={uploads} demo={demo} maxFiles={config.data.max_files} onUpload={upload}
         onOpenDoc={(id) => {
           chip.current = null;
           setSourcesOpen(false);
@@ -82,6 +99,9 @@ export function Workspace({ coleccion }: { coleccion: string }) {
     textos.chat.preguntasDesdeTitulos(docs.map((item) => item.doc_title)).map((text) => ({ text }));
   const conversation = (
     <section aria-label={textos.workspace.chat} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-surface">
+      {!demo && docs.length === 0 && pending === 0 && (
+        <p className="px-5 pt-3 text-ui text-ink-2">{textos.workspace.invitarASubir}</p>
+      )}
       <ChatThread messages={chat.messages} pending={chat.pending} docsCount={docs.length} error={chat.error}
         demo={demo} activeCite={url.cita} onRetry={chat.retry}
         onCite={(citation, element) => {
@@ -135,10 +155,10 @@ export function Workspace({ coleccion }: { coleccion: string }) {
             {conversation}
             {viewport === "escritorio" ? viewer : (
               <Sheet open={Boolean(viewer)} onOpenChange={(open) => { if (!open) url.close(); }}>
-                <SheetContent side="right" aria-describedby={undefined}
+                <SheetContent side="right" hideClose aria-describedby={undefined}
                   onEscapeKeyDown={(event) => event.stopPropagation()}
                   onCloseAutoFocus={(event) => event.preventDefault()}
-                  className="flex flex-col px-0 pb-0 [&>section]:flex-1">
+                  className="flex flex-col p-0 [&>section]:flex-1">
                   <SheetTitle className="sr-only">{textos.visor.titulo}</SheetTitle>
                   {viewer}
                 </SheetContent>

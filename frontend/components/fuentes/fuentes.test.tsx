@@ -76,6 +76,21 @@ test("P1 muestra el estado vacío con la subida disponible", () => {
   expect(screen.getByLabelText(textos.subida.elegir)).toBeEnabled();
 });
 
+test.each([{ maxFiles: undefined, limit: 5 }, { maxFiles: 2, limit: 2 }])(
+  "las fuentes aceptan hasta $limit PDFs y rechazan el siguiente", async ({ maxFiles, limit }) => {
+    const user = userEvent.setup();
+    const onUpload = vi.fn();
+    render(<SourcesSidebar {...sidebarProps} maxFiles={maxFiles} onUpload={onUpload} />);
+    const input = screen.getByLabelText(textos.subida.elegir);
+    await user.upload(input, pdfs.slice(0, limit));
+    await user.upload(input, pdfs.slice(0, limit + 1));
+    expect(onUpload).toHaveBeenCalledExactlyOnceWith(pdfs.slice(0, limit));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      maxFiles === undefined ? textos.errores.too_many_files : textos.subida.limite(limit),
+    );
+  },
+);
+
 test("P2 muestra el progreso y los estados de cada archivo", () => {
   render(<SourcesSidebar {...sidebarProps} uploads={[
     { name: "en-subida.pdf", status: "subiendo", pct: 40 },

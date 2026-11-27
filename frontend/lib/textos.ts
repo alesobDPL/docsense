@@ -33,6 +33,10 @@ export const textos = {
     mostrarFuentes: "Mostrar fuentes",
     ocultarFuentes: "Ocultar fuentes",
     coleccionInicial: "Mis documentos",
+    invitarASubir: "Sube tu primer PDF a esta colección para empezar a hacer preguntas.",
+    coleccionInexistente: "Esta colección no existe",
+    abrirColeccion: (name: string) => `Abrir ${name}`,
+    volverAlInicio: "Volver al inicio",
   },
   fuentes: {
     titulo: "Fuentes",

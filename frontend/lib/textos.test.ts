@@ -20,6 +20,13 @@ test("la nota y el error de la demo explican cómo usar los PDFs propios", () =>
   expect(textos.demo.subidaDeshabilitada).toContain("clona el repositorio y usa tu propia clave");
 });
 
+test("la colección vacía invita a subir PDFs y la inexistente indica cómo volver", () => {
+  expect(textos.workspace.invitarASubir).toContain("Sube tu primer PDF");
+  expect(textos.workspace.coleccionInexistente).toBe("Esta colección no existe");
+  expect(textos.workspace.abrirColeccion("Guías")).toBe("Abrir Guías");
+  expect(textos.workspace.volverAlInicio).toBe("Volver al inicio");
+});
+
 test("los estados indican cuántos documentos se procesan", () => {
   expect(textos.subida.indexando(3)).toBe("Indexando 3 documentos…");
   expect(textos.chat.buscando(3)).toBe("Buscando en 3 documentos…");

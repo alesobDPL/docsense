@@ -13,6 +13,7 @@ type SourcesSidebarProps = {
   openDocId?: string;
   uploads: UploadItem[];
   demo: boolean;
+  maxFiles?: number;
   onUpload: (files: File[]) => void;
   onOpenDoc: (docId: string) => void;
 };
@@ -46,7 +47,9 @@ function UploadStatus({ upload }: { upload: UploadItem }) {
   }
 }
 
-export function SourcesSidebar({ docs, openDocId, uploads, demo, onUpload, onOpenDoc }: SourcesSidebarProps) {
+export function SourcesSidebar({
+  docs, openDocId, uploads, demo, maxFiles = MAX_UPLOAD_FILES, onUpload, onOpenDoc,
+}: SourcesSidebarProps) {
   const titleId = useId();
   const [rejection, setRejection] = useState<string>();
 
@@ -93,7 +96,7 @@ export function SourcesSidebar({ docs, openDocId, uploads, demo, onUpload, onOpe
       <div className="mt-auto space-y-2">
         <UploadDropzone
           disabled={demo}
-          maxFiles={MAX_UPLOAD_FILES}
+          maxFiles={maxFiles}
           onFiles={(files) => {
             setRejection(undefined);
             onUpload(files);
@@ -103,7 +106,10 @@ export function SourcesSidebar({ docs, openDocId, uploads, demo, onUpload, onOpe
         {demo ? (
           <p className="text-xs text-ink-2">{textos.demo.subidaDeshabilitada}</p>
         ) : rejection && (
-          <p role="alert" className="text-xs text-danger">{errorMessage(rejection)}</p>
+          <p role="alert" className="text-xs text-danger">
+            {rejection === "too_many_files" && maxFiles !== MAX_UPLOAD_FILES
+              ? textos.subida.limite(maxFiles) : errorMessage(rejection)}
+          </p>
         )}
       </div>
     </aside>
