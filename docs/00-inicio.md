@@ -6,11 +6,11 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 
 - **Fase:** implementación
 - **Funcionalidad activa:** F1 · espacio de trabajo con citas navegables (spec: [Aprobado 2026-11-26](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) · plan: [Aprobado 2026-11-27](superpowers/plans/2026-11-26-f1-interfaz-citas.md) · rama: `feat/interfaz-citas`)
-- **Lote en curso:** lote 3 (visor de PDF y demo): E10 integrado; E9 y E11 pausados por cuota de Codex; lotes 0, 1 y 2 integrados.
-- **Último avance:** E10 (modo demo del backend) aceptado e integrado en `feat/interfaz-citas`; las 90 pruebas del backend pasan.
-- **Bloqueos:** E9 y E11 esperan cuota de Codex.
-- **Siguiente paso:** relanzar E9 y E11 cuando el propietario lo indique; luego recoger y auditar (uno a la vez).
-- **Última bitácora:** lote 2 integrado (2026-11-27, privada).
+- **Lote en curso:** lote 4 (páginas y Docker) por redactar; lotes 0, 1, 2 y 3 integrados.
+- **Último avance:** E9 (visor de PDF) y E11 (contenido de la demo) integrados en `feat/interfaz-citas`; pruebas del conjunto OK (backend, frontend, lint, tipos y build). Los PDF de la demo se tratan como binarios.
+- **Bloqueos:** ninguno.
+- **Siguiente paso:** redactar los encargos del lote 4 (T4.1 páginas y Docker, T4.2 limpieza de `FORCE_CITATIONS`); luego el lote 5 (Playwright).
+- **Última bitácora:** lote 3 integrado (2026-11-27, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
@@ -22,9 +22,9 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E6 · cliente de la API y hooks | 2 | integrado | ninguno |
 | E7 · barra superior y fuentes | 2 | integrado | ninguno |
 | E8 · chat con citas | 2 | integrado | ninguno |
-| E9 · visor de PDF | 3 | pausado por cuota | relanzar cuando haya cuota |
+| E9 · visor de PDF | 3 | integrado | ninguno |
 | E10 · modo demo en el backend | 3 | integrado | ninguno |
-| E11 · contenido de la demo | 3 | pausado por cuota | relanzar cuando haya cuota |
+| E11 · contenido de la demo | 3 | integrado | ninguno |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
