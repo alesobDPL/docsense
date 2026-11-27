@@ -1,87 +1,110 @@
+import logging
 import uuid
 from io import BytesIO
 
-from fastapi import APIRouter, Form, HTTPException, UploadFile
+import pdfplumber
+from fastapi import APIRouter, Form, UploadFile
+from fastapi.exceptions import RequestValidationError
+from fastapi.routing import APIRoute
+from pdfminer.psparser import PSException
+from starlette.exceptions import HTTPException
 
 from backend.core.llm import embed, require_api_key
 from backend.core.pdf import chunk_text
 from backend.core.vectorstore import upsert_chunks
 from backend.errores import ApiError
-from backend.storage import _chunk_id, _sha1_hex, normalize_title
+from backend.schemas import IngestResponse
+from backend.settings import get_settings
+from backend.storage import _chunk_id, _sha1_hex, normalize_title, save_pdf
 
 
-router = APIRouter()
+logger = logging.getLogger(__name__)
+
+
+class _IngestRoute(APIRoute):
+    def get_route_handler(self):
+        handler = super().get_route_handler()
+
+        async def handle(request):
+            try:
+                return await handler(request)
+            except ApiError:
+                raise
+            except RequestValidationError as error:
+                raise ApiError(422, "invalid_form", "Completa la colección y adjunta los PDFs.") from error
+            except HTTPException as error:
+                raise ApiError(error.status_code, "invalid_form", "No se pudo leer el formulario de subida.") from error
+            except Exception as error:
+                logger.exception("Falló la indexación.")
+                raise ApiError(500, "indexing_failed", "Falló la indexación del PDF.") from error
+
+        return handle
+
+
+router = APIRouter(route_class=_IngestRoute)
+
+
+def _extract_chunks(data: bytes):
+    with pdfplumber.open(BytesIO(data)) as pdf:
+        for page_idx, page in enumerate(pdf.pages, start=1):
+            text = page.extract_text()
+            if text and text.strip():
+                for chunk_idx, chunk in enumerate(chunk_text(text)):
+                    yield page_idx, chunk_idx, chunk
 
 
 @router.post("/ingest")
-async def ingest(collection: str = Form(...), files: list[UploadFile] = []):
+async def ingest(collection: str = Form(""), files: list[UploadFile] | None = None) -> IngestResponse:
     if not collection:
-        raise HTTPException(
-            status_code=400, detail="El campo 'collection' es obligatorio."
-        )
+        raise ApiError(400, "missing_collection", "El campo de colección es obligatorio.")
     if not files:
-        raise HTTPException(status_code=400, detail="Debes subir al menos 1 PDF.")
-    files = files[:5]
+        raise ApiError(400, "missing_files", "Debes subir al menos un PDF.")
+    max_files = get_settings().max_files
+    if len(files) > max_files:
+        raise ApiError(400, "too_many_files", f"Puedes subir hasta {max_files} PDFs.")
 
+    require_api_key()
     chunks, metas, ids = [], [], []
-    try:
-        for f in files:
-            name = normalize_title(f.filename or f"doc-{uuid.uuid4()}.pdf")
-            if not name.lower().endswith(".pdf"):
-                raise HTTPException(status_code=400, detail=f"'{name}' no es un PDF.")
+    documents = {}
+    for file in files:
+        name = normalize_title(file.filename or f"doc-{uuid.uuid4()}.pdf")
+        if not name.lower().endswith(".pdf"):
+            raise ApiError(400, "not_pdf", f"El archivo '{name}' no es un PDF.")
+        data = await file.read()
+        if not data:
+            raise ApiError(400, "empty_file", f"El archivo '{name}' está vacío.")
+        if not data.startswith(b"%PDF"):
+            raise ApiError(400, "not_pdf", f"El archivo '{name}' no es un PDF.")
 
-            # leer el archivo COMPLETO en memoria
-            data = await f.read()
-            if not data:
-                raise HTTPException(status_code=400, detail=f"'{name}' está vacío.")
+        doc_id = _sha1_hex(data)
+        if doc_id in documents:
+            continue
+        title = name[:-4].rstrip()
+        try:
+            extracted = list(_extract_chunks(data))
+        except PSException as error:
+            raise ApiError(400, "not_pdf", f"No se pudo leer el PDF '{name}'.") from error
+        if not extracted:
+            raise ApiError(400, "no_text", f"El PDF '{name}' no contiene texto extraíble.")
 
-            # === NUEVO: hash estable del PDF (namespace del doc) ===
-            doc_hash = _sha1_hex(data, n=16)
+        documents[doc_id] = (title, data)
+        for page_idx, chunk_idx, chunk in extracted:
+            chunks.append(chunk)
+            metas.append({
+                "doc_title": title,
+                "page": page_idx,
+                "chunk_index": chunk_idx,
+                "doc_id": doc_id,
+            })
+            ids.append(_chunk_id(doc_id, page_idx, chunk_idx, chunk))
 
-            # abrir en memoria (sin usar /tmp)
-            buf = BytesIO(data)
-
-            # --- extracción y chunking por página ---
-            import pdfplumber
-
-            total_before = len(chunks)
-
-            with pdfplumber.open(buf) as pdf:
-                for page_idx, page in enumerate(pdf.pages, start=1):
-                    text = page.extract_text() or ""
-                    # Puedes limpiar texto aquí para estabilidad del hash (opcional):
-                    # text = re.sub(r"-\n", "", text)  # juntar guiones de corte de línea
-                    for c_idx, ch in enumerate(chunk_text(text)):
-                        chunks.append(ch)
-                        metas.append(
-                            {
-                                "doc_title": name,
-                                "page": page_idx,
-                                "chunk_index": c_idx,
-                                "doc_id": doc_hash,  # <-- NUEVO: útil para filtros
-                            }
-                        )
-                        # === NUEVO: ID que no colisiona al re-ingestar ===
-                        ids.append(_chunk_id(doc_hash, page_idx, c_idx, ch))
-
-            if len(chunks) == total_before:
-                # No salió texto: probablemente escaneado
-                raise HTTPException(
-                    status_code=400,
-                    detail=f"'{name}' no contiene texto extraíble (¿PDF escaneado?).",
-                )
-
-        # Embeddings + upsert (tu driver Chroma ya hace upsert o delete+add)
-        require_api_key()
-        upsert_chunks(collection, chunks, metas, ids, embed_fn=lambda xs: embed(xs))
-        titles = sorted({m["doc_title"] for m in metas})
-        return {"ok": True, "chunks": len(chunks), "docs": titles}
-
-    except (ApiError, HTTPException):
-        raise
-    except Exception as e:
-        print("[/ingest] ERROR:", repr(e))
-        raise HTTPException(
-            status_code=500,
-            detail="Falló la indexación. Revisa la consola del backend para el error exacto.",
-        )
+    upsert_chunks(collection, chunks, metas, ids, embed_fn=embed)
+    doc_ids = sorted(documents, key=lambda doc_id: documents[doc_id][0])
+    for doc_id in doc_ids:
+        save_pdf(collection, doc_id, documents[doc_id][1])
+    return IngestResponse(
+        ok=True,
+        chunks=len(chunks),
+        docs=[documents[doc_id][0] for doc_id in doc_ids],
+        doc_ids=doc_ids,
+    )
