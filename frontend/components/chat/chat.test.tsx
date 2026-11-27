@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import * as api from "@/lib/api/client";
 import type { ApiError } from "@/lib/api/errores";
 import type { ChatMessage, ChatResponse, Citation } from "@/lib/api/types";
 import { textos } from "@/lib/textos";
@@ -225,6 +226,20 @@ test.each([
   expect(alert).not.toHaveTextContent(code);
   await userEvent.click(within(alert).getByRole("button", { name: textos.app.reintentar }));
   expect(onRetry).toHaveBeenCalledOnce();
+});
+
+test.each([
+  ["codigo_que_no_existe", textos.errores.imprevisto],
+  ["toString", textos.errores.imprevisto],
+  ["no_text", textos.errores.no_text],
+])("el banner muestra el texto del cliente para %s", (code, message) => {
+  const lookup = vi.spyOn(api, "mensajeDeError");
+  onTestFinished(() => lookup.mockRestore());
+  const error: ApiError = { name: "ApiError", status: 400, code, message: "Detalle interno" };
+  render(<ChatThread {...threadProps} error={error} />);
+
+  expect(within(screen.getByRole("alert")).getByText(message, { exact: true })).toBeVisible();
+  expect(lookup).toHaveBeenCalledWith(code);
 });
 
 test("La pregunta libre en demo muestra el aviso aun si hay una pregunta más reciente", () => {
