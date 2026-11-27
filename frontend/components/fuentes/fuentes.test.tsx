@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
+import * as api from "@/lib/api/client";
 import { textos } from "@/lib/textos";
 import { SourcesSidebar } from "./SourcesSidebar";
 import { UploadDropzone } from "./UploadDropzone";
@@ -120,6 +121,21 @@ test.each([
   const item = within(screen.getByRole("listitem"));
   expect(item.getByText("informe.pdf")).toBeInTheDocument();
   expect(item.getByRole("alert")).toHaveTextContent(message);
+});
+
+test.each([
+  ["codigo_que_no_existe", textos.errores.imprevisto],
+  ["toString", textos.errores.imprevisto],
+  ["no_text", textos.errores.no_text],
+])("el archivo muestra el texto del cliente para %s", (errorCode, message) => {
+  const lookup = vi.spyOn(api, "mensajeDeError");
+  onTestFinished(() => lookup.mockRestore());
+  render(<SourcesSidebar {...sidebarProps} uploads={[
+    { name: "informe.pdf", status: "error", pct: 0, errorCode },
+  ]} />);
+
+  expect(screen.getByRole("alert").textContent).toBe(message);
+  expect(lookup).toHaveBeenCalledWith(errorCode);
 });
 
 test("P3 muestra el rechazo de la zona de subida hasta que se elige un PDF válido", async () => {

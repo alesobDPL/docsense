@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { EmptyState } from "@/components/comun/EmptyState";
 import { ErrorBanner } from "@/components/comun/ErrorBanner";
 import { Skeleton } from "@/components/comun/Skeleton";
+import { mensajeDeError } from "@/lib/api/client";
 import type { ApiError } from "@/lib/api/errores";
 import type { ChatMessage, Citation } from "@/lib/api/types";
 import { textos } from "@/lib/textos";
@@ -38,11 +39,7 @@ export function ChatThread({
     previousLastId.current = lastId;
   }, [lastId]);
 
-  const errorMessage = error && (
-    Object.hasOwn(textos.errores, error.code)
-      ? textos.errores[error.code as keyof typeof textos.errores]
-      : textos.errores.imprevisto
-  );
+  const errorMessage = error && mensajeDeError(error.code);
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-surface">
