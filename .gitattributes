@@ -1,0 +1,2 @@
+# Los PDF de la demo se identifican por el hash de sus bytes: no se convierten los saltos de línea.
+*.pdf binary
