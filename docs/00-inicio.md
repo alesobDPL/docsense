@@ -2,18 +2,20 @@
 
 Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, comparaciones y clasificación por temas.
 
-## Estado actual · actualizado 2026-11-25
+## Estado actual · actualizado 2026-11-27
 
-- **Fase:** descubrimiento
-- **Funcionalidad activa:** ninguna (spec: — · plan: — · rama: —)
-- **Lote en curso:** —
-- **Último avance:** MVP adoptado (F0 en `main`): arquitectura y deuda técnica documentadas en [arquitectura/](arquitectura/README.md), pruebas 5/5 con `FAKE_LLM=1`. [Hoja de ruta](hoja-de-ruta.md) **Propuesta**.
+- **Fase:** implementación
+- **Funcionalidad activa:** F1 · espacio de trabajo con citas navegables (spec: [Aprobado 2026-11-26](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) · plan: [Aprobado 2026-11-27](superpowers/plans/2026-11-26-f1-interfaz-citas.md) · rama: `feat/interfaz-citas`)
+- **Lote en curso:** 0 (contratos compartidos), de 6.
+- **Último avance:** spec y plan de F1 aprobados; encargos del lote 0 redactados y listos.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** aprobar la hoja de ruta y hacer el brainstorming de F1/F2 (nueva UI/UX y funcionalidad destacada) → subagente Opus.
-- **Última bitácora:** adopción (2026-11-25, privada).
+- **Siguiente paso:** lanzar lote 0 (E1 y E2 en paralelo) → Sonnet.
+- **Última bitácora:** diseño y plan de F1 (2026-11-27, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
+| E1 · contratos del backend | 0 | listo | lanzar |
+| E2 · esqueleto del frontend | 0 | listo | lanzar |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).

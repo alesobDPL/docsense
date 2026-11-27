@@ -1,0 +1,145 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>docsense · boceto workspace-claro</title></head><body style="margin:0;padding:24px;background:#888">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+.ds{--bg:#FAFAF9;--surface:#FFFFFF;--side:#F5F5F4;--line:#E7E5E4;--line2:#D6D3D1;--ink:#1C1917;--ink2:#44403C;--muted:#78716C;--hl:#FDE68A;--hl-soft:#FEF3C7;--hl-ink:#92400E;--focus:#2563EB;
+  font-family:Geist,Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(28,25,23,.04),0 12px 32px -12px rgba(28,25,23,.18);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.ds svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ds .top{height:52px;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ds .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.02em}
+.ds .logo i{width:22px;height:22px;border-radius:6px;background:var(--ink);display:grid;place-items:center}
+.ds .logo i b{width:8px;height:8px;border-radius:2px;background:var(--hl)}
+.ds .sel{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink2);font-weight:500}
+.ds .tabs{display:flex;gap:2px;padding:3px;background:var(--side);border-radius:9px;margin-left:8px}
+.ds .tab{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:7px;color:var(--muted);font-weight:500}
+.ds .tab.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.ds .badge{margin-left:auto;font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--hl-soft);color:var(--hl-ink);border:1px solid #FCD34D}
+.ds .body{display:grid;grid-template-columns:212px minmax(0,1fr) 380px;height:600px}
+.ds .side{background:var(--side);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.ds .cap{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:4px 8px 6px;display:flex;justify-content:space-between}
+.ds .doc{display:flex;gap:9px;align-items:flex-start;padding:8px;border-radius:8px;color:var(--ink2)}
+.ds .doc.on{background:var(--surface);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+.ds .doc small{display:block;color:var(--muted);font-size:11.5px}
+.ds .doc .t{font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.ds .up{margin-top:auto;border:1px dashed var(--line2);border-radius:10px;padding:12px;text-align:center;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ds .chat{display:flex;flex-direction:column;background:var(--surface);min-width:0}
+.ds .thread{flex:1;padding:24px 28px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.ds .me{align-self:flex-end;background:var(--ink);color:#FAFAF9;padding:9px 14px;border-radius:14px 14px 4px 14px;max-width:78%}
+.ds .ans{max-width:94%;color:var(--ink2);font-size:13.5px;line-height:1.65}
+.ds .ans p{margin:0 0 8px}
+.ds .ans b{color:var(--ink);font-weight:600}
+.ds .c{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin:0 1px;border-radius:5px;font:500 11px 'Geist Mono',monospace;background:var(--side);color:var(--ink2);border:1px solid var(--line);vertical-align:1px;cursor:pointer}
+.ds .c.on{background:var(--hl);border-color:#F59E0B;color:var(--hl-ink)}
+.ds .srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.ds .src{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;color:var(--muted);cursor:pointer}
+.ds .src.on{border-color:#F59E0B;background:var(--hl-soft);box-shadow:0 0 0 3px rgba(252,211,77,.35)}
+.ds .src .h{display:flex;gap:6px;align-items:center;color:var(--ink);font-weight:500;margin-bottom:3px}
+.ds .src .q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:Newsreader,Georgia,serif;font-size:12.5px;color:var(--ink2)}
+.ds .meta{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-top:2px}
+.ds .meta span{display:flex;align-items:center;gap:5px}
+.ds .dot{width:7px;height:7px;border-radius:50%;background:#16A34A}
+.ds .composer{padding:12px 20px 18px}
+.ds .chips{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.ds .chip{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:var(--surface)}
+.ds .box{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:12px;padding:10px 10px 10px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.ds .box span{flex:1;color:var(--muted)}
+.ds .send{width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.ds .viewer{background:#EFEDEA;border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.ds .vbar{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--surface);border-bottom:1px solid var(--line);font-size:12.5px}
+.ds .vbar .n{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds .pg{margin-left:auto;display:flex;align-items:center;gap:4px;color:var(--muted);font-family:'Geist Mono',monospace;font-size:11.5px}
+.ds .ib{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:var(--ink2)}
+.ds .ib:hover{background:var(--side)}
+.ds .paper-wrap{flex:1;padding:18px 22px;overflow:hidden}
+.ds .paper{background:#fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px -8px rgba(0,0,0,.12);padding:26px 26px;font-family:Newsreader,Georgia,serif;color:#292524;font-size:12px;line-height:1.6;height:100%;position:relative}
+.ds .paper h4{font-family:Newsreader,Georgia,serif;font-size:15px;font-weight:600;margin:0 0 4px;color:#1C1917}
+.ds .paper .sec{font-family:Geist,sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#A8A29E;margin-bottom:12px}
+.ds .paper p{margin:0 0 9px}
+.ds mark{background:var(--hl);color:inherit;padding:1px 0;box-shadow:-3px 0 0 var(--hl),3px 0 0 var(--hl);border-radius:2px}
+.ds .pin{position:absolute;left:-11px;top:118px;font:600 10px 'Geist Mono',monospace;background:#F59E0B;color:#fff;border-radius:5px;padding:2px 5px}
+.ds .pfoot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:11px 'Geist Mono',monospace;color:#A8A29E}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+</svg>
+
+<h2>Espacio de trabajo · boceto en alta fidelidad</h2>
+<p class="subtitle">Una sola dirección, hecha en serio: interfaz en Geist (sans), contenido de los PDFs en Newsreader (serif) para distinguir la app de la fuente, neutros cálidos y un único acento: el amarillo del marcador, que es el corazón de la funcionalidad de citas. La cita <b>2</b> está activa: su tarjeta, su marcador en el texto y el pasaje en el PDF se iluminan juntos.</p>
+
+<div class="ds">
+  <div class="top">
+    <div class="logo"><i><b></b></i>docsense</div>
+    <div class="sel"><svg><use href="#i-layers"/></svg>Contratos y políticas<svg><use href="#i-down"/></svg></div>
+    <div class="tabs">
+      <div class="tab on"><svg><use href="#i-chat"/></svg>Chat</div>
+      <div class="tab"><svg><use href="#i-chart"/></svg>Análisis</div>
+    </div>
+    <div class="badge">Modo demo · sin costo</div>
+  </div>
+
+  <div class="body">
+    <aside class="side">
+      <div class="cap">Documentos <span>3 / 5</span></div>
+      <div class="doc"><svg><use href="#i-file"/></svg><div><div class="t">Informe anual 2025.pdf</div><small>42 págs · 118 fragmentos</small></div></div>
+      <div class="doc on"><svg><use href="#i-file"/></svg><div><div class="t">Política de datos.pdf</div><small>18 págs · 46 fragmentos</small></div></div>
+      <div class="doc"><svg><use href="#i-file"/></svg><div><div class="t">Manual de operación.pdf</div><small>27 págs · 71 fragmentos</small></div></div>
+      <div class="up"><svg><use href="#i-upload"/></svg><b style="color:var(--ink2);font-weight:500">Subir PDFs</b>Arrastra aquí · hasta 5</div>
+    </aside>
+
+    <section class="chat">
+      <div class="thread">
+        <div class="me">¿De qué tratan estos documentos?</div>
+        <div class="ans" style="opacity:.75"><p>La colección cubre tres frentes: <b>tratamiento de datos personales</b> (política), <b>resultados y métricas de 2025</b> (informe) y <b>procedimientos internos</b> (manual). Comparten sobre todo el tema de retención y seguridad <span class="c">1</span> <span class="c">2</span>.</p></div>
+        <div class="me">¿Cuánto tiempo se guardan los datos personales y qué pasa después?</div>
+        <div class="ans">
+          <p>Los datos personales se conservan durante <b>24 meses</b> desde la última interacción <span class="c">1</span>. Al cumplirse ese plazo <b>se anonimizan</b> y solo se mantienen métricas agregadas <span class="c on">2</span>.</p>
+          <p>El informe anual agrega que en 2025 se purgaron 1,2 millones de registros con este procedimiento <span class="c">3</span>.</p>
+          <div class="srcs">
+            <div class="src"><div class="h"><span class="c">1</span>Política · p. 6</div><div class="q">"…el plazo de conservación será de veinticuatro meses contados desde…"</div></div>
+            <div class="src on"><div class="h"><span class="c on">2</span>Política · p. 7</div><div class="q">"…los registros serán anonimizados de forma irreversible y…"</div></div>
+            <div class="src"><div class="h"><span class="c">3</span>Informe · p. 31</div><div class="q">"…durante el ejercicio se eliminaron 1,2 millones de registros…"</div></div>
+          </div>
+          <div class="meta"><span><i class="dot"></i>Respaldo alto</span><span>3 fuentes · 2 documentos</span><span>1,4 s</span></div>
+        </div>
+      </div>
+      <div class="composer">
+        <div class="chips"><span class="chip">Resume la política</span><span class="chip">Compara los 3 documentos</span><span class="chip">¿Qué temas comparten?</span></div>
+        <div class="box"><span>Pregunta sobre tus documentos…</span><div class="send"><svg><use href="#i-up"/></svg></div></div>
+      </div>
+    </section>
+
+    <aside class="viewer">
+      <div class="vbar">
+        <svg style="color:var(--muted)"><use href="#i-file"/></svg><span class="n">Política de datos.pdf</span>
+        <div class="pg"><span class="ib"><svg><use href="#i-left"/></svg></span>7 / 18<span class="ib"><svg><use href="#i-right"/></svg></span><span class="ib"><svg><use href="#i-minus"/></svg></span><span class="ib"><svg><use href="#i-plus"/></svg></span><span class="ib"><svg><use href="#i-x"/></svg></span></div>
+      </div>
+      <div class="paper-wrap">
+        <div class="paper">
+          <div class="sec">Sección 4 · Conservación</div>
+          <h4>4.2 Plazo y destino de los registros</h4>
+          <p>La organización tratará los datos personales únicamente durante el tiempo necesario para cumplir las finalidades descritas en la sección 2, con un máximo definido en el párrafo siguiente.</p>
+          <span class="pin">2</span>
+          <p>Vencido el plazo de conservación, <mark>los registros serán anonimizados de forma irreversible y solo se mantendrán métricas agregadas que no permitan identificar a su titular.</mark></p>
+          <p>Las copias de respaldo seguirán el mismo calendario y se eliminarán en el ciclo de rotación inmediatamente posterior.</p>
+          <p>El titular podrá solicitar la supresión anticipada mediante el canal indicado en la sección 6.</p>
+          <div class="pfoot">— 7 —</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:14px">Si la base te gusta, el siguiente boceto es la pestaña <b>Análisis</b> (mapa de temas, mapa de calor de similitud y términos clave) y la versión oscura. Si no, dime qué te choca: los colores, la tipografía, la densidad o la distribución.</p>
+</body></html>

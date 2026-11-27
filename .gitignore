@@ -30,3 +30,6 @@ chroma/
 !.env.example
 .claude/settings.local.json
 .pytest_cache/
+
+# Bocetos del brainstorming
+.superpowers/
