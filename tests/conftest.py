@@ -45,10 +45,30 @@ def retrieve_ok():
     def _fn(coll, q, k=12):
         # mezcla de docs, scores razonables (cumple coverage y mean_top)
         return [
-            {"text":"A", "meta":{"doc_title":"Doc A","page":1}, "score":0.36},
-            {"text":"B", "meta":{"doc_title":"Doc B","page":5}, "score":0.31},
-            {"text":"C", "meta":{"doc_title":"Doc A","page":2}, "score":0.26},
-            {"text":"D", "meta":{"doc_title":"Doc C","page":1}, "score":0.18},
+            {
+                "text": "A",
+                "meta": {"doc_title": "Doc A", "page": 1, "doc_id": "aaaaaaaaaaaaaaaa",
+                         "chunk_id": "aaaaaaaaaaaaaaaa|p0001|c0000|6dcd4ce23d88"},
+                "score": 0.36,
+            },
+            {
+                "text": "B",
+                "meta": {"doc_title": "Doc B", "page": 5, "doc_id": "bbbbbbbbbbbbbbbb",
+                         "chunk_id": "bbbbbbbbbbbbbbbb|p0005|c0000|ae4f281df5a5"},
+                "score": 0.31,
+            },
+            {
+                "text": "C",
+                "meta": {"doc_title": "Doc A", "page": 2, "doc_id": "aaaaaaaaaaaaaaaa",
+                         "chunk_id": "aaaaaaaaaaaaaaaa|p0002|c0000|32096c2e0eff"},
+                "score": 0.26,
+            },
+            {
+                "text": "D",
+                "meta": {"doc_title": "Doc C", "page": 1, "doc_id": "cccccccccccccccc",
+                         "chunk_id": "cccccccccccccccc|p0001|c0000|50c9e8d5fc98"},
+                "score": 0.18,
+            },
         ]
     return _fn
 
@@ -65,5 +85,5 @@ def retrieve_bad():
 @pytest.fixture
 def llm_always_cites():
     def _fn(system, user):
-        return "Respuesta con cita (Doc: Doc A, pág:1)."
+        return "Según la evidencia [1]."
     return _fn

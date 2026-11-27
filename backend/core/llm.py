@@ -25,9 +25,9 @@ def _fake_chat(messages) -> str:
         for message in messages or []
         if message.get("role") == "user"
     )
-    match = re.search(r"\(Doc:[^)]+pág[: ]\s*\d+\)", user)
-    cite = match.group(0) if match else "(Doc:Doc A, pág:1)"
-    return f"Respuesta (FAKE) con cita {cite}."
+    if re.search(r"(?m)^\[1\] \(", user):
+        return "Respuesta de prueba [1]."
+    return "Respuesta de prueba."
 
 
 def require_api_key() -> str | None:

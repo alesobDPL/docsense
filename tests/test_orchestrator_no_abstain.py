@@ -11,9 +11,11 @@ def test_run_chat_no_abstain():
         }]
 
     def fake_complete(system, user):
-        # simula modelo que a veces no cita; el orquestador reintenta
-        return "Isabel Mercado es recomendada. (Doc:Doc.pdf, pág 1)"
+        assert "[1] (Doc.pdf, pág 1) ... Isabel Mercado ..." in user
+        return "Isabel Mercado es recomendada [1]."
 
     out = run_chat("¿Quién es Isabel Mercado?", "default", fake_retrieve, fake_complete)
     assert out["abstained"] is False
-    assert "(Doc:" in out["answer"]
+    assert "[1]" in out["answer"]
+    assert out["evidence"] == fake_retrieve("default", "¿Quién es Isabel Mercado?", 1)
+    assert out["metrics"]["citations_missing"] is False
