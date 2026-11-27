@@ -7,6 +7,19 @@ test("texto accesible de una cita", () => {
   );
 });
 
+test("la bienvenida, el visor cerrado y las pestañas explican el espacio de trabajo", () => {
+  expect(textos.workspace.bienvenida).toBe("Pregunta a tus PDFs");
+  expect(textos.workspace.descripcion).toContain("cada respuesta cita la página");
+  expect(textos.workspace.visorCerrado).toBe("Haz clic en una cita para ver el pasaje en el PDF.");
+  expect(textos.workspace.chat).toBe("Chat");
+  expect(textos.workspace.fuente).toBe("Fuente");
+});
+
+test("la nota y el error de la demo explican cómo usar los PDFs propios", () => {
+  expect(textos.demo.subidaDeshabilitada).toBe(textos.errores.demo_read_only);
+  expect(textos.demo.subidaDeshabilitada).toContain("clona el repositorio y usa tu propia clave");
+});
+
 test("los estados indican cuántos documentos se procesan", () => {
   expect(textos.subida.indexando(3)).toBe("Indexando 3 documentos…");
   expect(textos.chat.buscando(3)).toBe("Buscando en 3 documentos…");

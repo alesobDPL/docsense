@@ -1,3 +1,5 @@
+const demoReadOnly = "En modo demo no se pueden subir ni borrar documentos. Para usar tus propios PDFs, clona el repositorio y usa tu propia clave de OpenAI.";
+
 export const textos = {
   app: {
     nombre: "docsense",
@@ -21,6 +23,16 @@ export const textos = {
     temaClaro: "Claro",
     temaOscuro: "Oscuro",
     temaSistema: "Sistema",
+  },
+  workspace: {
+    bienvenida: "Pregunta a tus PDFs",
+    descripcion: "Sube tus PDFs y haz preguntas: cada respuesta cita la página de donde sale.",
+    visorCerrado: "Haz clic en una cita para ver el pasaje en el PDF.",
+    chat: "Chat",
+    fuente: "Fuente",
+    mostrarFuentes: "Mostrar fuentes",
+    ocultarFuentes: "Ocultar fuentes",
+    coleccionInicial: "Mis documentos",
   },
   fuentes: {
     titulo: "Fuentes",
@@ -66,7 +78,7 @@ export const textos = {
   },
   errores: {
     missing_api_key: "Falta la clave de OpenAI. Ponla como OPENAI_API_KEY en el archivo .env y reinicia docsense.",
-    demo_read_only: "En modo demo puedes consultar los documentos de ejemplo. Para cambiar los documentos, usa una colección fuera de la demo.",
+    demo_read_only: demoReadOnly,
     invalid_doc_id: "No pude abrir ese documento. Vuelve a elegirlo en la lista de fuentes.",
     file_not_found: "El PDF de este documento no está disponible. Vuelve a subir el archivo.",
     not_pdf: "El archivo no es un PDF. Elige un PDF y vuelve a intentarlo.",
@@ -78,7 +90,7 @@ export const textos = {
   },
   demo: {
     distintivo: "Modo demo · sin costo",
-    subidaDeshabilitada: "En modo demo no se pueden subir archivos.",
+    subidaDeshabilitada: demoReadOnly,
     preguntaLibre: "En modo demo solo puedes usar las preguntas sugeridas. Para preguntar lo que quieras, clona el repositorio y usa tu propia clave de OpenAI.",
     sugeridas: [
       { id: "s1", text: "¿Qué temperatura deben mantener los envíos refrigerados?" },
