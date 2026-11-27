@@ -4,8 +4,8 @@ Claude Code es arquitecto y revisor; Codex implementa; el propietario aprueba. E
 
 ## Mapa
 
-- **Stack (actual, heredado del MVP):** Python 3.11 · FastAPI + Uvicorn (API) · Streamlit (UI) · ChromaDB persistente · OpenAI (`text-embedding-3-small`, `gpt-4o-mini`) · pdfplumber + tiktoken · scikit-learn · pytest · Docker Compose · GitHub Actions. El rediseño puede cambiar la UI: se decide en su spec.
-- **Directorios:** `backend/main.py` (endpoints), `backend/core/` (orquestador, RAG, LLM, PDF, vector stores), `frontend/app.py` (UI Streamlit), `tests/` (pytest), `samples/` (PDFs de ejemplo), `docs/img/` (capturas), `docs/` (solo Claude)
+- **Stack:** Python 3.11 · FastAPI + Uvicorn (API) · Next.js + React + Tailwind + shadcn/ui (UI) · ChromaDB persistente · OpenAI (`text-embedding-3-small`, `gpt-4o-mini`) · pdfplumber + tiktoken · scikit-learn · pytest · Vitest · Docker Compose · GitHub Actions.
+- **Directorios:** `backend/main.py` (endpoints), `backend/core/` (orquestador, RAG, LLM, PDF, vector stores), `frontend/` (UI Next.js: `app/`, `components/`, `lib/`), `demo/` (contenido de la demo), `tests/` (pytest), `samples/` (PDFs de ejemplo), `docs/img/` (capturas), `docs/` (solo Claude)
 - **Arquitectura:** [visión](docs/arquitectura/README.md) · [decisiones](docs/decisiones/README.md) · [criterios](docs/arquitectura/criterios-desarrollo.md)
 - **Estado del proyecto:** solo en [docs/00-inicio.md](docs/00-inicio.md) § Estado actual y en los encargos. Nunca aquí.
 

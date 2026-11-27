@@ -43,7 +43,7 @@ Las pruebas no usan claves reales: `FAKE_LLM=1` sustituye embeddings y chat por 
 | Instalar (backend y pruebas) | `pip install -r requirements-dev.txt` |
 | Instalar (frontend nuevo) | `cd frontend && npm ci` |
 | Desarrollo (API) | `uvicorn backend.main:app --reload --port 8000` |
-| Desarrollo (UI) | `streamlit run frontend/app.py` |
+| Desarrollo (UI) | `cd frontend && npm run dev` |
 | Todo con Docker | `docker compose up --build` |
 | Pruebas (todas) | `pytest -q` |
 | Pruebas (un archivo) | `pytest -q tests/<archivo>.py` |
