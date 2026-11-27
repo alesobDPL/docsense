@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 import backend.core.orchestrator as orch
+from backend import demo
 from backend.core.citas import select_quote, locate_quote
 from backend.core.llm import chat as llm_chat
 from backend.core.llm import embed, require_api_key
@@ -8,6 +9,7 @@ from backend.core.marcadores import process_markers, sentence_with_marker
 from backend.core.rag import retrieve
 from backend.errores import ApiError, InvalidDocIdError
 from backend.schemas import ChatRequest, ChatResponse, ChunkUsed, Citation, Highlight
+from backend.settings import get_settings
 from backend.storage import has_file, pdf_path, validate_doc_id
 
 
@@ -31,6 +33,14 @@ async def chat_rag(payload: ChatRequest) -> ChatResponse:
         collection = payload.collection.strip()
         if not q:
             raise ApiError(400, "empty_question", "Escribe una pregunta.")
+        if get_settings().demo_mode:
+            saved = demo.demo_answer(payload.suggestion_id)
+            if saved is not None:
+                return saved
+            return ChatResponse(
+                answer="", intent="demo_free_question", abstained=True,
+                citations=[], chunks_used=[], metrics={},
+            )
         if not collection:
             raise ApiError(400, "empty_collection", "El campo 'collection' es obligatorio.")
 

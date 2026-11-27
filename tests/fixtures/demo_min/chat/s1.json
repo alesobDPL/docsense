@@ -1,0 +1,42 @@
+{
+  "suggestion_id": "s1",
+  "question": "¿De qué color es la ficha?",
+  "response": {
+    "answer": "La ficha es azul [1].",
+    "intent": "qa",
+    "abstained": false,
+    "citations": [
+      {
+        "n": 1,
+        "doc_title": "Ficha",
+        "quote": "La ficha es azul.",
+        "highlight": {
+          "page_width": 300,
+          "page_height": 100,
+          "rects": [
+            {
+              "x0": 20,
+              "top": 40.484,
+              "x1": 106.712,
+              "bottom": 52.484
+            }
+          ]
+        },
+        "doc_id": "56865d329676df4b",
+        "page": 1,
+        "chunk_id": "56865d329676df4b|p0001|c0000|c19878ddd8bb",
+        "score": 1.0
+      }
+    ],
+    "chunks_used": [
+      {
+        "doc": "Ficha",
+        "doc_id": "56865d329676df4b",
+        "page": 1,
+        "chunk_id": "56865d329676df4b|p0001|c0000|c19878ddd8bb",
+        "score": 1.0
+      }
+    ],
+    "metrics": {}
+  }
+}

@@ -4,8 +4,9 @@ from fastapi import APIRouter
 from fastapi.responses import FileResponse
 from fastapi.routing import APIRoute
 
+from backend import demo
 from backend.core.vectorstore import clear_collection, collection_docs, list_collections
-from backend.errores import ApiError, FileNotFoundApiError, InvalidDocIdError
+from backend.errores import ApiError, DemoReadOnlyError, FileNotFoundApiError, InvalidDocIdError
 from backend.routers.debug import APP_VERSION
 from backend.schemas import CollectionOut, ConfigOut, DocOut
 from backend.settings import get_settings
@@ -47,6 +48,8 @@ def config() -> ConfigOut:
 
 @router.get("/collections")
 def collections() -> list[CollectionOut]:
+    if get_settings().demo_mode:
+        return demo.demo_collections()
     result = []
     for name in list_collections():
         docs = collection_docs(name)
@@ -56,6 +59,8 @@ def collections() -> list[CollectionOut]:
 
 @router.get("/collections/{collection}/docs")
 def list_docs(collection: str) -> list[DocOut]:
+    if get_settings().demo_mode:
+        return demo.demo_docs(collection)
     result = []
     for doc in collection_docs(collection):
         try:
@@ -70,7 +75,7 @@ def list_docs(collection: str) -> list[DocOut]:
 
 @router.get("/collections/{collection}/docs/{doc_id:path}/file", response_class=FileResponse)
 def get_pdf(collection: str, doc_id: str) -> FileResponse:
-    path = pdf_path(collection, doc_id)
+    path = demo.demo_pdf_path(collection, doc_id) if get_settings().demo_mode else pdf_path(collection, doc_id)
     if not path.is_file():
         raise FileNotFoundApiError()
     return FileResponse(path, media_type="application/pdf")
@@ -78,6 +83,8 @@ def get_pdf(collection: str, doc_id: str) -> FileResponse:
 
 @router.delete("/collections/{collection}")
 def clear(collection: str):
+    if get_settings().demo_mode:
+        raise DemoReadOnlyError()
     clear_collection(collection)
     delete_collection_files(collection)
     return {"ok": True, "cleared": collection}

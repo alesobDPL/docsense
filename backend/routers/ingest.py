@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException
 from backend.core.llm import embed, require_api_key
 from backend.core.pdf import chunk_text
 from backend.core.vectorstore import upsert_chunks
-from backend.errores import ApiError
+from backend.errores import ApiError, DemoReadOnlyError
 from backend.schemas import IngestResponse
 from backend.settings import get_settings
 from backend.storage import _chunk_id, _sha1_hex, normalize_title, save_pdf
@@ -26,6 +26,8 @@ class _IngestRoute(APIRoute):
         handler = super().get_route_handler()
 
         async def handle(request):
+            if get_settings().demo_mode:
+                raise DemoReadOnlyError()
             try:
                 return await handler(request)
             except ApiError:

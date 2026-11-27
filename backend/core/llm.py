@@ -5,7 +5,7 @@ from functools import lru_cache
 
 from openai import OpenAI
 
-from backend.errores import MissingApiKeyError
+from backend.errores import LlmDisabledError, MissingApiKeyError
 from backend.settings import get_settings
 
 
@@ -42,7 +42,13 @@ def _openai_client(api_key: str | None) -> OpenAI:
     return OpenAI(api_key=api_key)
 
 
+def require_llm_enabled() -> None:
+    if get_settings().demo_mode:
+        raise LlmDisabledError("El modelo está deshabilitado en modo demo.")
+
+
 def embed(texts, model: str | None = None):
+    require_llm_enabled()
     settings = get_settings()
     if settings.fake_llm:
         if isinstance(texts, str):
@@ -58,6 +64,7 @@ def embed(texts, model: str | None = None):
 
 
 def chat(messages, model: str | None = None, temperature: float = 0.2) -> str:
+    require_llm_enabled()
     settings = get_settings()
     if settings.fake_llm:
         return _fake_chat(messages)

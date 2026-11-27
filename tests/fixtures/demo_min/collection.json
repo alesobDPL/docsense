@@ -1,0 +1,42 @@
+{
+  "collection": "demo",
+  "docs": [
+    {
+      "doc_id": "56865d329676df4b",
+      "doc_title": "Ficha",
+      "pages": 1,
+      "chunks": 2,
+      "has_file": true
+    }
+  ],
+  "chunks": [
+    {
+      "id": "56865d329676df4b|p0001|c0000|c19878ddd8bb",
+      "text": "La ficha es azul.",
+      "meta": {
+        "doc_id": "56865d329676df4b",
+        "doc_title": "Ficha",
+        "page": 1,
+        "chunk_index": 0
+      },
+      "embedding": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "56865d329676df4b|p0001|c0001|18712ea2af40",
+      "text": "El lote tiene dos piezas.",
+      "meta": {
+        "doc_id": "56865d329676df4b",
+        "doc_title": "Ficha",
+        "page": 1,
+        "chunk_index": 1
+      },
+      "embedding": [
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}
