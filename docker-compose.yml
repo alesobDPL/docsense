@@ -12,7 +12,9 @@ services:
       # override de seguridad: si falta en .env, poner fallback
       - VSTORE_BACKEND=${VSTORE_BACKEND:-chroma}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - FORCE_CITATIONS=${FORCE_CITATIONS:-1}
+      - DEMO_MODE=${DEMO_MODE:-0}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000}
+      - DATA_DIR=/app/data
       - ALLOW_WEAK_FALLBACK=${ALLOW_WEAK_FALLBACK:-1}
       - APP_VERSION=${APP_VERSION:-0.1.0}
     volumes:
@@ -32,11 +34,11 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
+      args:
+        BACKEND_URL: ${BACKEND_URL:-http://backend:8000}
     container_name: docsense-frontend
     ports:
-      - "8501:8501"
-    env_file:
-      - .env
+      - "3000:3000"
     environment:
       - BACKEND_URL=${BACKEND_URL:-http://backend:8000}
     depends_on:

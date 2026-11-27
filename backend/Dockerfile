@@ -16,12 +16,14 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 
 # Copia el código
 COPY backend ./backend
+COPY demo ./demo
 
 # Crea carpeta de datos persistentes
 RUN mkdir -p /app/data
 
 # Variables por defecto (se sobreescriben por .env / compose)
 ENV VSTORE_BACKEND=chroma \
+    DATA_DIR=/app/data \
     APP_VERSION=0.1.0 \
     PYTHONUNBUFFERED=1
 

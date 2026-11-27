@@ -1,18 +1,21 @@
-FROM python:3.11-slim
-
+FROM node:22-slim AS deps
 WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
 
-COPY frontend/requirements.txt ./frontend/requirements.txt
-RUN pip install --no-cache-dir -r frontend/requirements.txt
+FROM node:22-slim AS build
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY frontend/ ./
+ARG BACKEND_URL=http://backend:8000
+ENV BACKEND_URL=$BACKEND_URL NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
 
-# Copia la app de Streamlit
-COPY frontend ./frontend
-
-# Streamlit sirve en 8501 por defecto
-EXPOSE 8501
-
-# BACKEND_URL lo inyecta docker-compose (o .env)
-ENV BACKEND_URL=http://localhost:8000 \
-    STREAMLIT_BROWSER_GATHERUSAGESTATS=false
-
-CMD ["streamlit", "run", "frontend/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+FROM node:22-slim AS runtime
+WORKDIR /app
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]
