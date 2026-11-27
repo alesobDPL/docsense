@@ -6,10 +6,10 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 
 - **Fase:** implementación
 - **Funcionalidad activa:** F1 · espacio de trabajo con citas navegables (spec: [Aprobado 2026-11-26](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) · plan: [Aprobado 2026-11-27](superpowers/plans/2026-11-26-f1-interfaz-citas.md) · rama: `feat/interfaz-citas`)
-- **Lote en curso:** ninguno; lotes 0, 1 y 2 integrados, el lote 3 (visor de PDF y demo) está por redactar.
+- **Lote en curso:** lote 3 (visor de PDF y demo) lanzado a Codex; lotes 0, 1 y 2 integrados.
 - **Último avance:** lote 2 integrado en `feat/interfaz-citas` (cliente de la API, barra superior, fuentes y chat con citas); pruebas, lint y build del frontend en verde.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** redactar los encargos del lote 3 → subagente Opus; Sonnet los comprueba y los marca `listo`.
+- **Siguiente paso:** esperar a Codex; luego recoger y auditar E9, E10 y E11 (uno a la vez).
 - **Última bitácora:** lote 2 integrado (2026-11-27, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
@@ -22,6 +22,9 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E6 · cliente de la API y hooks | 2 | integrado | ninguno |
 | E7 · barra superior y fuentes | 2 | integrado | ninguno |
 | E8 · chat con citas | 2 | integrado | ninguno |
+| E9 · visor de PDF | 3 | en curso | esperar a Codex |
+| E10 · modo demo en el backend | 3 | en curso | esperar a Codex |
+| E11 · contenido de la demo | 3 | en curso | esperar a Codex |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
