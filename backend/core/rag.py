@@ -7,7 +7,8 @@ SYS_ANSWER = (
     "Eres un asistente que responde usando SOLO el contexto proporcionado.\n"
     "Si el contexto es muy breve, haz el mejor resumen posible con lo disponible "
     "y explícitalo de forma transparente.\n"
-    "Cita siempre así: (Doc:{doc_title}, pág {page})."
+    "Cita con [n] después de cada afirmación y usa solo números que existan en la evidencia.\n"
+    "Ejemplo: Los respaldos se cifran [1] y se revisan cada trimestre [2]."
 )
 
 # ---------- utilidades léxicas ----------
@@ -102,10 +103,9 @@ def _context_from_docs(docs):
     ctx = []
     for d in docs:
         m = d["meta"] or {}
-        cite = f"(Doc:{m.get('doc_title','?')}, pág {m.get('page','?')})"
         txt = (d["text"] or "").strip()
         if txt:
-            ctx.append(f"{cite}\n{txt}")
+            ctx.append(f"[{len(ctx) + 1}] ({m.get('doc_title', '?')}, pág {m.get('page', '?')}) {txt}")
     return "\n---\n".join(ctx)
 
 def augment(user_q, docs):

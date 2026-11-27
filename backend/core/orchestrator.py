@@ -2,6 +2,9 @@
 import os, time, numpy as np
 from typing import List, Dict, Any, Callable, Literal
 
+from backend.core.marcadores import process_markers
+from backend.core.rag import SYS_ANSWER
+
 Intent = Literal["answer", "summarize", "compare", "classify"]
 
 
@@ -33,7 +36,7 @@ def _envi(k: str, d: int) -> int:
 def build_retrieval_plan(intent: Intent, q: str) -> Dict[str, Any]:
     """
     Defaults deliberadamente permisivos. Puedes endurecerlos por .env:
-      MIN_SCORE, MIN_MEAN_TOP, MIN_COVERAGE, MIN_DIVERSITY, RAG_TOPK, RERANK_TOPK, MAX_CTX_CHARS, FORCE_CITATIONS
+      MIN_SCORE, MIN_MEAN_TOP, MIN_COVERAGE, MIN_DIVERSITY, RAG_TOPK, RERANK_TOPK, MAX_CTX_CHARS
     """
     return {
         "k": _envi("RAG_TOPK", 12),
@@ -42,7 +45,6 @@ def build_retrieval_plan(intent: Intent, q: str) -> Dict[str, Any]:
         "min_mean_top": _envfloat("MIN_MEAN_TOP", -1.0),
         "min_coverage": _envi("MIN_COVERAGE", 1),
         "min_diversity": _envi("MIN_DIVERSITY", 2),
-        "force_citations": os.getenv("FORCE_CITATIONS", "1") == "1",
         "max_ctx_chars": _envi("MAX_CTX_CHARS", 9000),
         "allow_weak_fallback": os.getenv("ALLOW_WEAK_FALLBACK", "1") == "1",
     }
@@ -87,20 +89,16 @@ def guardrails(
     }
 
 
-def _format_evidence(ctxs: List[Dict[str, Any]], max_chars: int) -> str:
-    parts, used = [], 0
-    for c in ctxs:
+def _format_evidence(evidence: List[Dict[str, Any]]) -> str:
+    lines = []
+    for number, c in enumerate(evidence, start=1):
         meta = c.get("meta", {}) or {}
-        doc = meta.get("doc_title")
-        page = meta.get("page")
-        txt = (c.get("text") or "").strip().replace("\n", " ")
-        snippet = txt[:220]
-        line = f"- (Doc:{doc}, pág:{page}) {snippet}..."
-        if used + len(line) > max_chars:
-            break
-        parts.append(line)
-        used += len(line)
-    return "\n".join(parts)
+        doc = " ".join((meta.get("doc_title") or "Documento sin título").splitlines())
+        page = meta.get("page") or 0
+        text = " ".join((c.get("text") or "").strip().splitlines())
+        snippet = text[:220] + ("..." if len(text) > 220 else "")
+        lines.append(f"[{number}] ({doc}, pág {page}) {snippet}")
+    return "\n".join(lines)
 
 
 def synthesize(
@@ -109,22 +107,25 @@ def synthesize(
     ctxs: List[Dict[str, Any]],
     llm_complete: Callable[[str, str], str],
     plan: Dict[str, Any],
-) -> str:
-    system = (
-        "Eres un asistente sobre PDFs. Responde con precisión y SIN inventar.\n"
-        "Siempre cita fragmentos como (Doc:{doc_title}, pág {page}). "
-        "Si el contexto es breve, responde con lo disponible y dilo explícitamente."
-    )
-    evidence = _format_evidence(ctxs, plan["max_ctx_chars"])
-    user = f"[INTENT:{intent}]\nPregunta: {q}\n\nEVIDENCIA:\n{evidence}\n\nResponde claro y con citas."
-    out = (llm_complete(system, user) or "").strip()
-    if plan["force_citations"] and "(Doc:" not in out:
-        user2 = (
-            user
-            + "\n\nIMPORTANTE: Incluye al menos una cita (Doc:{doc_title}, pág {page})."
-        )
-        out = (llm_complete(system, user2) or "").strip()
-    return out
+) -> tuple[str, List[Dict[str, Any]], bool]:
+    lines = []
+    used = 0
+    for line in _format_evidence(ctxs).splitlines():
+        used += len(line)
+        if used + len(lines) > plan["max_ctx_chars"]:
+            break
+        lines.append(line)
+    evidence = ctxs[:len(lines)]
+    context = "\n".join(lines)
+    user = f"[INTENT:{intent}]\nPregunta: {q}\n\nEVIDENCIA:\n{context}\n\nResponde claro y con citas."
+
+    out = (llm_complete(SYS_ANSWER, user) or "").strip()
+    _, markers = process_markers(out, len(evidence))
+    if not markers:
+        user += "\n\nIncluye al menos una cita [n] con un número de la evidencia."
+        out = (llm_complete(SYS_ANSWER, user) or "").strip()
+        _, markers = process_markers(out, len(evidence))
+    return out, evidence, not markers
 
 
 def run_chat(
@@ -146,45 +147,21 @@ def run_chat(
     top = rerank(cands, plan["rerank_top_k"])
     t3 = time.time()
 
-    # 3) guardrails (no bloquea si NO es compare y hay ≥1 evidencia)
+    # 3) guardrails
     gr = guardrails(q, intent, top, plan)
-    if not gr["ok"]:
-        # Fallback: si hay CUALQUIER evidencia, responde igual
-        if plan["allow_weak_fallback"] and len(top) >= 1:
-            ans = synthesize(intent, q, top, llm_complete, plan)
-            t4 = time.time()
-            return {
-                "answer": ans,
-                "intent": intent,
-                "abstained": False,
-                "chunks_used": [
-                    {
-                        "doc": (c.get("meta", {}) or {}).get("doc_title"),
-                        "page": (c.get("meta", {}) or {}).get("page"),
-                        "score": round(float(c.get("score", 0.0)), 4),
-                    }
-                    for c in top
-                ],
-                "metrics": {
-                    "t_retrieve_ms": int((t2 - t1) * 1000),
-                    "t_rerank_ms": int((t3 - t2) * 1000),
-                    "t_llm_ms": int((t4 - t3) * 1000),
-                    "t_total_ms": int((t4 - t0) * 1000),
-                    **gr,
-                },
-            }
-            
-        # Real abstención: no hay nada
+    if not gr["ok"] and not (plan["allow_weak_fallback"] and top):
         return {
             "answer": "No encuentro evidencia suficiente en los PDFs para responder con certeza. "
             "¿Puedes precisar la pregunta o subir documentos más relevantes?",
             "intent": intent,
             "abstained": True,
+            "evidence": [],
             "chunks_used": [],
             "metrics": {
                 "t_retrieve_ms": int((t2 - t1) * 1000),
                 "t_rerank_ms": int((t3 - t2) * 1000),
                 "t_total_ms": int((time.time() - t0) * 1000),
+                "citations_missing": False,
                 **gr,
                 "plan": {
                     k: plan[k]
@@ -198,26 +175,33 @@ def run_chat(
             },
         }
 
-    # 4) síntesis normal
-    ans = synthesize(intent, q, top, llm_complete, plan)
+    # 4) síntesis
+    ans, evidence, citations_missing = synthesize(intent, q, top, llm_complete, plan)
     t4 = time.time()
+    chunks_used = []
+    for item in evidence:
+        meta = item.get("meta") or {}
+        chunk_id = meta.get("chunk_id") or item.get("id") or ""
+        doc_id = meta.get("doc_id") or chunk_id.split("|", 1)[0]
+        chunks_used.append({
+            "doc": meta.get("doc_title") or "Documento sin título",
+            "doc_id": doc_id if isinstance(doc_id, str) else "",
+            "page": meta.get("page") or 0,
+            "chunk_id": chunk_id,
+            "score": round(float(item.get("score", 0.0)), 4),
+        })
     return {
         "answer": ans,
         "intent": intent,
         "abstained": False,
-        "chunks_used": [
-            {
-                "doc": (c.get("meta", {}) or {}).get("doc_title"),
-                "page": (c.get("meta", {}) or {}).get("page"),
-                "score": round(float(c.get("score", 0.0)), 4),
-            }
-            for c in top
-        ],
+        "evidence": evidence,
+        "chunks_used": chunks_used,
         "metrics": {
             "t_retrieve_ms": int((t2 - t1) * 1000),
             "t_rerank_ms": int((t3 - t2) * 1000),
             "t_llm_ms": int((t4 - t3) * 1000),
             "t_total_ms": int((t4 - t0) * 1000),
+            "citations_missing": citations_missing,
             **gr,
         },
     }

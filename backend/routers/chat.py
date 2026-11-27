@@ -1,33 +1,43 @@
-from fastapi import APIRouter, Body, HTTPException
+from fastapi import APIRouter
 
 import backend.core.orchestrator as orch
+from backend.core.citas import select_quote, locate_quote
 from backend.core.llm import chat as llm_chat
 from backend.core.llm import embed, require_api_key
+from backend.core.marcadores import process_markers, sentence_with_marker
 from backend.core.rag import retrieve
-from backend.errores import ApiError
+from backend.errores import ApiError, InvalidDocIdError
+from backend.schemas import ChatRequest, ChatResponse, ChunkUsed, Citation, Highlight
+from backend.storage import has_file, pdf_path, validate_doc_id
 
 
 router = APIRouter()
 
 
-@router.post("/chat")
-async def chat_rag(payload: dict = Body(...)):
+def _quote_highlight(collection: str, doc_id: str, page: int, quote: str) -> Highlight | None:
     try:
-        q = payload.get("question", "").strip()
-        collection = payload.get("collection", "").strip()
-        if not collection:
-            raise HTTPException(
-                status_code=400, detail="El campo 'collection' es obligatorio."
-            )
+        validate_doc_id(doc_id)
+    except InvalidDocIdError:
+        return None
+    if has_file(collection, doc_id):
+        return locate_quote(pdf_path(collection, doc_id), page, quote)
+    return None
+
+
+@router.post("/chat", response_model=ChatResponse)
+async def chat_rag(payload: ChatRequest) -> ChatResponse:
+    try:
+        q = payload.question.strip()
+        collection = payload.collection.strip()
         if not q:
-            raise HTTPException(
-                status_code=400, detail="El campo 'question' es obligatorio."
-            )
+            raise ApiError(400, "empty_question", "Escribe una pregunta.")
+        if not collection:
+            raise ApiError(400, "empty_collection", "El campo 'collection' es obligatorio.")
 
         require_api_key()
 
         def _retrieve(coll, query, k=8):
-            return retrieve(coll, query, embed_fn=lambda xs: embed(xs), k=k)
+            return retrieve(coll, query, embed_fn=embed, k=k)
 
         def _complete(system, user):
             return llm_chat(
@@ -38,18 +48,38 @@ async def chat_rag(payload: dict = Body(...)):
             )
 
         out = orch.run_chat(q, collection, _retrieve, _complete)
+        evidence = out["evidence"]
+        answer, indices = process_markers(out["answer"], len(evidence))
+        chunks_used = [ChunkUsed(**item) for item in out["chunks_used"]]
+        citations = []
+        for number, index in enumerate(indices, start=1):
+            chunk = chunks_used[index - 1]
+            sentence = sentence_with_marker(answer, number)
+            quote = select_quote(evidence[index - 1].get("text") or "", sentence)
+            citations.append(Citation(
+                n=number,
+                doc_id=chunk.doc_id,
+                doc_title=chunk.doc,
+                page=chunk.page,
+                chunk_id=chunk.chunk_id,
+                score=chunk.score,
+                quote=quote,
+                highlight=_quote_highlight(collection, chunk.doc_id, chunk.page, quote),
+            ))
 
-        # Tu heurística de reintento si no cita nada (opcional, ya lo hace el orquestador):
-        if "(Doc:" not in out["answer"]:
-            out = orch.run_chat(q, collection, _retrieve, _complete)
+        return ChatResponse(
+            answer=answer,
+            intent=out["intent"],
+            abstained=out["abstained"],
+            citations=citations,
+            chunks_used=chunks_used,
+            metrics=out["metrics"],
+        )
 
-        return out
-
-    except (ApiError, HTTPException):
+    except ApiError:
         raise
     except Exception as e:
         print("[/chat] ERROR:", repr(e))
-        raise HTTPException(
-            status_code=500,
-            detail="Falló el chat. Revisa la consola del backend para el error exacto.",
-        )
+        raise ApiError(
+            500, "chat_failed", "Falló el chat. Revisa la consola del backend para el error exacto."
+        ) from e
