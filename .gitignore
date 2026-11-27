@@ -13,9 +13,6 @@ chroma/
 # Entornos
 .env
 
-# Streamlit
-.streamlit/secrets.toml
-
 # VSCode / JetBrains
 .vscode/
 .idea/

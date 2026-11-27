@@ -12,7 +12,6 @@ def test_guardrails_abstain(monkeypatch, retrieve_bad, llm_always_cites):
         "min_mean_top": 0.99,
         "min_coverage": 2,
         "min_diversity": 2,
-        "force_citations": True,
         "max_ctx_chars": 9000,
         "allow_weak_fallback": False, 
         }

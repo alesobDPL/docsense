@@ -7,3 +7,6 @@ __pycache__/
 data/chroma/*lock*
 tests/
 *.pdf
+**/node_modules
+**/.next
+data/

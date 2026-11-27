@@ -23,7 +23,7 @@ QUESTIONS = {
     "s4": "¿Qué se hace si se corta la cadena de frío durante un traslado?",
 }
 RETRIEVAL_OPTIONS = (
-    "FORCE_CITATIONS", "RAG_TOPK", "RERANK_TOPK", "MIN_SCORE", "MIN_MEAN_TOP",
+    "RAG_TOPK", "RERANK_TOPK", "MIN_SCORE", "MIN_MEAN_TOP",
     "MIN_COVERAGE", "MIN_DIVERSITY", "MAX_CTX_CHARS", "ALLOW_WEAK_FALLBACK",
 )
 
