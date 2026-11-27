@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #FAFAF9;
+    --surface: #FFFFFF;
+    --side: #F5F5F4;
+    --line: #E7E5E4;
+    --line-strong: #D6D3D1;
+    --ink: #1C1917;
+    --ink-2: #44403C;
+    --muted: #78716C;
+    --hl: #FDE68A;
+    --hl-soft: #FEF3C7;
+    --hl-ink: #92400E;
+    --focus: #2563EB;
+    --grid: #E1E0D9;
+    --viewer-bg: var(--side);
+    --paper: initial;
+    --paper-brightness: 100%;
+    --chart-surface: var(--surface);
+    --danger: #B91C1C;
+    --shadow-sm: 0 1px 2px rgba(28,25,23,.04);
+    --shadow-pop: 0 1px 2px rgba(28,25,23,.04), 0 12px 32px -12px rgba(28,25,23,.18);
+  }
+
+  .dark {
+    --bg: #0C0A09;
+    --surface: #1C1917;
+    --side: #161412;
+    --line: #2E2A27;
+    --line-strong: #44403C;
+    --ink: #F5F5F4;
+    --ink-2: #D6D3D1;
+    --muted: #A8A29E;
+    --hl: #FDE68A;
+    --hl-soft: rgba(253,230,138,.10);
+    --hl-ink: #FCD34D;
+    --focus: #60A5FA;
+    --grid: #2C2A27;
+    --viewer-bg: #0F0D0C;
+    --paper: #EDEBE7;
+    --paper-brightness: 92%;
+    --chart-surface: #1A1816;
+    --danger: #F87171;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+    --shadow-pop: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.18);
+  }
+
+  body {
+    @apply bg-bg font-sans text-ui text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
