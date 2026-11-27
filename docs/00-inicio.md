@@ -6,11 +6,11 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 
 - **Fase:** implementación
 - **Funcionalidad activa:** F1 · espacio de trabajo con citas navegables (spec: [Aprobado 2026-11-26](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) · plan: [Aprobado 2026-11-27](superpowers/plans/2026-11-26-f1-interfaz-citas.md) · rama: `feat/interfaz-citas`)
-- **Lote en curso:** lote 4 (páginas y Docker) redactado y listo para lanzar; lotes 0, 1, 2 y 3 integrados.
-- **Último avance:** E9 (visor de PDF) y E11 (contenido de la demo) integrados en `feat/interfaz-citas`; pruebas del conjunto OK (backend, frontend, lint, tipos y build). Los PDF de la demo se tratan como binarios.
-- **Bloqueos:** ninguno.
-- **Siguiente paso:** lanzar los tres encargos del lote 4 (E12 mensajes de error, E13 espacio de trabajo, E14 Docker sin Streamlit); luego el lote 5 (Playwright).
-- **Última bitácora:** lote 3 integrado (2026-11-27, privada).
+- **Lote en curso:** lotes 0 a 4 integrados; falta el lote 5 (pruebas de extremo a extremo con Playwright).
+- **Último avance:** E12 (mensajes de error), E13 (espacio de trabajo) y E14 (Docker sin Streamlit) integrados en `feat/interfaz-citas`; pruebas del conjunto OK (backend, frontend, lint, tipos y build). Comprobado con Docker en modo demo: la cita abre el PDF en la página citada con el pasaje resaltado, en tema claro y oscuro.
+- **Bloqueos:** ninguno. Sin verificar visualmente el escritorio de 1280 px o más.
+- **Siguiente paso:** lote 5 (Playwright); luego la revisión final de la rama y el plan de F2. Nada se ha subido a `main`.
+- **Última bitácora:** lote 4 integrado (2026-11-27, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
@@ -25,9 +25,9 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E9 · visor de PDF | 3 | integrado | ninguno |
 | E10 · modo demo en el backend | 3 | integrado | ninguno |
 | E11 · contenido de la demo | 3 | integrado | ninguno |
-| E12 · mensajes de error | 4 | listo | lanzar a Codex |
-| E13 · espacio de trabajo | 4 | listo | lanzar a Codex |
-| E14 · Docker sin Streamlit | 4 | listo | lanzar a Codex |
+| E12 · mensajes de error | 4 | integrado | ninguno |
+| E13 · espacio de trabajo | 4 | integrado | ninguno |
+| E14 · Docker sin Streamlit | 4 | integrado | ninguno |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
