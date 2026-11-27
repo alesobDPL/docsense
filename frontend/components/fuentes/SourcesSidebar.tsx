@@ -3,6 +3,7 @@
 import { FileText } from "lucide-react";
 import { useId, useState } from "react";
 import { EmptyState } from "@/components/comun/EmptyState";
+import { mensajeDeError } from "@/lib/api/client";
 import type { Doc } from "@/lib/api/types";
 import { textos } from "@/lib/textos";
 import type { UploadItem } from "./tipos";
@@ -16,12 +17,6 @@ type SourcesSidebarProps = {
   onUpload: (files: File[]) => void;
   onOpenDoc: (docId: string) => void;
 };
-
-function errorMessage(code?: string) {
-  return code !== undefined && Object.hasOwn(textos.errores, code)
-    ? textos.errores[code as keyof typeof textos.errores]
-    : textos.errores.imprevisto;
-}
 
 function UploadStatus({ upload }: { upload: UploadItem }) {
   switch (upload.status) {
@@ -42,7 +37,11 @@ function UploadStatus({ upload }: { upload: UploadItem }) {
     case "listo":
       return <span>{textos.subida.archivoListo}</span>;
     case "error":
-      return <p role="alert" className="text-danger">{errorMessage(upload.errorCode)}</p>;
+      return (
+        <p role="alert" className="text-danger">
+          {upload.errorCode === undefined ? textos.errores.imprevisto : mensajeDeError(upload.errorCode)}
+        </p>
+      );
   }
 }
 
@@ -103,7 +102,7 @@ export function SourcesSidebar({ docs, openDocId, uploads, demo, onUpload, onOpe
         {demo ? (
           <p className="text-xs text-ink-2">{textos.demo.subidaDeshabilitada}</p>
         ) : rejection && (
-          <p role="alert" className="text-xs text-danger">{errorMessage(rejection)}</p>
+          <p role="alert" className="text-xs text-danger">{mensajeDeError(rejection)}</p>
         )}
       </div>
     </aside>
