@@ -1,79 +1,70 @@
-# backend/core/llm.py
-import os
 import hashlib
 import random
-from typing import List
+import re
+from functools import lru_cache
 
-from dotenv import load_dotenv
+from openai import OpenAI
 
-load_dotenv()
+from backend.errores import MissingApiKeyError
+from backend.settings import get_settings
 
-USE_FAKE = os.getenv("FAKE_LLM", "0") == "1"
 
-# ────────────────────────────────────────────────────────────────────────────────
-# MODO FAKE (para tests/CI): no llama a servicios externos
-# ────────────────────────────────────────────────────────────────────────────────
-if USE_FAKE:
+def _vector_from_text(text: str, dim: int = 1536) -> list[float]:
+    """Genera un embedding determinista para pruebas."""
+    digest = hashlib.sha1((text or "").encode("utf-8")).digest()
+    seed = int.from_bytes(digest[:8], "big", signed=False)
+    rng = random.Random(seed)
+    vector = [rng.uniform(-1.0, 1.0) for _ in range(dim)]
+    norm = (sum(value * value for value in vector) ** 0.5) or 1.0
+    return [value / norm for value in vector]
 
-    def _vector_from_text(t: str, dim: int = 1536) -> List[float]:
-        """
-        Genera un embedding determinista a partir de un hash del texto.
-        No representa semántica real, pero sirve para tests reproducibles.
-        """
-        h = hashlib.sha1((t or "").encode("utf-8")).digest()
-        seed = int.from_bytes(h[:8], "big", signed=False)
-        rng = random.Random(seed)
-        # valores en [-1, 1] normalizados un poco para estabilidad
-        vec = [rng.uniform(-1.0, 1.0) for _ in range(dim)]
-        # normalizamos para evitar magnitudes raras
-        norm = (sum(v * v for v in vec) ** 0.5) or 1.0
-        return [v / norm for v in vec]
 
-    def embed(texts, model: str = "fake-embedding-1536"):
+def _fake_chat(messages) -> str:
+    user = "".join(
+        (message.get("content") or "") + "\n"
+        for message in messages or []
+        if message.get("role") == "user"
+    )
+    match = re.search(r"\(Doc:[^)]+pág[: ]\s*\d+\)", user)
+    cite = match.group(0) if match else "(Doc:Doc A, pág:1)"
+    return f"Respuesta (FAKE) con cita {cite}."
+
+
+def require_api_key() -> str | None:
+    settings = get_settings()
+    if not settings.fake_llm and not settings.openai_api_key:
+        raise MissingApiKeyError()
+    return settings.openai_api_key
+
+
+@lru_cache(maxsize=1)
+def _openai_client(api_key: str | None) -> OpenAI:
+    return OpenAI(api_key=api_key)
+
+
+def embed(texts, model: str | None = None):
+    settings = get_settings()
+    if settings.fake_llm:
         if isinstance(texts, str):
             texts = [texts]
-        return [_vector_from_text(t) for t in texts]
+        return [_vector_from_text(text) for text in texts]
 
-    def chat(messages, model: str = "fake-chat", temperature: float = 0.0) -> str:
-        """
-        Devuelve una respuesta fake, pero:
-        - Si el prompt trae evidencia con "(Doc:" intentamos incluir al menos una cita.
-        - Útil para pasar tests de citas/guardrails sin depender del proveedor.
-        """
-        # reconstruimos el "user" para buscar patrones
-        user = ""
-        for m in messages or []:
-            if m.get("role") == "user":
-                user += (m.get("content") or "") + "\n"
+    client = _openai_client(require_api_key())
+    response = client.embeddings.create(
+        model=settings.embedding_model if model is None else model,
+        input=texts,
+    )
+    return [item.embedding for item in response.data]
 
-        cite = "(Doc:Doc A, pág:1)"
-        # Si en el prompt vienen citas reales, preferimos una de ellas
-        # para que los tests de “citas forzadas” las detecten.
-        import re
-        m = re.search(r"\(Doc:[^)]+pág[: ]\s*\d+\)", user)
-        if m:
-            cite = m.group(0)
 
-        return f"Respuesta (FAKE) con cita {cite}."
+def chat(messages, model: str | None = None, temperature: float = 0.2) -> str:
+    settings = get_settings()
+    if settings.fake_llm:
+        return _fake_chat(messages)
 
-# ────────────────────────────────────────────────────────────────────────────────
-# MODO REAL: usa OpenAI
-# ────────────────────────────────────────────────────────────────────────────────
-else:
-    from openai import OpenAI
-
-    # Si no hay API key, este módulo no debe romper al importar.
-    # Dejamos que falle en tiempo de llamada con un error claro.
-    _api_key = os.getenv("OPENAI_API_KEY", "")
-    client = OpenAI(api_key=_api_key or None)
-
-    def embed(texts, model: str = "text-embedding-3-small"):
-        resp = client.embeddings.create(model=model, input=texts)
-        return [d.embedding for d in resp.data]
-
-    def chat(messages, model: str = "gpt-4o-mini", temperature: float = 0.2) -> str:
-        return client.chat.completions.create(
-            model=model,
-            messages=messages,
-            temperature=temperature,
-        ).choices[0].message.content
+    client = _openai_client(require_api_key())
+    return client.chat.completions.create(
+        model=settings.llm_model if model is None else model,
+        messages=messages,
+        temperature=temperature,
+    ).choices[0].message.content

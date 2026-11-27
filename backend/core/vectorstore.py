@@ -1,7 +1,7 @@
 # backend/core/vectorstore.py
-import os
+from backend.settings import get_settings
 
-BACKEND = os.getenv("VSTORE_BACKEND", "mini").lower()  # "mini" | "chroma" | "qdrant"
+BACKEND = get_settings().vstore_backend.lower()
 
 if BACKEND == "chroma":
     from .vstore_chroma import (
