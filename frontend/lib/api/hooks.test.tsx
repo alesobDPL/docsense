@@ -1,0 +1,141 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { textos } from "../textos";
+import { ApiError } from "./errores";
+import { useChat, useCollections, useConfig, useDocs, useIngest } from "./hooks";
+import type { ChatResponse } from "./types";
+
+const mockFetch = vi.fn<typeof fetch>();
+const collection = "actas";
+const question = "¿Cuándo se firmó el acta?";
+const answer: ChatResponse = {
+  answer: "El acta se firmó el 3 de mayo.",
+  intent: "lookup",
+  abstained: false,
+  citations: [],
+  chunks_used: [],
+  metrics: {},
+};
+
+function queryContext() {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  function wrapper({ children }: { children: ReactNode }) {
+    return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  }
+  return { queryClient, wrapper };
+}
+
+beforeEach(() => {
+  mockFetch.mockReset();
+  vi.stubGlobal("fetch", mockFetch);
+});
+
+afterEach(() => vi.unstubAllGlobals());
+
+test("las consultas guardan sus respuestas con las claves previstas", async () => {
+  const config = { demo: false, model: "de prueba", max_files: 5, version: "1" };
+  const collections = [{ name: collection, docs: 1, chunks: 2 }];
+  const docs = [{ doc_id: "0123456789abcdef", doc_title: "Acta", pages: 1, chunks: 2, has_file: true }];
+  mockFetch.mockImplementation(async (url) => {
+    if (url === "/api/config") return Response.json(config);
+    if (url === "/api/collections") return Response.json(collections);
+    if (url === `/api/collections/${collection}/docs`) return Response.json(docs);
+    return new Response(null, { status: 404 });
+  });
+  const { queryClient, wrapper } = queryContext();
+  const { result } = renderHook(() => [useConfig(), useCollections(), useDocs(collection)], { wrapper });
+
+  await waitFor(() => expect(result.current.every((query) => query.isSuccess)).toBe(true));
+  expect(queryClient.getQueryData(["config"])).toEqual(config);
+  expect(queryClient.getQueryData(["collections"])).toEqual(collections);
+  expect(queryClient.getQueryData(["docs", collection])).toEqual(docs);
+});
+
+test.each(["", null])("useDocs no consulta sin colección (%j)", (value) => {
+  const { wrapper } = queryContext();
+  const { result } = renderHook(() => useDocs(value), { wrapper });
+
+  expect(result.current.fetchStatus).toBe("idle");
+  expect(mockFetch).not.toHaveBeenCalled();
+});
+
+test("useIngest invalida los documentos de su colección y la lista de colecciones", async () => {
+  const uploadResponse = { ok: true, chunks: 1, docs: ["acta"], doc_ids: ["a"] };
+  vi.stubGlobal("XMLHttpRequest", vi.fn(function () {
+    return {
+      status: 200,
+      responseText: JSON.stringify(uploadResponse),
+      upload: {},
+      open: vi.fn(),
+      onload: null as (() => void) | null,
+      send() { this.onload?.(); },
+    };
+  }));
+  const { queryClient, wrapper } = queryContext();
+  const docsKey = ["docs", collection];
+  const otherDocsKey = ["docs", "otra"];
+  queryClient.setQueryData(docsKey, []);
+  queryClient.setQueryData(otherDocsKey, []);
+  queryClient.setQueryData(["collections"], []);
+  const { result } = renderHook(() => useIngest(collection), { wrapper });
+
+  await act(async () => {
+    await expect(result.current.mutateAsync({ files: [new File(["a"], "acta.pdf")] })).resolves.toEqual(uploadResponse);
+  });
+
+  expect(queryClient.getQueryState(docsKey)?.isInvalidated).toBe(true);
+  expect(queryClient.getQueryState(["collections"])?.isInvalidated).toBe(true);
+  expect(queryClient.getQueryState(otherDocsKey)?.isInvalidated).toBe(false);
+});
+
+test.each(["s2", undefined])("useChat agrega pregunta y respuesta con sugerencia %j", async (suggestionId) => {
+  mockFetch.mockResolvedValueOnce(Response.json(answer));
+  const { wrapper } = queryContext();
+  const { result } = renderHook(() => useChat(collection), { wrapper });
+
+  act(() => { void result.current.send(question, suggestionId); });
+  expect(result.current.pending).toBe(true);
+  expect(result.current.messages).toEqual([{ id: expect.any(String), role: "user", text: question }]);
+  expect(mockFetch).toHaveBeenCalledWith("/api/chat", expect.objectContaining({ method: "POST" }));
+  expect(JSON.parse(String(mockFetch.mock.calls[0][1]?.body))).toEqual({
+    question,
+    collection,
+    ...(suggestionId === undefined ? {} : { suggestion_id: suggestionId }),
+  });
+
+  await waitFor(() => expect(result.current.pending).toBe(false));
+  expect(result.current.messages[1]).toEqual({ id: expect.any(String), role: "assistant", text: answer.answer, response: answer });
+  expect(new Set(result.current.messages.map(({ id }) => id)).size).toBe(2);
+  expect(result.current.error).toBeNull();
+});
+
+test("useChat reintenta la última pregunta con la sugerencia y conserva un solo mensaje del usuario", async () => {
+  mockFetch
+    .mockResolvedValueOnce(Response.json({ code: "chat_failed", message: "Mensaje del servidor" }, { status: 500 }))
+    .mockResolvedValueOnce(Response.json(answer));
+  const { wrapper } = queryContext();
+  const { result } = renderHook(() => useChat(collection), { wrapper });
+  await act(async () => { await result.current.send(question, "s2"); });
+
+  expect(result.current.pending).toBe(false);
+  expect(result.current.error).toBeInstanceOf(ApiError);
+  expect(result.current.error).toMatchObject({ status: 500, code: "chat_failed", message: textos.errores.imprevisto });
+  expect(result.current.messages.map(({ role }) => role)).toEqual(["user"]);
+  const [userMessage] = result.current.messages;
+
+  act(() => { void result.current.retry(); });
+  expect(result.current.error).toBeNull();
+  expect(result.current.pending).toBe(true);
+  expect(mockFetch).toHaveBeenCalledTimes(2);
+  expect(mockFetch.mock.calls[1]).toEqual(mockFetch.mock.calls[0]);
+  expect(JSON.parse(String(mockFetch.mock.calls[1][1]?.body))).toEqual({ question, collection, suggestion_id: "s2" });
+  await waitFor(() => expect(result.current.pending).toBe(false));
+
+  expect(result.current.error).toBeNull();
+  expect(result.current.messages).toEqual([
+    userMessage,
+    { id: expect.any(String), role: "assistant", text: answer.answer, response: answer },
+  ]);
+});
