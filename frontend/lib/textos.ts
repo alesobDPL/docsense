@@ -36,6 +36,8 @@ export const textos = {
     subiendo: (percent: number) => `Subiendo archivos… ${percent} %`,
     indexando: (count: number) => `Indexando ${count} documentos…`,
     completada: "Los documentos ya están disponibles.",
+    archivoIndexando: "Indexando…",
+    archivoListo: "Listo",
   },
   chat: {
     tituloVacio: "Pregunta sobre tus documentos",
@@ -61,7 +63,7 @@ export const textos = {
     citadoEn: (n: number) => `Citado en la respuesta [${n}]`,
   },
   errores: {
-    missing_api_key: "El chat y la subida no están disponibles. Contacta con quien administra docsense.",
+    missing_api_key: "Falta la clave de OpenAI. Ponla como OPENAI_API_KEY en el archivo .env y reinicia docsense.",
     demo_read_only: "En modo demo puedes consultar los documentos de ejemplo. Para cambiar los documentos, usa una colección fuera de la demo.",
     invalid_doc_id: "No pude abrir ese documento. Vuelve a elegirlo en la lista de fuentes.",
     file_not_found: "El PDF de este documento no está disponible. Vuelve a subir el archivo.",
@@ -74,6 +76,7 @@ export const textos = {
   },
   demo: {
     distintivo: "Modo demo · sin costo",
+    subidaDeshabilitada: "En modo demo no se pueden subir archivos.",
     preguntaLibre: "En modo demo solo puedes usar las preguntas sugeridas. Elige una para ver la respuesta.",
     sugeridas: [
       { id: "s1", text: "¿Qué temperatura deben mantener los envíos refrigerados?" },
