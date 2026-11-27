@@ -9,6 +9,8 @@ if str(ROOT) not in sys.path:
 # 2) Vars de entorno por defecto (ajústalas a tu gusto)
 @pytest.fixture(autouse=True)
 def _env_defaults(monkeypatch):
+    from backend.settings import get_settings
+
     monkeypatch.setenv("FAKE_LLM", "1")
     monkeypatch.setenv("VSTORE_BACKEND", "chroma")
     monkeypatch.setenv("FORCE_CITATIONS", "1")
@@ -19,7 +21,23 @@ def _env_defaults(monkeypatch):
     monkeypatch.setenv("RAG_TOPK", "12")
     monkeypatch.setenv("RERANK_TOPK", "6")
     monkeypatch.setenv("MAX_CTX_CHARS", "9000")
+    get_settings.cache_clear()
     yield
+    get_settings.cache_clear()
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from backend.main import create_app
+    from backend.settings import get_settings
+
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FAKE_LLM", "1")
+    get_settings.cache_clear()
+    with TestClient(create_app()) as test_client:
+        yield test_client
 
 
 @pytest.fixture
