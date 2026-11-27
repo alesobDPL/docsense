@@ -15,7 +15,7 @@ Usar `proyecto-ordenado` en modo **Retomar**. No abrir specs, plans, bitácora n
 
 ## Modelo
 
-La sesión corre en Sonnet y coordina. Al *retomemos*, ejecuta el siguiente paso de `estado.ps1` sin preguntar qué modelo usar. El propietario autoriza delegar sin preguntar en un **subagente Opus** (herramienta Agent, `model: "opus"`) el diseño, la hoja de ruta, el plan, la redacción de los encargos de cada lote, las decisiones de arquitectura, contratos, alcance, seguridad e integridad de datos, los hallazgos críticos y la revisión final. Sonnet sigue desde su dictamen. El subagente solo escribe borradores **Propuestos** en `docs/` y no aprueba nada.
+La sesión corre en Sonnet y coordina. Al *retomemos*, ejecuta el siguiente paso de `estado.ps1` sin preguntar qué modelo usar. El propietario autoriza delegar sin preguntar en un **subagente Opus** (herramienta Agent, `model: "opus"`) el diseño, la hoja de ruta, el plan, los encargos de un lote ambiguo, las decisiones de arquitectura, contratos, alcance, seguridad e integridad de datos, los hallazgos críticos y la revisión final. Sonnet sigue desde su dictamen. El subagente solo escribe borradores **Propuestos** en `docs/` y no aprueba nada. Sonnet redacta los encargos de cada lote desde el plan.
 
 ## Frontend
 
