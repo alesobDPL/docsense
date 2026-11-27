@@ -2,7 +2,7 @@
 
 [Volver al inicio](00-inicio.md)
 
-Estado: **Propuesto** el 2026-11-25. Dice **qué** se construye y en qué orden, sin detalle de implementación: cada funcionalidad tiene su propio spec y plan justo antes de implementarse.
+Estado: **Aprobado** el 2026-11-27. Dice **qué** se construye y en qué orden, sin detalle de implementación: cada funcionalidad tiene su propio spec y plan justo antes de implementarse.
 
 ## Funcionalidades
 
