@@ -7,7 +7,6 @@ import "react-pdf/dist/Page/TextLayer.css";
 import { EmptyState } from "@/components/comun/EmptyState";
 import { Skeleton } from "@/components/comun/Skeleton";
 import type { Citation } from "@/lib/api/types";
-import { scaleRects } from "@/lib/highlight";
 import { textos } from "@/lib/textos";
 import { CitedNote } from "./CitedNote";
 import { HighlightLayer } from "./HighlightLayer";
@@ -68,7 +67,6 @@ function ViewerPage({ page, width, citation, aspectRatio }: {
   const [canvasRef, renderedWidth] = useMeasuredWidth();
   const activeCitation = status === "ready" && citation?.page === page ? citation : undefined;
   const highlight = activeCitation?.highlight;
-  const firstRect = highlight && scaleRects(highlight, renderedWidth)[0];
 
   if (status === "error") return <p role="alert">{textos.errores.imprevisto}</p>;
   return (
@@ -78,28 +76,20 @@ function ViewerPage({ page, width, citation, aspectRatio }: {
           {labels.pasajeNoMarcado}
         </p>
       )}
-      {/* La fila superior reserva espacio si la nota es más alta que el margen sobre el pasaje. */}
-      <div className="grid" style={{ gridTemplateRows: `auto ${firstRect?.top ?? 0}px auto` }}>
-        <div className="relative col-start-1 row-start-2 row-end-4 self-start bg-paper brightness-paper">
-          {status === "loading" && <PageSkeleton aspectRatio={aspectRatio} />}
-          <div className={status === "loading" ? "absolute inset-0" : undefined}>
-            <Page
-              pageNumber={page} width={width} canvasRef={canvasRef} suspense={false}
-              renderAnnotationLayer={false} loading={null} error={textos.errores.imprevisto}
-              onLoadError={() => setStatus("error")} onRenderError={() => setStatus("error")}
-              onRenderSuccess={() => setStatus("ready")}
-            />
-          </div>
-          {highlight && <HighlightLayer highlight={highlight} renderedWidth={renderedWidth} />}
+      {activeCitation && highlight && (
+        <CitedNote n={activeCitation.n} quote={activeCitation.quote} />
+      )}
+      <div className="relative bg-paper brightness-paper">
+        {status === "loading" && <PageSkeleton aspectRatio={aspectRatio} />}
+        <div className={status === "loading" ? "absolute inset-0" : undefined}>
+          <Page
+            pageNumber={page} width={width} canvasRef={canvasRef} suspense={false}
+            renderAnnotationLayer={false} loading={null} error={textos.errores.imprevisto}
+            onLoadError={() => setStatus("error")} onRenderError={() => setStatus("error")}
+            onRenderSuccess={() => setStatus("ready")}
+          />
         </div>
-        {activeCitation && highlight && (
-          <div
-            className="z-10 col-start-1 row-start-1 row-end-3 min-w-0 self-end pb-1"
-            style={{ marginLeft: `min(${firstRect?.left ?? 0}px, 25%)` }}
-          >
-            <CitedNote n={activeCitation.n} quote={activeCitation.quote} />
-          </div>
-        )}
+        {highlight && <HighlightLayer highlight={highlight} renderedWidth={renderedWidth} />}
       </div>
     </div>
   );

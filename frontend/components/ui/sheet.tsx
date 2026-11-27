@@ -39,12 +39,13 @@ const sheetSides = {
 
 type SheetContentProps = React.ComponentPropsWithoutRef<typeof SheetPrimitive.Content> & {
   side?: keyof typeof sheetSides
+  hideClose?: boolean
 }
 
 const SheetContent = React.forwardRef<
   React.ComponentRef<typeof SheetPrimitive.Content>,
   SheetContentProps
->(({ side = "right", className, children, ...props }, ref) => (
+>(({ side = "right", hideClose = false, className, children, ...props }, ref) => (
   <SheetPortal>
     <SheetOverlay />
     <SheetPrimitive.Content
@@ -57,10 +58,12 @@ const SheetContent = React.forwardRef<
       )}
       {...props}
     >
-      <SheetPrimitive.Close className="absolute right-2 top-2 grid size-11 place-items-center rounded-control text-ink-2 hover:bg-side disabled:pointer-events-none">
-        <X aria-hidden="true" className="size-4" />
-        <span className="sr-only">{textos.app.cerrar}</span>
-      </SheetPrimitive.Close>
+      {!hideClose && (
+        <SheetPrimitive.Close className="absolute right-2 top-2 grid size-11 place-items-center rounded-control text-ink-2 hover:bg-side disabled:pointer-events-none">
+          <X aria-hidden="true" className="size-4" />
+          <span className="sr-only">{textos.app.cerrar}</span>
+        </SheetPrimitive.Close>
+      )}
       {children}
     </SheetPrimitive.Content>
   </SheetPortal>
