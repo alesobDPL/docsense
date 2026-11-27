@@ -61,6 +61,8 @@ export const textos = {
     cerrar: "Cerrar visor",
     pasajeNoMarcado: "No pude marcar el pasaje exacto; está en esta página.",
     citadoEn: (n: number) => `Citado en la respuesta [${n}]`,
+    archivoNoGuardado: "Cuando se añadió este documento, la aplicación aún no guardaba los archivos. Para verlo, vuelve a subirlo.",
+    volverASubir: "Volver a subir",
   },
   errores: {
     missing_api_key: "Falta la clave de OpenAI. Ponla como OPENAI_API_KEY en el archivo .env y reinicia docsense.",
@@ -77,7 +79,7 @@ export const textos = {
   demo: {
     distintivo: "Modo demo · sin costo",
     subidaDeshabilitada: "En modo demo no se pueden subir archivos.",
-    preguntaLibre: "En modo demo solo puedes usar las preguntas sugeridas. Elige una para ver la respuesta.",
+    preguntaLibre: "En modo demo solo puedes usar las preguntas sugeridas. Para preguntar lo que quieras, clona el repositorio y usa tu propia clave de OpenAI.",
     sugeridas: [
       { id: "s1", text: "¿Qué temperatura deben mantener los envíos refrigerados?" },
       { id: "s2", text: "¿Cuánto tiempo se guardan los registros de temperatura?" },

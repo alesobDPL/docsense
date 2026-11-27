@@ -28,6 +28,18 @@ test("las preguntas desde títulos se limitan a cuatro", () => {
   expect(textos.chat.preguntasDesdeTitulos([])).toEqual([]);
 });
 
+test("el visor explica cómo recuperar un archivo antiguo", () => {
+  expect(textos.visor.archivoNoGuardado).toBe(
+    "Cuando se añadió este documento, la aplicación aún no guardaba los archivos. Para verlo, vuelve a subirlo.",
+  );
+  expect(textos.visor.volverASubir).toBe("Volver a subir");
+});
+
+test("la demo explica cómo hacer preguntas libres", () => {
+  expect(textos.demo.preguntaLibre).toContain("solo puedes usar las preguntas sugeridas");
+  expect(textos.demo.preguntaLibre).toContain("clona el repositorio y usa tu propia clave de OpenAI");
+});
+
 test("las preguntas de demo conservan sus identificadores y textos", () => {
   expect(textos.demo.sugeridas).toEqual([
     { id: "s1", text: "¿Qué temperatura deben mantener los envíos refrigerados?" },
