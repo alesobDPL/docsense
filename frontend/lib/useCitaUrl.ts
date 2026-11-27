@@ -20,12 +20,11 @@ export function useCitaUrl() {
   function show(query: URLSearchParams) {
     const url = pathname + "?" + query.toString();
     if (doc) {
-      // Cambiar de cita dentro del visor conserva la entrada que lleva de vuelta al chat.
-      router.replace(url);
-    } else {
-      openedHere.current = true;
-      router.push(url);
+      // La entrada anterior al nuevo visor debe llevar al chat incluso al cambiar de cita.
+      window.history.replaceState(window.history.state, "", pathname);
     }
+    openedHere.current = true;
+    router.push(url);
   }
 
   function open(citation: Citation) {

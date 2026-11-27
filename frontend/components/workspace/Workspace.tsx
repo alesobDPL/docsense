@@ -10,7 +10,7 @@ import { ErrorBanner } from "@/components/comun/ErrorBanner";
 import { Skeleton } from "@/components/comun/Skeleton";
 import { SourcesSidebar } from "@/components/fuentes/SourcesSidebar";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { fileUrl, mensajeDeError } from "@/lib/api/client";
+import { fileUrl } from "@/lib/api/client";
 import { useChat, useCollections, useConfig, useDocs } from "@/lib/api/hooks";
 import { textos } from "@/lib/textos";
 import { useCitaUrl } from "@/lib/useCitaUrl";
@@ -136,6 +136,7 @@ export function Workspace({ coleccion }: { coleccion: string }) {
             {viewport === "escritorio" ? viewer : (
               <Sheet open={Boolean(viewer)} onOpenChange={(open) => { if (!open) url.close(); }}>
                 <SheetContent side="right" aria-describedby={undefined}
+                  onEscapeKeyDown={(event) => event.stopPropagation()}
                   onCloseAutoFocus={(event) => event.preventDefault()}
                   className="flex flex-col px-0 pb-0 [&>section]:flex-1">
                   <SheetTitle className="sr-only">{textos.visor.titulo}</SheetTitle>

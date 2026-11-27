@@ -25,7 +25,7 @@ export function MobileTabs({ chat, viewer, sources, sourcesOpen, onShowSources, 
         hidden={Boolean(viewer) || sourcesOpen}>
         {chat}
       </TabsContent>
-      <TabsContent value="source" className="m-0 grid min-h-0 min-w-0 flex-1">
+      <TabsContent value="source" className="m-0 min-h-0 min-w-0 flex-1 data-[state=active]:grid">
         {viewer}
       </TabsContent>
     </Tabs>

@@ -22,10 +22,10 @@ export function useUploads(collection: string, maxFiles: number) {
       setUploads((current) => [...current, ...items.map((item) => ({
         ...item, status: "error" as const, errorCode: "too_many_files",
       }))]);
-      return;
+      return false;
     }
     setUploads((current) => [...current, ...items]);
-    await Promise.all(files.map(async (file, index) => {
+    const results = await Promise.all(files.map(async (file, index) => {
       const { id } = items[index];
       try {
         await mutateAsync({
@@ -33,10 +33,13 @@ export function useUploads(collection: string, maxFiles: number) {
           onProgress: (pct) => update(id, { pct, status: pct >= 100 ? "indexando" : "subiendo" }),
         });
         update(id, { pct: 100, status: "listo" });
+        return true;
       } catch (error) {
         update(id, { status: "error", errorCode: error instanceof ApiError ? error.code : "imprevisto" });
+        return false;
       }
     }));
+    return results.every(Boolean);
   }
   const pending = uploads.filter(({ status }) => status === "subiendo" || status === "indexando").length;
   return { uploads, upload, pending };
