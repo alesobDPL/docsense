@@ -82,7 +82,7 @@ test("P2 muestra el progreso y los estados de cada archivo", () => {
     { name: "en-indice.pdf", status: "indexando", pct: 100 },
     { name: "listo.pdf", status: "listo", pct: 100 },
   ]} />);
-  const [uploading, indexing, ready] = screen.getAllByRole("listitem").map(within);
+  const [uploading, indexing, ready] = screen.getAllByRole("listitem").map((item) => within(item));
   expect(uploading.getByRole("progressbar", { name: "en-subida.pdf" })).toHaveValue(40);
   expect(uploading.getByText(textos.subida.subiendo(40))).toBeInTheDocument();
   expect(indexing.getByText("en-indice.pdf")).toBeInTheDocument();

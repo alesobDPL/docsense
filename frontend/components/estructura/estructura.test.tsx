@@ -91,11 +91,7 @@ test("el tema ofrece las tres preferencias y comunica la elegida", async () => {
   render(<TooltipProvider><ThemeToggle /></TooltipProvider>);
   const trigger = screen.getByRole("button", { name: textos.header.tema });
 
-  for (const [theme, label] of [
-    ["light", textos.header.temaClaro],
-    ["dark", textos.header.temaOscuro],
-    ["system", textos.header.temaSistema],
-  ]) {
+  for (const label of [textos.header.temaClaro, textos.header.temaOscuro, textos.header.temaSistema]) {
     await user.click(trigger);
     expect(screen.getByRole("menuitemradio", { name: textos.header.temaSistema })).toBeChecked();
     await user.click(screen.getByRole("menuitemradio", { name: label }));
