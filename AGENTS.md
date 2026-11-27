@@ -40,14 +40,17 @@ Las pruebas no usan claves reales: `FAKE_LLM=1` sustituye embeddings y chat por 
 
 | Acción | Comando |
 | --- | --- |
-| Instalar | `pip install -r backend/requirements.txt -r frontend/requirements.txt pytest` |
+| Instalar (backend y pruebas) | `pip install -r requirements-dev.txt` |
+| Instalar (frontend nuevo) | `cd frontend && npm ci` |
 | Desarrollo (API) | `uvicorn backend.main:app --reload --port 8000` |
 | Desarrollo (UI) | `streamlit run frontend/app.py` |
 | Todo con Docker | `docker compose up --build` |
 | Pruebas (todas) | `pytest -q` |
 | Pruebas (un archivo) | `pytest -q tests/<archivo>.py` |
+| Pruebas (frontend) | `cd frontend && npm test -- --run` |
 | Pruebas visuales (capturas) | pendiente: se define en el spec del rediseño |
-| Lint | pendiente |
+| Lint (frontend) | `cd frontend && npm run lint` |
+| Build (frontend) | `cd frontend && npm run build` |
 | Tipos | pendiente |
 
 <!-- integrar-lote.ps1 ejecuta el comando de "Pruebas (todas)", escrito entre comillas invertidas, si no recibe -Prueba. -->

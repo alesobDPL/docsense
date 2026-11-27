@@ -6,16 +6,16 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 
 - **Fase:** implementación
 - **Funcionalidad activa:** F1 · espacio de trabajo con citas navegables (spec: [Aprobado 2026-11-26](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) · plan: [Aprobado 2026-11-27](superpowers/plans/2026-11-26-f1-interfaz-citas.md) · rama: `feat/interfaz-citas`)
-- **Lote en curso:** 0 (contratos compartidos), de 6.
-- **Último avance:** spec y plan de F1 aprobados; encargos del lote 0 redactados y listos.
+- **Lote en curso:** 1 (backend de archivos y citas), de 6. Lote 0 integrado.
+- **Último avance:** lote 0 integrado en `feat/interfaz-citas` (contratos del backend y esqueleto del frontend); `pytest -q` da 21 pruebas verdes.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** lanzar lote 0 (E1 y E2 en paralelo) → Sonnet.
+- **Siguiente paso:** redactar los encargos del lote 1 → subagente Opus.
 - **Última bitácora:** diseño y plan de F1 (2026-11-27, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
-| E1 · contratos del backend | 0 | listo | lanzar |
-| E2 · esqueleto del frontend | 0 | listo | lanzar |
+| E1 · contratos del backend | 0 | integrado | ninguno |
+| E2 · esqueleto del frontend | 0 | integrado | ninguno |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
