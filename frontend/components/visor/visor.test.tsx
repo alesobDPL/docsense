@@ -33,14 +33,11 @@ const measurements = new Map<Element, (width: number) => void>();
 
 beforeEach(() => {
   vi.stubGlobal("ResizeObserver", class {
-    constructor(private callback: ResizeObserverCallback) {}
+    constructor(private callback: (entries: { target: Element; contentRect: { width: number } }[]) => void) {}
     private targets = new Set<Element>();
 
     observe(target: HTMLElement) {
-      const measure = (width: number) => this.callback(
-        [{ target, contentRect: { width } } as ResizeObserverEntry],
-        this as unknown as ResizeObserver,
-      );
+      const measure = (width: number) => this.callback([{ target, contentRect: { width } }]);
       this.targets.add(target);
       measurements.set(target, measure);
       measure(target instanceof HTMLCanvasElement ? parseFloat(target.style.width) : 600);
@@ -149,7 +146,9 @@ test("la barra identifica el documento, navega y respeta los extremos", async ()
   const next = screen.getByRole("button", { name: labels.siguiente });
   await user.click(previous);
   await user.click(next);
-  expect(props.onPageChange.mock.calls).toEqual([[2], [4]]);
+  expect(props.onPageChange).toHaveBeenCalledTimes(2);
+  expect(props.onPageChange).toHaveBeenNthCalledWith(1, 2);
+  expect(props.onPageChange).toHaveBeenNthCalledWith(2, 4);
   rerender(<PdfViewer {...props} page={1} />);
   expect(previous).toBeDisabled();
   rerender(<PdfViewer {...props} page={5} citation={undefined} />);
