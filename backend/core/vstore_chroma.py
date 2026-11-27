@@ -1,31 +1,46 @@
 # backend/core/vstore_chroma.py
 import os
+import re
+from functools import lru_cache
+from pathlib import Path
 from typing import List, Dict, Any, Optional
 import chromadb
 from chromadb.config import Settings
+from chromadb.errors import NotFoundError
 
-BASE_DIR = os.path.join(".", "data", "chroma")
-os.makedirs(BASE_DIR, exist_ok=True)
+from backend.settings import get_settings
+from backend.storage import _sha1_hex
 
-# Un ÚNICO cliente persistente para todo el proyecto
-_client = chromadb.PersistentClient(
-    path=BASE_DIR, settings=Settings(allow_reset=True)  # opcional, útil en dev
-)
+# En Windows, cargar los bindings después de SciPy puede fallar al escribir vectores.
+if os.name == "nt":
+    import chromadb.api.rust  # noqa: F401
 
-COLLECTION_NAME = "docs"  # usamos 1 collection por “colección lógica” de tu app
+COLLECTION_PREFIX = "docs__"
+HASHED_PREFIX = "docs_hashed__"
 
 
-def _get_or_create_collection(collection_name: str):
-    """
-    Mantenemos un 'namespace' por colección de tu app usando
-    un nombre compuesto: p.ej., docs__<collection_name>
-    """
-    name = f"{COLLECTION_NAME}__{collection_name}"
-    # Intenta obtener; si no existe, crea con metadatos y espacio coseno
+@lru_cache(maxsize=16)
+def _client_for_path(path: Path):
+    return chromadb.PersistentClient(path=str(path), settings=Settings(allow_reset=True))
+
+
+def _client():
+    return _client_for_path((get_settings().data_dir / "chroma").resolve())
+
+
+def _collection_key(collection_name: str) -> str:
+    name = COLLECTION_PREFIX + collection_name
+    # Conserva las claves existentes y deriva una clave para nombres fuera del formato de Chroma.
+    if ".." not in name and re.fullmatch(r"[a-zA-Z0-9._-]{2,511}[a-zA-Z0-9]", name):
+        return name
+    return HASHED_PREFIX + _sha1_hex(collection_name.encode("utf-8"))
+
+
+def _get_collection(collection_name: str):
     try:
-        return _client.get_collection(name=name)
-    except Exception:
-        return _client.create_collection(name=name, metadata={"space": "cosine"})
+        return _client().get_collection(name=_collection_key(collection_name))
+    except NotFoundError:
+        return None
 
 
 def _chunked(iterable, size: int):
@@ -40,9 +55,11 @@ def upsert_chunks(
     ids: List[str],
     embed_fn,
 ):
-    col = _get_or_create_collection(collection_name)
-    # Obtén embeddings en lote
     vecs = embed_fn(chunks)
+    col = _client().get_or_create_collection(
+        name=_collection_key(collection_name),
+        metadata={"space": "cosine", "collection_name": collection_name},
+    )
 
     # Algunas versiones de Chroma ya traen 'upsert'; si no, hacemos delete+add
     has_upsert = hasattr(col, "upsert")
@@ -81,7 +98,9 @@ def query(
     k: int = 6,
     where: Optional[Dict[str, Any]] = None,
 ):
-    col = _get_or_create_collection(collection_name)
+    col = _get_collection(collection_name)
+    if col is None:
+        return {key: [[] for _ in query_texts] for key in ("documents", "metadatas", "ids", "scores")}
     q_embs = embed_fn(query_texts)
 
 
@@ -100,7 +119,9 @@ def query(
 
 
 def load_collection(collection_name: str):
-    col = _get_or_create_collection(collection_name)
+    col = _get_collection(collection_name)
+    if col is None:
+        return [], [], []
     # 'ids' no se pasa en include (no es válido). Igual viene en la respuesta.
     got = col.get(include=["documents", "metadatas"])
     docs = got.get("documents", []) or []
@@ -110,9 +131,19 @@ def load_collection(collection_name: str):
 
 
 def clear_collection(collection_name: str):
-    name = f"{COLLECTION_NAME}__{collection_name}"
     try:
-        _client.delete_collection(name)
-    except Exception:
-        # Si no existe o ya está borrada, ignoramos
+        _client().delete_collection(_collection_key(collection_name))
+    except NotFoundError:
         pass
+
+
+def list_collections() -> list[str]:
+    names = []
+    for collection in _client().list_collections():
+        if collection.name.startswith(COLLECTION_PREFIX):
+            names.append(collection.name.removeprefix(COLLECTION_PREFIX))
+        elif collection.name.startswith(HASHED_PREFIX):
+            name = (collection.metadata or {}).get("collection_name")
+            if isinstance(name, str):
+                names.append(name)
+    return sorted(names)

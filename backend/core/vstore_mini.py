@@ -1,65 +1,91 @@
-# backend/core/vstore_mini.py
+import json
+import os
+import re
+import tempfile
 from io import BytesIO
-import os, json, tempfile
+from pathlib import Path
+
 import numpy as np
 
-DATA_DIR = os.path.join(".", "data", "mini_store")
-os.makedirs(DATA_DIR, exist_ok=True)
+from backend.settings import get_settings
+from backend.storage import _sha1_hex
+
+
+def _data_dir() -> Path:
+    return get_settings().data_dir / "mini_store"
+
+
+def _file_base(name: str) -> tuple[Path, str]:
+    # Conserva las rutas existentes de nombres utilizables como nombres de archivo.
+    if len(name.encode("utf-8")) <= 245 and not re.search(r'[<>:"/\\|?*\x00-\x1f]', name):
+        return _data_dir(), name
+    return _data_dir() / ".names", _sha1_hex(name.encode("utf-8"))
+
 
 def _paths(name):
-    base = os.path.join(DATA_DIR, name)
-    return (base + "_vecs.npy", base + "_meta.json", base + "_docs.json", base + "_ids.json")
+    directory, stem = _file_base(name)
+    return tuple(directory / f"{stem}_{suffix}" for suffix in ("vecs.npy", "meta.json", "docs.json", "ids.json"))
+
 
 def _atomic_write(path, data_bytes: bytes):
-    # escribe a tmp y renombra (mejora contra corrupción por concurrencia)
-    d = os.path.dirname(path)
-    fd, tmp = tempfile.mkstemp(dir=d, prefix=".swap_", suffix=".tmp")
-    with os.fdopen(fd, "wb") as f:
-        f.write(data_bytes)
-    os.replace(tmp, path)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".swap_", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as file:
+            file.write(data_bytes)
+        os.replace(tmp, path)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
+def _read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _write_json(path, value):
+    _atomic_write(path, json.dumps(value, ensure_ascii=False).encode("utf-8"))
+
 
 def upsert_chunks(collection_name, chunks, metas, ids, embed_fn):
     vecs_path, meta_path, docs_path, ids_path = _paths(collection_name)
-    new_embs = np.asarray(embed_fn(chunks), dtype=np.float32)
+    embs = np.asarray(embed_fn(chunks), dtype=np.float32)
 
-    if os.path.exists(vecs_path):
-        old = np.load(vecs_path, mmap_mode="r")
-        embs = np.concatenate([np.asarray(old), new_embs], axis=0)
-        with open(meta_path) as f: old_meta = json.load(f)
-        with open(docs_path) as f: old_docs = json.load(f)
-        with open(ids_path) as f:  old_ids  = json.load(f)
+    if vecs_path.is_file():
+        old_docs, old_meta, old_ids = load_collection(collection_name)
+        embs = np.concatenate([np.load(vecs_path), embs], axis=0)
         metas = old_meta + metas
         chunks = old_docs + chunks
-        ids    = old_ids + ids
-    else:
-        embs = new_embs
+        ids = old_ids + ids
 
-    # np.save no es atómico → usamos buffer en memoria + _atomic_write
+    latest_index = {chunk_id: index for index, chunk_id in enumerate(ids)}
+    keep = list(latest_index.values())
     buf = BytesIO()
-    np.save(buf, embs)
+    np.save(buf, embs[keep])
+
+    directory, stem = _file_base(collection_name)
+    directory.mkdir(parents=True, exist_ok=True)
+    if directory.name == ".names":
+        _write_json(directory / f"{stem}_name.json", collection_name)
+    _write_json(meta_path, [metas[index] for index in keep])
+    _write_json(docs_path, [chunks[index] for index in keep])
+    _write_json(ids_path, list(latest_index))
     _atomic_write(vecs_path, buf.getvalue())
-    _atomic_write(meta_path, json.dumps(metas, ensure_ascii=False).encode("utf-8"))
-    _atomic_write(docs_path, json.dumps(chunks, ensure_ascii=False).encode("utf-8"))
-    _atomic_write(ids_path,  json.dumps(ids, ensure_ascii=False).encode("utf-8"))
+
 
 def query(collection_name, query_texts, embed_fn, k=6, where=None):
-    vecs_path, meta_path, docs_path, ids_path = _paths(collection_name)
-    if not os.path.exists(vecs_path):
-        return {"documents":[[]], "metadatas":[[]], "ids":[[]]}
+    vecs_path, _, _, _ = _paths(collection_name)
+    if not vecs_path.is_file():
+        return {"documents": [[]], "metadatas": [[]], "ids": [[]]}
 
-    embs = np.load(vecs_path, mmap_mode="r")  # (N,D) sin cargar todo a RAM
-    with open(meta_path) as f: metas = json.load(f)
-    with open(docs_path) as f: docs  = json.load(f)
-    with open(ids_path)  as f: ids   = json.load(f)
+    embs = np.load(vecs_path, mmap_mode="r")
+    docs, metas, ids = load_collection(collection_name)
 
-    # filtro 'where' simple (p.ej. {"doc_title": "X"})
     mask = np.ones(len(docs), dtype=bool)
     if where and "doc_title" in where:
         target = where["doc_title"]
-        mask = np.array([(m.get("doc_title")==target) for m in metas], dtype=bool)
+        mask = np.array([meta.get("doc_title") == target for meta in metas], dtype=bool)
     idx_all = np.where(mask)[0]
     if idx_all.size == 0:
-        return {"documents":[[]], "metadatas":[[]], "ids":[[]]}
+        return {"documents": [[]], "metadatas": [[]], "ids": [[]]}
 
     A = np.asarray(embed_fn(query_texts), dtype=np.float32)
     A = A / (np.linalg.norm(A, axis=1, keepdims=True) + 1e-9)
@@ -69,25 +95,33 @@ def query(collection_name, query_texts, embed_fn, k=6, where=None):
     topk_local = np.argsort(-sims, axis=1)[:, :k]
 
     out_docs, out_meta, out_ids = [], [], []
-    for r in range(topk_local.shape[0]):
-        loc = topk_local[r]
-        sel = idx_all[loc]
-        out_docs.append([docs[i] for i in sel])
-        out_meta.append([metas[i] for i in sel])
-        out_ids.append([ids[i] for i in sel])
+    for row in topk_local:
+        selected = idx_all[row]
+        out_docs.append([docs[index] for index in selected])
+        out_meta.append([metas[index] for index in selected])
+        out_ids.append([ids[index] for index in selected])
     return {"documents": out_docs, "metadatas": out_meta, "ids": out_ids}
+
 
 def load_collection(collection_name):
     vecs_path, meta_path, docs_path, ids_path = _paths(collection_name)
-    if not os.path.exists(vecs_path):
+    if not vecs_path.is_file():
         return [], [], []
-    with open(meta_path) as f: metas = json.load(f)
-    with open(docs_path) as f: docs  = json.load(f)
-    with open(ids_path)  as f: ids   = json.load(f)
-    return docs, metas, ids
+    return _read_json(docs_path), _read_json(meta_path), _read_json(ids_path)
+
 
 def clear_collection(collection_name):
-    for p in _paths(collection_name):
-        try:
-            if os.path.exists(p): os.remove(p)
-        except: pass
+    for path in _paths(collection_name):
+        path.unlink(missing_ok=True)
+    directory, stem = _file_base(collection_name)
+    if directory.name == ".names":
+        (directory / f"{stem}_name.json").unlink(missing_ok=True)
+
+
+def list_collections() -> list[str]:
+    base = _data_dir()
+    names = [path.name.removesuffix("_vecs.npy") for path in base.glob("*_vecs.npy") if path.is_file()]
+    for path in (base / ".names").glob("*_vecs.npy"):
+        name_path = path.with_name(path.name.removesuffix("_vecs.npy") + "_name.json")
+        names.append(_read_json(name_path))
+    return sorted(names)

@@ -1,6 +1,8 @@
 import hashlib
 import os
 import re
+import shutil
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -39,3 +41,24 @@ def pdf_path(collection: str, doc_id: str) -> Path:
 
 def has_file(collection: str, doc_id: str) -> bool:
     return pdf_path(collection, doc_id).is_file()
+
+
+def save_pdf(collection: str, doc_id: str, data: bytes) -> Path:
+    path = pdf_path(collection, doc_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = tempfile.NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False)
+    temp_path = Path(temp.name)
+    try:
+        with temp:
+            temp.write(data)
+        os.replace(temp_path, path)
+    finally:
+        temp_path.unlink(missing_ok=True)
+    return path
+
+
+def delete_collection_files(collection: str) -> None:
+    try:
+        shutil.rmtree(collection_dir(collection))
+    except FileNotFoundError:
+        pass
