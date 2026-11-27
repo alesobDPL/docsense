@@ -9,13 +9,16 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 - **Lote en curso:** 1 (backend de archivos y citas), de 6. Lote 0 integrado.
 - **Último avance:** lote 0 integrado en `feat/interfaz-citas` (contratos del backend y esqueleto del frontend); `pytest -q` da 21 pruebas verdes.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** redactar los encargos del lote 1 → subagente Opus.
-- **Última bitácora:** diseño y plan de F1 (2026-11-27, privada).
+- **Siguiente paso:** lanzar el lote 1 (E3, E4 y E5 en paralelo) → Sonnet, tras el sí del propietario a cuatro decisiones de diseño.
+- **Última bitácora:** lote 0 integrado (2026-11-27, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
 | E1 · contratos del backend | 0 | integrado | ninguno |
 | E2 · esqueleto del frontend | 0 | integrado | ninguno |
+| E3 · archivos y colecciones | 1 | listo | lanzar |
+| E4 · citas y pasaje | 1 | listo | lanzar |
+| E5 · marcadores y `citations` | 1 | listo | lanzar |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
