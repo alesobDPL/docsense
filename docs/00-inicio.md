@@ -2,15 +2,15 @@
 
 Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, comparaciones y clasificación por temas.
 
-## Estado actual · actualizado 2026-11-27
+## Estado actual · actualizado 2026-11-28
 
 - **Fase:** implementación
 - **Funcionalidad activa:** F1 · espacio de trabajo con citas navegables (spec: [Aprobado 2026-11-26](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) · plan: [Aprobado 2026-11-27](superpowers/plans/2026-11-26-f1-interfaz-citas.md) · rama: `feat/interfaz-citas`)
-- **Lote en curso:** lotes 0 a 4 integrados; falta el lote 5 (pruebas de extremo a extremo con Playwright).
-- **Último avance:** E12 (mensajes de error), E13 (espacio de trabajo) y E14 (Docker sin Streamlit) integrados en `feat/interfaz-citas`; pruebas del conjunto OK (backend, frontend, lint, tipos y build). Comprobado con Docker en modo demo: la cita abre el PDF en la página citada con el pasaje resaltado, en tema claro y oscuro.
-- **Bloqueos:** ninguno. Sin verificar visualmente el escritorio de 1280 px o más.
-- **Siguiente paso:** lote 5 (Playwright); luego la revisión final de la rama y el plan de F2. Nada se ha subido a `main`.
-- **Última bitácora:** lote 4 integrado (2026-11-27, privada).
+- **Lote en curso:** lotes 0 a 5 integrados; falta la revisión final de la rama.
+- **Último avance:** E15 (pruebas de extremo a extremo con Playwright) integrado en `feat/interfaz-citas`: 127 pruebas en 6 proyectos (3 viewports por 2 temas), 123 pasan y 4 se omiten por diseño, con capturas de referencia de Windows y axe sin violaciones serias. Corrigió de paso la región desplazable del visor, que el teclado no alcanzaba.
+- **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots` y no se ha ejecutado en GitHub) y una barra del visor que se parte en dos filas en paneles estrechos.
+- **Siguiente paso:** revisión final de la rama y plan de F2. Nada se ha subido a `main`.
+- **Última bitácora:** lote 5 integrado (2026-11-28, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E12 · mensajes de error | 4 | integrado | ninguno |
 | E13 · espacio de trabajo | 4 | integrado | ninguno |
 | E14 · Docker sin Streamlit | 4 | integrado | ninguno |
+| E15 · pruebas de extremo a extremo | 5 | integrado | ninguno |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).

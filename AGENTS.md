@@ -48,7 +48,7 @@ Las pruebas no usan claves reales: `FAKE_LLM=1` sustituye embeddings y chat por 
 | Pruebas (todas) | `pytest -q` |
 | Pruebas (un archivo) | `pytest -q tests/<archivo>.py` |
 | Pruebas (frontend) | `cd frontend && npm test -- --run` |
-| Pruebas visuales (capturas) | pendiente: se define en el spec del rediseño |
+| Pruebas de extremo a extremo y capturas | `cd frontend && npx playwright test` (necesita Chromium y el backend en modo demo; actualizar capturas con `--update-snapshots`) |
 | Lint (frontend) | `cd frontend && npm run lint` |
 | Build (frontend) | `cd frontend && npm run build` |
 | Tipos | pendiente |
