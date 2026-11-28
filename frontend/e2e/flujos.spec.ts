@@ -52,13 +52,15 @@ test.describe("flujos de escritorio", { tag: "@solo-claro" }, () => {
       return route.abort();
     });
     await uploadInput(page).setInputFiles({ name: "notas.txt", mimeType: "text/plain", buffer: Buffer.from("Notas") });
-    await expect(page.getByRole("alert")).toHaveText(textos.errores.not_pdf);
+    const alert = page.getByRole("alert").filter({ hasText: textos.errores.not_pdf });
+    await expect(alert).toHaveText(textos.errores.not_pdf);
     expect(requests).toEqual([]);
   });
 
   test("el enlace de una colección inexistente lleva a la demo", async ({ page }) => {
     await page.goto("/c/no-existe");
-    await expect(page.getByRole("alert")).toHaveText(textos.workspace.coleccionInexistente);
+    const alert = page.getByRole("alert").filter({ hasText: textos.workspace.coleccionInexistente });
+    await expect(alert).toHaveText(textos.workspace.coleccionInexistente);
     await page.getByRole("link", { name: textos.workspace.abrirColeccion(collection) }).click();
     await expect(page).toHaveURL(demoPath);
     await expect(page.getByRole("heading", { name: textos.chat.sugerencias })).toBeVisible();

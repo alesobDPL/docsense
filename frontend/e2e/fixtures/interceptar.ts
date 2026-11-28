@@ -100,7 +100,7 @@ async function abstainedAnswer(page: Page) {
 async function failedChat(page: Page) {
   await page.route(chatRoute, route => route.fulfill({ status: 503, json: { code: "missing_api_key" } }));
   await askFirstQuestion(page);
-  const alert = page.getByRole("alert");
+  const alert = page.getByRole("alert").filter({ hasText: textos.errores.missing_api_key });
   await expect(alert.getByText(textos.errores.missing_api_key)).toBeVisible();
   await expect(alert.getByRole("button", { name: textos.app.reintentar })).toBeVisible();
 }
