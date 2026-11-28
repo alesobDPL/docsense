@@ -138,7 +138,7 @@ function Viewer({ fileUrl, page, citation, hasFile, onPageChange, onClose, onReu
         <ToolbarButton icon={X} label={labels.cerrar} onClick={onClose} />
       </header>
       <div
-        ref={pageContainer} tabIndex={-1} role="region" aria-label={total ? labels.pagina(page, total) : title}
+        ref={pageContainer} tabIndex={0} role="region" aria-label={total ? labels.pagina(page, total) : title}
         className={`min-h-0 min-w-0 flex-1 overflow-auto p-4 focus-visible:-outline-offset-2 ${focusRing}`}
       >
         {hasDocument ? (

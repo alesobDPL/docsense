@@ -189,7 +189,7 @@ test("el zoom usa pasos de 25 %, respeta los límites y mide el ancho dibujado",
 test("el foco empieza en la página y se puede cerrar con Escape o con el botón", async () => {
   const user = userEvent.setup();
   const { props } = openViewer();
-  expect(document.activeElement).toHaveAttribute("tabindex", "-1");
+  expect(document.activeElement).toHaveAttribute("tabindex", "0");
   expect(document.activeElement).toContainElement(screen.getByTestId("page"));
   await user.keyboard("{Escape}");
   expect(props.onClose).toHaveBeenCalledTimes(1);
