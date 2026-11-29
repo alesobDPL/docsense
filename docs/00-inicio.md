@@ -2,15 +2,15 @@
 
 Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, comparaciones y clasificación por temas.
 
-## Estado actual · actualizado 2026-11-28
+## Estado actual · actualizado 2026-11-29
 
 - **Fase:** implementación
 - **Funcionalidad activa:** F1 · espacio de trabajo con citas navegables (spec: [Aprobado 2026-11-26](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) · plan: [Aprobado 2026-11-27](superpowers/plans/2026-11-26-f1-interfaz-citas.md) · rama: `feat/interfaz-citas`)
-- **Lote en curso:** lotes 0 a 5 integrados; falta la revisión final de la rama.
-- **Último avance:** E15 (pruebas de extremo a extremo con Playwright) integrado en `feat/interfaz-citas`: 127 pruebas en 6 proyectos (3 viewports por 2 temas), 123 pasan y 4 se omiten por diseño, con capturas de referencia de Windows y axe sin violaciones serias. Corrigió de paso la región desplazable del visor, que el teclado no alcanzaba.
+- **Lote en curso:** lotes 0 a 6 integrados; la revisión final de la rama ya se hizo y su corrección (E16) está integrada.
+- **Último avance:** E16 (corrección de CI y ajustes de configuración) integrado en `feat/interfaz-citas`: el job `test` de CI instala las dependencias de pruebas, `.dockerignore` deja fuera los `.env*`, hay una sección de arranque en el README y las pruebas del backend fijan el modo demo apagado. 98 pruebas del backend pasan.
 - **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots` y no se ha ejecutado en GitHub) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** revisión final de la rama y plan de F2. Nada se ha subido a `main`.
-- **Última bitácora:** lote 5 integrado (2026-11-28, privada).
+- **Siguiente paso:** decidir el merge a `main` y el primer push (para ver correr CI); después el plan de F2. Nada se ha subido a `main`.
+- **Última bitácora:** lote 6 integrado (2026-11-29, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E13 · espacio de trabajo | 4 | integrado | ninguno |
 | E14 · Docker sin Streamlit | 4 | integrado | ninguno |
 | E15 · pruebas de extremo a extremo | 5 | integrado | ninguno |
+| E16 · corrección de CI y configuración | 6 | integrado | ninguno |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
