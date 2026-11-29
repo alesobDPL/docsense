@@ -51,6 +51,6 @@ Las pruebas no usan claves reales: `FAKE_LLM=1` sustituye embeddings y chat por 
 | Pruebas de extremo a extremo y capturas | `cd frontend && npx playwright test` (necesita Chromium y el backend en modo demo; actualizar capturas con `--update-snapshots`) |
 | Lint (frontend) | `cd frontend && npm run lint` |
 | Build (frontend) | `cd frontend && npm run build` |
-| Tipos | pendiente |
+| Tipos | `cd frontend && npx --no-install tsc --noEmit --incremental false` |
 
 <!-- integrar-lote.ps1 ejecuta el comando de "Pruebas (todas)", escrito entre comillas invertidas, si no recibe -Prueba. -->

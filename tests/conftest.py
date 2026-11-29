@@ -13,6 +13,7 @@ def _env_defaults(monkeypatch):
 
     monkeypatch.setenv("FAKE_LLM", "1")
     monkeypatch.setenv("VSTORE_BACKEND", "chroma")
+    monkeypatch.setenv("DEMO_MODE", "0")
     monkeypatch.setenv("MIN_SCORE", "0.15")
     monkeypatch.setenv("MIN_MEAN_TOP", "0.25")
     monkeypatch.setenv("MIN_COVERAGE", "2")
