@@ -8,8 +8,8 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 - **Funcionalidad activa:** F1 · espacio de trabajo con citas navegables (spec: [Aprobado 2026-11-26](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) · plan: [Aprobado 2026-11-27](superpowers/plans/2026-11-26-f1-interfaz-citas.md) · rama: `feat/interfaz-citas`)
 - **Lote en curso:** lotes 0 a 6 integrados; la revisión final de la rama ya se hizo y su corrección (E16) está integrada.
 - **Último avance:** E16 (corrección de CI y ajustes de configuración) integrado en `feat/interfaz-citas`: el job `test` de CI instala las dependencias de pruebas, `.dockerignore` deja fuera los `.env*`, hay una sección de arranque en el README y las pruebas del backend fijan el modo demo apagado. 98 pruebas del backend pasan.
-- **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots` y no se ha ejecutado en GitHub) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** decidir el merge a `main` y el primer push (para ver correr CI); después el plan de F2. Nada se ha subido a `main`.
+- **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`; el primer CI de GitHub, 2026-11-29, pasó en `test`, `frontend` y `e2e`) y una barra del visor que se parte en dos filas en paneles estrechos.
+- **Siguiente paso:** plan de F2 (pestaña Análisis). `main` está en `164347c` y se empujó a GitHub el 2026-11-29.
 - **Última bitácora:** lote 6 integrado (2026-11-29, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
