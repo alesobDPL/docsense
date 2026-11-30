@@ -111,7 +111,7 @@ export function SimilarityHeatmap({ similitud, docs, docResaltado }: SimilarityH
   );
 }
 
-export function SimilarityHeatmapTabla({ similitud, docs }: SimilarityHeatmapProps) {
+export function SimilarityHeatmapTabla({ similitud, docs, docResaltado }: SimilarityHeatmapProps) {
   const documents = orderedDocs(similitud.doc_ids, docs);
 
   return (
@@ -121,12 +121,25 @@ export function SimilarityHeatmapTabla({ similitud, docs }: SimilarityHeatmapPro
         <thead>
           <tr className="border-b border-line">
             <th scope="col" className="p-2 text-left">{labels.columnaDocumento}</th>
-            {documents.map(({ id, title }) => <th key={id} scope="col" className="p-2 text-right">{title}</th>)}
+            {documents.map(({ id, title }) => (
+              <th
+                key={id}
+                scope="col"
+                className={id === docResaltado ? "p-2 text-right bg-side" : "p-2 text-right"}
+                data-resaltado={id === docResaltado ? "true" : undefined}
+              >
+                {title}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
           {documents.map((row, rowIndex) => (
-            <tr key={row.id} className="border-b border-line last:border-b-0">
+            <tr
+              key={row.id}
+              className={row.id === docResaltado ? "border-b border-line last:border-b-0 bg-side" : "border-b border-line last:border-b-0"}
+              data-resaltado={row.id === docResaltado ? "true" : undefined}
+            >
               <th scope="row" className="p-2 text-left">{row.title}</th>
               {documents.map((column, columnIndex) => (
                 <td key={column.id} className="p-2 text-right font-mono tabular-nums">

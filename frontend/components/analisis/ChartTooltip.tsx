@@ -9,11 +9,12 @@ type ChartTooltipProps = {
   abierto: boolean;
   fijado: boolean;
   ancla: { x: number; y: number } | null;
+  titulo?: string;
   children: ReactNode;
   onCerrar: () => void;
 };
 
-export function ChartTooltip({ abierto, fijado, ancla, children, onCerrar }: ChartTooltipProps) {
+export function ChartTooltip({ abierto, fijado, ancla, titulo = textos.analisis.mapaDeTemas, children, onCerrar }: ChartTooltipProps) {
   const viewport = useViewport();
   const sheet = fijado && viewport === "movil";
   const contentId = useId();
@@ -58,9 +59,8 @@ export function ChartTooltip({ abierto, fijado, ancla, children, onCerrar }: Cha
     return (
       <Sheet open onOpenChange={open => { if (!open) onCerrar(); }}>
         <SheetContent side="bottom" aria-describedby={undefined}>
-          <SheetTitle asChild className="min-h-11 text-ui">
-            <div>{children}</div>
-          </SheetTitle>
+          <SheetTitle>{titulo}</SheetTitle>
+          <div className="text-ui">{children}</div>
         </SheetContent>
       </Sheet>
     );

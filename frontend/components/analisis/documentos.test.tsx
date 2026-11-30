@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { AnalyticsDoc, AnalyticsSimilarity, AnalyticsTopic } from "@/lib/api/types";
+import { textos } from "@/lib/textos";
 import { pasoDeCalor, tintaSobreCalor } from "@/lib/graficos/colores";
 import { DocTopicTable } from "./DocTopicTable";
 import { SimilarityHeatmap, SimilarityHeatmapTabla } from "./SimilarityHeatmap";
@@ -136,4 +137,20 @@ it("presenta la matriz como tabla en el orden de doc_ids y usa el id si falta el
   expect(within(table).getAllByRole("rowheader").map(cell => cell.textContent)).toEqual(["Política", "Informe", "c"]);
   expect(within(table).getAllByRole("cell", { name: "0,42" })).toHaveLength(2);
   expect(within(table).getAllByRole("cell", { name: "—" })).toHaveLength(3);
+});
+
+it("marca solo la fila y la cabecera de columna del documento resaltado en la tabla de similitud", () => {
+  const { rerender } = render(<SimilarityHeatmapTabla {...{ docs, similitud }} docResaltado="a" />);
+  const table = screen.getByRole("table", { name: textos.analisis.similitud });
+  const column = within(table).getByRole("columnheader", { name: docs[0].doc_title });
+  const row = within(table).getByRole("rowheader", { name: docs[0].doc_title }).closest("tr");
+  expect(column).toHaveAttribute("scope", "col");
+  for (const element of [row, column]) {
+    expect(element).toHaveAttribute("data-resaltado", "true");
+    expect(element).toHaveClass("bg-side");
+  }
+  expect(table.querySelectorAll("[data-resaltado]")).toHaveLength(2);
+
+  rerender(<SimilarityHeatmapTabla {...{ docs, similitud }} docResaltado={null} />);
+  expect(table.querySelector("[data-resaltado]")).toBeNull();
 });

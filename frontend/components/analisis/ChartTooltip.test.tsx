@@ -1,5 +1,7 @@
 import { render, screen } from "@testing-library/react";
+import Link from "next/link";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { textos } from "@/lib/textos";
 import { ChartTooltip } from "./ChartTooltip";
 
 const dimensions = ["offsetWidth", "offsetHeight", "clientWidth"] as const;
@@ -43,3 +45,29 @@ test.each([
     left: `${left}px`, top: `${top}px`, transform: `translate(-50%, ${translateY})`,
   });
 });
+
+test.each([undefined, textos.analisis.mapaDeTemas, textos.analisis.similitud])(
+  "nombra la hoja móvil con su título (%s) y deja el enlace en el cuerpo",
+  titulo => {
+    vi.stubGlobal("matchMedia", () => ({
+      matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    }));
+    const { analisis } = textos;
+    const point = analisis.punto("Documento", 1, "Tema");
+    render(
+      <ChartTooltip abierto fijado titulo={titulo} ancla={null} onCerrar={vi.fn()}>
+        <p>{point}</p>
+        <Link href="/c/demo?doc=1&page=1">{analisis.abrirEnChat}</Link>
+      </ChartTooltip>,
+    );
+    const name = titulo ?? analisis.mapaDeTemas;
+    const dialog = screen.getByRole("dialog", { name });
+    const heading = screen.getByRole("heading", { name });
+    const link = screen.getByRole("link", { name: analisis.abrirEnChat });
+    const body = heading.nextElementSibling;
+    expect(dialog).toContainElement(heading);
+    expect(body).toContainElement(link);
+    expect(body).toHaveTextContent(point);
+    expect(heading).not.toContainElement(link);
+  },
+);

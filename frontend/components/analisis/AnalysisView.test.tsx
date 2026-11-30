@@ -30,6 +30,7 @@ const data: Analytics = {
   similarity: { doc_ids: ["0", "1", "2"], matrix: [[1, 0.5, 0.4], [0.5, 1, 0.3], [0.4, 0.3, 1]] },
 };
 const config = { data: { demo: false, max_files: 5 } };
+let configAvailable = true;
 const collections = { data: [{ name: collection, docs: 3, chunks: 312 }] };
 const analytics = {
   data: data as Analytics | undefined, isPending: false, isFetching: false,
@@ -38,7 +39,8 @@ const analytics = {
 const recalculation = { isPending: false, isError: false, mutate: vi.fn() };
 const useAnalytics = vi.fn<(name: string) => typeof analytics>(() => analytics);
 vi.mock("@/lib/api/hooks", () => ({
-  useConfig: () => config, useCollections: () => collections,
+  useConfig: () => configAvailable ? config : { data: undefined },
+  useCollections: () => collections,
   useAnalytics: (name: string) => useAnalytics(name),
   useRecalcular: () => recalculation,
 }));
@@ -53,6 +55,7 @@ function renderAnalysis() {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  configAvailable = true;
   config.data.demo = false;
   Object.assign(analytics, { data, isPending: false, isFetching: false, error: null });
   Object.assign(recalculation, { isPending: false, isError: false });
@@ -91,6 +94,19 @@ test("P15 muestra esqueletos y la cantidad de fragmentos de la colección", () =
   expect(screen.getByText(labels.agrupando(312))).toBeVisible();
 });
 
+test.each([false, true, undefined])("P15 muestra Recalcular deshabilitado solo fuera de demo (%s)", demo => {
+  Object.assign(analytics, { data: undefined, isPending: true });
+  configAvailable = demo !== undefined;
+  config.data.demo = demo ?? false;
+  renderAnalysis();
+  const button = screen.queryByRole("button", { name: labels.recalcular });
+  if (demo === false) {
+    expect(button).toBeDisabled();
+  } else {
+    expect(button).not.toBeInTheDocument();
+  }
+});
+
 test("P16 muestra la fecha, las cifras y las cuatro vistas", () => {
   renderAnalysis();
   expect(screen.getByRole("heading", { name: labels.titulo, level: 1 })).toBeVisible();
@@ -109,6 +125,7 @@ test("P17a muestra el mensaje del código y vuelve a pedir los datos", () => {
   Object.assign(analytics, { data: undefined, error: new ApiError(503, "missing_api_key", "") });
   renderAnalysis();
   const error = screen.getByRole("alert");
+  expect(screen.getByRole("heading", { name: labels.titulo, level: 1 })).toBeVisible();
   expect(error).toHaveTextContent(textos.errores.missing_api_key);
   fireEvent.click(within(error).getByRole("button", { name: textos.app.reintentar }));
   expect(analytics.refetch).toHaveBeenCalledOnce();
@@ -165,4 +182,14 @@ test("la leyenda filtra el mapa y atenúa la mezcla por documento", () => {
   fireEvent.click(screen.getAllByRole("button", { name: "Normas" })[0]);
   expect(point).not.toBeInTheDocument();
   for (const segment of segments) expect(segment).toHaveStyle({ opacity: "0.25" });
+});
+
+test("Resaltar marca la fila del documento seleccionado en la vista de tabla", () => {
+  renderAnalysis();
+  const map = screen.getByRole("heading", { name: labels.mapaDeTemas }).closest("section")!;
+  fireEvent.click(within(map).getByRole("button", { name: labels.verTabla }));
+  fireEvent.change(screen.getByLabelText(labels.resaltar), { target: { value: docs[0].doc_id } });
+  const table = within(map).getByRole("table", { name: labels.mapaDeTemas });
+  const row = within(table).getByRole("cell", { name: docs[0].doc_title }).closest("tr");
+  expect(row).toHaveAttribute("data-resaltado", "true");
 });
