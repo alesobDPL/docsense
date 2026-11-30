@@ -17,7 +17,7 @@ export function viewer(page: Page) {
 
 // Actualizar el total de 3 páginas si se regenera el manual de demo/.
 export function pageOne(page: Page) {
-  return viewer(page).getByRole("region", { name: textos.visor.pagina(1, 3), exact: true });
+  return viewer(page).getByRole("region", { name: textos.visor.pagina(1, 12), exact: true });
 }
 
 export async function askFirstQuestion(page: Page) {
