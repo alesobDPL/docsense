@@ -6,10 +6,10 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 
 - **Fase:** implementación
 - **Funcionalidad activa:** F2 · pestaña Análisis (spec: [diseño](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) y [complemento](superpowers/specs/2026-11-29-f2-analisis-complemento-design.md), Aprobados 2026-11-29 · plan: [Aprobado 2026-11-29](superpowers/plans/2026-11-29-f2-analisis.md) · rama: `feat/analisis`). F1 está terminada y en `main` (`164347c`, empujado y con CI verde el 2026-11-29).
-- **Lote en curso:** lote 1 de F2 (cálculo de análisis, leyenda y mapa de temas): encargos E19, E20 y E21 redactados, por lanzar en serie. El lote 0 (E17 y E18) está integrado en `feat/analisis`.
-- **Último avance:** spec complementario y plan de F2 aprobados; rama `feat/analisis` creada desde la punta de `feat/interfaz-citas` (`main` más un commit de documentación).
+- **Lote en curso:** lote 2 de F2 (caché del análisis, nombres de temas, mapa de calor y tabla por documento): por redactar. Los lotes 0 (E17 y E18) y 1 (E19, E20 y E21) están integrados en `feat/analisis`.
+- **Último avance:** lote 1 de F2 integrado (cálculo del análisis, cifras, leyenda, términos clave, mapa de temas y tooltip); suite completa verde.
 - **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** lanzar los encargos del lote 1 de F2 a Codex, uno a la vez (E19, E20, E21).
+- **Siguiente paso:** redactar los encargos del lote 2 de F2 (subagente Opus), comprobarlos y lanzarlos a Codex uno a la vez.
 - **Última bitácora:** lote 0 de F2 integrado (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
@@ -32,6 +32,9 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E16 · corrección de CI y configuración | 6 | integrado | ninguno |
 | E17 · contratos del backend de Análisis | F2 · 0 | integrado | ninguno |
 | E18 · contratos del frontend de Análisis | F2 · 0 | integrado | ninguno |
+| E19 · cálculo del análisis | F2 · 1 | integrado | ninguno |
+| E20 · cifras, leyenda y términos clave | F2 · 1 | integrado | ninguno |
+| E21 · mapa de temas y tooltip | F2 · 1 | integrado | ninguno |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
