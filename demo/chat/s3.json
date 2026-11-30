@@ -2,7 +2,7 @@
   "question": "¿Cómo cambiaron los ingresos en 2025?",
   "response": {
     "abstained": false,
-    "answer": "Respuesta de prueba [1].",
+    "answer": "En 2025, los ingresos de Ventisca Logística aumentaron de 80 a 92 millones de unidades monetarias, lo que representa un incremento del 15 % en comparación con 2024 [1]. Este crecimiento se debió principalmente a un aumento en el reparto refrigerado, que aportó nueve millones adicionales, y al almacenamiento entre viajes, que contribuyó con tres millones [2].",
     "chunks_used": [
       {
         "chunk_id": "8adbd7bf890cac3c|p0001|c0000|5f56ed0b1204",
@@ -19,32 +19,32 @@
         "score": 0.7
       },
       {
-        "chunk_id": "84ed2d2f7dec1747|p0012|c0000|cfa9cbedb5cc",
-        "doc": "manual-de-operacion",
-        "doc_id": "84ed2d2f7dec1747",
-        "page": 12,
-        "score": -0.8664
-      },
-      {
-        "chunk_id": "8adbd7bf890cac3c|p0007|c0000|e433feed65ea",
+        "chunk_id": "8adbd7bf890cac3c|p0003|c0000|dd974c541fe6",
         "doc": "informe-anual-2025",
         "doc_id": "8adbd7bf890cac3c",
-        "page": 7,
-        "score": -0.8996
+        "page": 3,
+        "score": 0.0312
       },
       {
-        "chunk_id": "84ed2d2f7dec1747|p0008|c0000|63451336339d",
-        "doc": "manual-de-operacion",
-        "doc_id": "84ed2d2f7dec1747",
-        "page": 8,
-        "score": -0.8996
+        "chunk_id": "8adbd7bf890cac3c|p0002|c0000|a1d8eea04c41",
+        "doc": "informe-anual-2025",
+        "doc_id": "8adbd7bf890cac3c",
+        "page": 2,
+        "score": -0.0732
       },
       {
-        "chunk_id": "7c5fe7cc7a97e6c2|p0011|c0000|ac91c3476f95",
-        "doc": "politica-de-datos",
-        "doc_id": "7c5fe7cc7a97e6c2",
+        "chunk_id": "8adbd7bf890cac3c|p0011|c0000|722d59a30598",
+        "doc": "informe-anual-2025",
+        "doc_id": "8adbd7bf890cac3c",
         "page": 11,
-        "score": -0.911
+        "score": -0.1109
+      },
+      {
+        "chunk_id": "8adbd7bf890cac3c|p0012|c0000|8d97652edd21",
+        "doc": "informe-anual-2025",
+        "doc_id": "8adbd7bf890cac3c",
+        "page": 12,
+        "score": -0.1208
       }
     ],
     "citations": [
@@ -86,6 +86,45 @@
         "page": 1,
         "quote": "Informe anual 2025 1 / 12\nCómo cambiaron los ingresos\nEn 2025 los ingresos de Ventisca Logística subieron de 80 a 92 millones de unidades\nmonetarias, un 15 % más que en 2024.",
         "score": 0.95
+      },
+      {
+        "chunk_id": "8adbd7bf890cac3c|p0002|c0000|a1d8eea04c41",
+        "doc_id": "8adbd7bf890cac3c",
+        "doc_title": "informe-anual-2025",
+        "highlight": {
+          "page_height": 841.8898,
+          "page_width": 595.2756,
+          "rects": [
+            {
+              "bottom": 68.27700000000004,
+              "top": 57.277000000000044,
+              "x0": 64.0,
+              "x1": 531.2755999999999
+            },
+            {
+              "bottom": 137.34699999999998,
+              "top": 116.34699999999998,
+              "x0": 64.0,
+              "x1": 283.408
+            },
+            {
+              "bottom": 183.48400000000004,
+              "top": 171.48400000000004,
+              "x0": 64.0,
+              "x1": 518.1880000000003
+            },
+            {
+              "bottom": 202.48400000000004,
+              "top": 190.48400000000004,
+              "x0": 64.0,
+              "x1": 220.05999999999995
+            }
+          ]
+        },
+        "n": 2,
+        "page": 2,
+        "quote": "Informe anual 2025 2 / 12\nActividad por servicio\nDe los doce millones adicionales, nueve procedieron del reparto refrigerado y tres del\nalmacenamiento entre viajes.",
+        "score": -0.0732
       }
     ],
     "intent": "answer",
@@ -93,10 +132,10 @@
       "citations_missing": false,
       "confidence": {
         "coverage": 6,
-        "gap": 1.8495696306228637,
-        "mean_top": 0.2612102111180623
+        "gap": 1.023241353034973,
+        "mean_top": 0.5603960235913594
       },
-      "diversity": 3,
+      "diversity": 2,
       "need_diversity": false,
       "ok": true
     }

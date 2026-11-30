@@ -2,7 +2,7 @@
   "question": "¿Qué temperatura deben mantener los envíos refrigerados?",
   "response": {
     "abstained": false,
-    "answer": "Respuesta de prueba [1].",
+    "answer": "Los envíos refrigerados de Ventisca Logística deben mantener una temperatura de 2 a 6 °C desde la carga hasta la entrega [1].",
     "chunks_used": [
       {
         "chunk_id": "84ed2d2f7dec1747|p0001|c0000|cfeaeaa904c7",
@@ -26,25 +26,25 @@
         "score": 0.7
       },
       {
-        "chunk_id": "84ed2d2f7dec1747|p0005|c0000|1e4e52a70fac",
-        "doc": "manual-de-operacion",
-        "doc_id": "84ed2d2f7dec1747",
-        "page": 5,
-        "score": -0.9106
-      },
-      {
-        "chunk_id": "8adbd7bf890cac3c|p0011|c0000|722d59a30598",
+        "chunk_id": "8adbd7bf890cac3c|p0002|c0000|a1d8eea04c41",
         "doc": "informe-anual-2025",
         "doc_id": "8adbd7bf890cac3c",
-        "page": 11,
-        "score": -0.912
+        "page": 2,
+        "score": -0.1439
       },
       {
-        "chunk_id": "84ed2d2f7dec1747|p0010|c0000|dcb8815953e9",
+        "chunk_id": "7c5fe7cc7a97e6c2|p0007|c0000|c978d3e657dd",
+        "doc": "politica-de-datos",
+        "doc_id": "7c5fe7cc7a97e6c2",
+        "page": 7,
+        "score": -0.2006
+      },
+      {
+        "chunk_id": "84ed2d2f7dec1747|p0009|c0000|0bc360abcd62",
         "doc": "manual-de-operacion",
         "doc_id": "84ed2d2f7dec1747",
-        "page": 10,
-        "score": -0.9357
+        "page": 9,
+        "score": -0.2153
       }
     ],
     "citations": [
@@ -93,7 +93,7 @@
       "citations_missing": false,
       "confidence": {
         "coverage": 6,
-        "gap": 1.86061270236969,
+        "gap": 1.093887996673584,
         "mean_top": 0.7833333333333332
       },
       "diversity": 3,

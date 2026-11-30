@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-11-30T17:54:50Z",
+  "computed_at": "2026-11-30T19:54:33Z",
   "docs": [
     {
       "chunks": 12,
@@ -8,11 +8,7 @@
       "pages": 12,
       "topic_mix": [
         {
-          "share": 0.5,
-          "topic": 0
-        },
-        {
-          "share": 0.5,
+          "share": 1.0,
           "topic": 1
         }
       ],
@@ -25,12 +21,8 @@
       "pages": 12,
       "topic_mix": [
         {
-          "share": 0.4167,
+          "share": 1.0,
           "topic": 0
-        },
-        {
-          "share": 0.5833,
-          "topic": 1
         }
       ],
       "words": 681
@@ -42,12 +34,8 @@
       "pages": 12,
       "topic_mix": [
         {
-          "share": 0.5833,
-          "topic": 0
-        },
-        {
-          "share": 0.4167,
-          "topic": 1
+          "share": 1.0,
+          "topic": 2
         }
       ],
       "words": 663
@@ -59,289 +47,289 @@
       "chunk_id": "7c5fe7cc7a97e6c2|p0001|c0000|a20f1a4c5e28",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 1,
-      "topic": 0,
-      "x": 0.0887,
-      "y": -0.2352
+      "topic": 2,
+      "x": 0.2161,
+      "y": -0.2268
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0002|c0000|1b17d6370cdd",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 2,
-      "topic": 0,
-      "x": 0.0103,
-      "y": 0.2585
+      "topic": 2,
+      "x": 0.1871,
+      "y": -0.2459
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0003|c0000|b19bfcb771dc",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 3,
-      "topic": 0,
-      "x": 0.3436,
-      "y": 0.1087
+      "topic": 2,
+      "x": 0.3014,
+      "y": -0.1862
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0004|c0000|8668ac209747",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 4,
-      "topic": 1,
-      "x": -0.016,
-      "y": -0.2723
+      "topic": 2,
+      "x": 0.2355,
+      "y": -0.3369
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0005|c0000|8b31090ad427",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 5,
-      "topic": 0,
-      "x": -0.112,
-      "y": 0.1018
+      "topic": 2,
+      "x": 0.0831,
+      "y": -0.2292
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0006|c0000|b0a77dd74e2b",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 6,
-      "topic": 1,
-      "x": -0.0546,
-      "y": 0.2114
+      "topic": 2,
+      "x": 0.0974,
+      "y": -0.1418
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0007|c0000|c978d3e657dd",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 7,
-      "topic": 0,
-      "x": 0.0004,
-      "y": 0.3914
+      "topic": 2,
+      "x": 0.1403,
+      "y": -0.2625
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0008|c0000|0fedd5a0f0df",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 8,
-      "topic": 1,
-      "x": -0.1805,
-      "y": -0.0786
+      "topic": 2,
+      "x": 0.3363,
+      "y": -0.357
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0009|c0000|55e21b94e4fc",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 9,
-      "topic": 1,
-      "x": -0.0618,
-      "y": 0.1014
+      "topic": 2,
+      "x": 0.2806,
+      "y": -0.3674
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0010|c0000|4f80f2395867",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 10,
-      "topic": 0,
-      "x": -0.2371,
-      "y": -0.0344
+      "topic": 2,
+      "x": 0.3249,
+      "y": -0.0454
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0011|c0000|ac91c3476f95",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 11,
-      "topic": 0,
-      "x": -0.1865,
-      "y": -0.1559
+      "topic": 2,
+      "x": 0.1854,
+      "y": -0.2054
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0012|c0000|ba5dfa8295fe",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 12,
-      "topic": 1,
-      "x": -0.1701,
-      "y": -0.3136
+      "topic": 2,
+      "x": 0.4333,
+      "y": -0.1223
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0001|c0000|cfeaeaa904c7",
       "doc_id": "84ed2d2f7dec1747",
       "page": 1,
       "topic": 0,
-      "x": 0.229,
-      "y": -0.3049
+      "x": -0.3561,
+      "y": -0.0582
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0002|c0000|86a78669593c",
       "doc_id": "84ed2d2f7dec1747",
       "page": 2,
       "topic": 0,
-      "x": -0.0789,
-      "y": -0.0131
+      "x": -0.3341,
+      "y": -0.0961
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0003|c0000|6f0392d7aeac",
       "doc_id": "84ed2d2f7dec1747",
       "page": 3,
-      "topic": 1,
-      "x": -0.195,
-      "y": -0.064
+      "topic": 0,
+      "x": -0.3791,
+      "y": -0.1035
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0004|c0000|fa048c0e3318",
       "doc_id": "84ed2d2f7dec1747",
       "page": 4,
-      "topic": 1,
-      "x": 0.0178,
-      "y": -0.2552
+      "topic": 0,
+      "x": -0.3235,
+      "y": -0.01
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0005|c0000|1e4e52a70fac",
       "doc_id": "84ed2d2f7dec1747",
       "page": 5,
-      "topic": 1,
-      "x": -0.0891,
-      "y": 0.1695
+      "topic": 0,
+      "x": -0.3504,
+      "y": -0.0369
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0006|c0000|f167d56fc9a9",
       "doc_id": "84ed2d2f7dec1747",
       "page": 6,
-      "topic": 1,
-      "x": -0.2454,
-      "y": 0.1047
+      "topic": 0,
+      "x": -0.2755,
+      "y": -0.1762
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0007|c0000|e624caf0c575",
       "doc_id": "84ed2d2f7dec1747",
       "page": 7,
       "topic": 0,
-      "x": 0.3285,
-      "y": -0.1566
+      "x": -0.3613,
+      "y": -0.0853
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0008|c0000|63451336339d",
       "doc_id": "84ed2d2f7dec1747",
       "page": 8,
       "topic": 0,
-      "x": 0.2852,
-      "y": 0.0296
+      "x": -0.3378,
+      "y": -0.1661
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0009|c0000|0bc360abcd62",
       "doc_id": "84ed2d2f7dec1747",
       "page": 9,
-      "topic": 1,
-      "x": -0.0644,
-      "y": 0.3222
+      "topic": 0,
+      "x": -0.3218,
+      "y": -0.0138
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0010|c0000|dcb8815953e9",
       "doc_id": "84ed2d2f7dec1747",
       "page": 10,
       "topic": 0,
-      "x": -0.0056,
-      "y": -0.058
+      "x": -0.2531,
+      "y": -0.0415
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0011|c0000|2cc9a7ab254f",
       "doc_id": "84ed2d2f7dec1747",
       "page": 11,
-      "topic": 1,
-      "x": 0.0059,
-      "y": 0.0295
+      "topic": 0,
+      "x": -0.3652,
+      "y": -0.055
     },
     {
       "chunk_id": "84ed2d2f7dec1747|p0012|c0000|cfa9cbedb5cc",
       "doc_id": "84ed2d2f7dec1747",
       "page": 12,
-      "topic": 1,
-      "x": 0.3615,
-      "y": -0.0494
+      "topic": 0,
+      "x": -0.3193,
+      "y": -0.0421
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0001|c0000|5f56ed0b1204",
       "doc_id": "8adbd7bf890cac3c",
       "page": 1,
-      "topic": 0,
-      "x": 0.1786,
-      "y": 0.3783
+      "topic": 1,
+      "x": 0.173,
+      "y": 0.4646
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0002|c0000|a1d8eea04c41",
       "doc_id": "8adbd7bf890cac3c",
       "page": 2,
       "topic": 1,
-      "x": -0.2501,
-      "y": 0.0567
+      "x": 0.053,
+      "y": 0.3866
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0003|c0000|dd974c541fe6",
       "doc_id": "8adbd7bf890cac3c",
       "page": 3,
       "topic": 1,
-      "x": -0.2881,
-      "y": -0.1855
+      "x": 0.1382,
+      "y": 0.4358
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0004|c0000|21961d588466",
       "doc_id": "8adbd7bf890cac3c",
       "page": 4,
-      "topic": 0,
-      "x": 0.091,
-      "y": -0.2387
+      "topic": 1,
+      "x": 0.0163,
+      "y": 0.3533
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0005|c0000|b17638e4ec34",
       "doc_id": "8adbd7bf890cac3c",
       "page": 5,
       "topic": 1,
-      "x": 0.0954,
-      "y": 0.0025
+      "x": 0.0547,
+      "y": 0.3058
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0006|c0000|a4490792533b",
       "doc_id": "8adbd7bf890cac3c",
       "page": 6,
-      "topic": 0,
-      "x": 0.3147,
-      "y": -0.0613
+      "topic": 1,
+      "x": 0.001,
+      "y": 0.1878
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0007|c0000|e433feed65ea",
       "doc_id": "8adbd7bf890cac3c",
       "page": 7,
-      "topic": 0,
-      "x": 0.324,
-      "y": 0.0405
+      "topic": 1,
+      "x": -0.038,
+      "y": 0.2131
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0008|c0000|ea0c66547aad",
       "doc_id": "8adbd7bf890cac3c",
       "page": 8,
-      "topic": 0,
-      "x": 0.0563,
-      "y": -0.0044
+      "topic": 1,
+      "x": 0.1481,
+      "y": 0.2497
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0009|c0000|8e8c15541636",
       "doc_id": "8adbd7bf890cac3c",
       "page": 9,
       "topic": 1,
-      "x": -0.2853,
-      "y": 0.0657
+      "x": 0.192,
+      "y": 0.2381
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0010|c0000|1906f9838c8d",
       "doc_id": "8adbd7bf890cac3c",
       "page": 10,
       "topic": 1,
-      "x": -0.1241,
-      "y": -0.2116
+      "x": 0.1249,
+      "y": 0.2923
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0011|c0000|722d59a30598",
       "doc_id": "8adbd7bf890cac3c",
       "page": 11,
-      "topic": 0,
-      "x": 0.0148,
-      "y": 0.2546
+      "topic": 1,
+      "x": 0.2557,
+      "y": 0.1107
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0012|c0000|8d97652edd21",
       "doc_id": "8adbd7bf890cac3c",
       "page": 12,
       "topic": 1,
-      "x": -0.1011,
-      "y": 0.0657
+      "x": 0.0368,
+      "y": 0.3735
     }
   ],
   "reason": null,
@@ -354,17 +342,17 @@
     "matrix": [
       [
         1.0,
-        0.0368,
-        -0.035
+        0.7665,
+        0.7734
       ],
       [
-        0.0368,
+        0.7665,
         1.0,
-        -0.0332
+        0.747
       ],
       [
-        -0.035,
-        -0.0332,
+        0.7734,
+        0.747,
         1.0
       ]
     ]
@@ -380,80 +368,120 @@
     {
       "color_slot": 0,
       "id": 0,
-      "label": "Datos y entrega",
-      "size": 18,
+      "label": "Manual de operación",
+      "size": 12,
       "terms": [
         {
-          "term": "datos",
-          "weight": 0.2024
+          "term": "manual",
+          "weight": 0.4508
         },
         {
-          "term": "entrega",
-          "weight": 0.1771
+          "term": "operación",
+          "weight": 0.4508
         },
         {
-          "term": "equipo",
-          "weight": 0.1771
-        },
-        {
-          "term": "lectura",
-          "weight": 0.1771
-        },
-        {
-          "term": "política",
-          "weight": 0.1771
-        },
-        {
-          "term": "revisión",
-          "weight": 0.1771
-        },
-        {
-          "term": "anual",
-          "weight": 0.1518
+          "term": "anota",
+          "weight": 0.1878
         },
         {
           "term": "carga",
-          "weight": 0.1518
+          "weight": 0.1714
+        },
+        {
+          "term": "compartimento",
+          "weight": 0.1503
+        },
+        {
+          "term": "comunica",
+          "weight": 0.1503
+        },
+        {
+          "term": "orden",
+          "weight": 0.1503
+        },
+        {
+          "term": "entrega",
+          "weight": 0.1331
         }
       ]
     },
     {
       "color_slot": 1,
       "id": 1,
-      "label": "Equipo y informe",
-      "size": 18,
+      "label": "Informe anual 2025",
+      "size": 12,
       "terms": [
         {
-          "term": "equipo",
-          "weight": 0.2084
+          "term": "anual",
+          "weight": 0.5058
         },
         {
           "term": "informe",
-          "weight": 0.2084
+          "weight": 0.3847
         },
+        {
+          "term": "misma",
+          "weight": 0.1265
+        },
+        {
+          "term": "rutas",
+          "weight": 0.1265
+        },
+        {
+          "term": "revisión",
+          "weight": 0.1245
+        },
+        {
+          "term": "equipo",
+          "weight": 0.0996
+        },
+        {
+          "term": "muelle",
+          "weight": 0.0996
+        },
+        {
+          "term": "atención",
+          "weight": 0.0962
+        }
+      ]
+    },
+    {
+      "color_slot": 2,
+      "id": 2,
+      "label": "Política de datos",
+      "size": 12,
+      "terms": [
         {
           "term": "datos",
-          "weight": 0.1824
+          "weight": 0.5544
         },
         {
-          "term": "manual",
-          "weight": 0.1824
+          "term": "política",
+          "weight": 0.4435
         },
         {
-          "term": "operación",
-          "weight": 0.1824
+          "term": "trabajo",
+          "weight": 0.1478
         },
         {
-          "term": "responsable",
-          "weight": 0.1824
+          "term": "consulta",
+          "weight": 0.1405
         },
         {
-          "term": "taller",
-          "weight": 0.1824
+          "term": "equipo",
+          "weight": 0.131
         },
         {
-          "term": "anual",
-          "weight": 0.1563
+          "term": "traslado",
+          "weight": 0.1124
+        },
+        {
+          "term": "mes",
+          "weight": 0.1109
+        },
+        {
+          "term": "persona",
+          "weight": 0.1109
         }
       ]
     }

@@ -2,7 +2,7 @@
   "question": "¿Qué se hace si se corta la cadena de frío durante un traslado?",
   "response": {
     "abstained": false,
-    "answer": "Respuesta de prueba [1].",
+    "answer": "Si se corta la cadena de frío durante un traslado, se debe detener la entrega, aislar la carga y avisar al control de turno. Además, el equipo realiza una segunda lectura de la temperatura [1].",
     "chunks_used": [
       {
         "chunk_id": "84ed2d2f7dec1747|p0002|c0000|86a78669593c",
@@ -12,10 +12,10 @@
         "score": 0.95
       },
       {
-        "chunk_id": "7c5fe7cc7a97e6c2|p0003|c0000|b19bfcb771dc",
+        "chunk_id": "7c5fe7cc7a97e6c2|p0001|c0000|a20f1a4c5e28",
         "doc": "politica-de-datos",
         "doc_id": "7c5fe7cc7a97e6c2",
-        "page": 3,
+        "page": 1,
         "score": 0.7
       },
       {
@@ -26,24 +26,24 @@
         "score": 0.7
       },
       {
-        "chunk_id": "84ed2d2f7dec1747|p0005|c0000|1e4e52a70fac",
-        "doc": "manual-de-operacion",
-        "doc_id": "84ed2d2f7dec1747",
-        "page": 5,
-        "score": 0.7
-      },
-      {
-        "chunk_id": "7c5fe7cc7a97e6c2|p0001|c0000|a20f1a4c5e28",
-        "doc": "politica-de-datos",
-        "doc_id": "7c5fe7cc7a97e6c2",
-        "page": 1,
-        "score": 0.7
-      },
-      {
         "chunk_id": "7c5fe7cc7a97e6c2|p0002|c0000|1b17d6370cdd",
         "doc": "politica-de-datos",
         "doc_id": "7c5fe7cc7a97e6c2",
         "page": 2,
+        "score": 0.7
+      },
+      {
+        "chunk_id": "7c5fe7cc7a97e6c2|p0005|c0000|8b31090ad427",
+        "doc": "politica-de-datos",
+        "doc_id": "7c5fe7cc7a97e6c2",
+        "page": 5,
+        "score": 0.7
+      },
+      {
+        "chunk_id": "84ed2d2f7dec1747|p0005|c0000|1e4e52a70fac",
+        "doc": "manual-de-operacion",
+        "doc_id": "84ed2d2f7dec1747",
+        "page": 5,
         "score": 0.7
       }
     ],
@@ -57,34 +57,22 @@
           "page_width": 595.2756,
           "rects": [
             {
-              "bottom": 68.27700000000004,
-              "top": 57.277000000000044,
+              "bottom": 240.48400000000004,
+              "top": 228.48400000000004,
               "x0": 64.0,
-              "x1": 531.2755999999999
+              "x1": 515.5720000000003
             },
             {
-              "bottom": 137.34699999999998,
-              "top": 116.34699999999998,
+              "bottom": 259.48400000000004,
+              "top": 247.48400000000004,
               "x0": 64.0,
-              "x1": 380.23900000000003
-            },
-            {
-              "bottom": 183.48400000000004,
-              "top": 171.48400000000004,
-              "x0": 64.0,
-              "x1": 518.2480000000006
-            },
-            {
-              "bottom": 202.48400000000004,
-              "top": 190.48400000000004,
-              "x0": 64.0,
-              "x1": 241.40800000000002
+              "x1": 147.376
             }
           ]
         },
         "n": 1,
         "page": 2,
-        "quote": "Manual de operación 2 / 12\nInterrupción durante el traslado\nSi se corta la cadena de frío durante un traslado, hay que detener la entrega, aislar la\ncarga y avisar al control de turno.",
+        "quote": "El equipo hace una segunda lectura y anota la hora del aviso, el valor observado y el\ntramo afectado.",
         "score": 0.95
       }
     ],

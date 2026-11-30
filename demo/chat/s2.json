@@ -2,7 +2,7 @@
   "question": "¿Cuánto tiempo se guardan los registros de temperatura?",
   "response": {
     "abstained": false,
-    "answer": "Respuesta de prueba [1].",
+    "answer": "Los registros de temperatura se guardan durante doce meses desde el cierre del traslado en Ventisca Logística [1].",
     "chunks_used": [
       {
         "chunk_id": "7c5fe7cc7a97e6c2|p0001|c0000|a20f1a4c5e28",
@@ -10,20 +10,6 @@
         "doc_id": "7c5fe7cc7a97e6c2",
         "page": 1,
         "score": 0.95
-      },
-      {
-        "chunk_id": "8adbd7bf890cac3c|p0004|c0000|21961d588466",
-        "doc": "informe-anual-2025",
-        "doc_id": "8adbd7bf890cac3c",
-        "page": 4,
-        "score": 0.7
-      },
-      {
-        "chunk_id": "8adbd7bf890cac3c|p0012|c0000|8d97652edd21",
-        "doc": "informe-anual-2025",
-        "doc_id": "8adbd7bf890cac3c",
-        "page": 12,
-        "score": 0.7
       },
       {
         "chunk_id": "84ed2d2f7dec1747|p0001|c0000|cfeaeaa904c7",
@@ -40,11 +26,25 @@
         "score": 0.7
       },
       {
-        "chunk_id": "7c5fe7cc7a97e6c2|p0007|c0000|c978d3e657dd",
+        "chunk_id": "8adbd7bf890cac3c|p0004|c0000|21961d588466",
+        "doc": "informe-anual-2025",
+        "doc_id": "8adbd7bf890cac3c",
+        "page": 4,
+        "score": 0.7
+      },
+      {
+        "chunk_id": "8adbd7bf890cac3c|p0012|c0000|8d97652edd21",
+        "doc": "informe-anual-2025",
+        "doc_id": "8adbd7bf890cac3c",
+        "page": 12,
+        "score": 0.7
+      },
+      {
+        "chunk_id": "7c5fe7cc7a97e6c2|p0002|c0000|1b17d6370cdd",
         "doc": "politica-de-datos",
         "doc_id": "7c5fe7cc7a97e6c2",
-        "page": 7,
-        "score": -0.9179
+        "page": 2,
+        "score": -0.2233
       }
     ],
     "citations": [
