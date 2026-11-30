@@ -5,12 +5,12 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 ## Estado actual · actualizado 2026-11-30
 
 - **Fase:** implementación
-- **Funcionalidad activa:** F3 · README definitivo, en curso en la rama `feat/readme` (spec: [diseño](superpowers/specs/2026-11-30-f3-readme-design.md) · plan: [Aprobado 2026-11-30](superpowers/plans/2026-11-30-f3-readme.md)). F2 · pestaña Análisis está en `main` (`4076e0c`, empujado el 2026-11-30). F1 está terminada y en `main` (`164347c`, empujado y con CI verde el 2026-11-29).
-- **Lote en curso:** F3 tiene un solo lote: E30 (README, licencia, herramientas de captura y pruebas del README) integrado en `feat/readme`; la tarea T2 (capturas, GIF y limpieza de `docs/img/`) está hecha y pendiente de revisión.
-- **Último avance:** E30 aceptado e integrado en `feat/readme`; generadas las capturas y el GIF de portada, eliminadas las imágenes de la interfaz anterior y actualizada la arquitectura; pytest 176 OK con el entorno completo.
-- **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** la revisión de la rama y la prueba de la demo desde un clon limpio (Docker) ya están hechas, sin bloqueos; quedan ajustes menores; después, merge a `main` y push con el sí del propietario.
-- **Última bitácora:** F2 revisión final y E29 integrado (2026-11-30, privada).
+- **Funcionalidad activa:** ninguna; la hoja de ruta (F0 a F3) está completa. F3 · README definitivo está en `main` (`b5c2328`, empujado el 2026-11-30). F2 · pestaña Análisis, en `main` (`4076e0c`); F1, en `main` (`164347c`).
+- **Lote en curso:** ninguno.
+- **Último avance:** F3 integrada en `main` tras la revisión de la rama y la prueba de la demo desde un clon limpio con Docker; README, licencia MIT, capturas y GIF nuevos, arquitectura al día; pytest 176 OK.
+- **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`), una barra del visor que se parte en dos filas en paneles estrechos y algunos ajustes menores de la revisión de F3.
+- **Siguiente paso:** decidir con el propietario si se abre una nueva funcionalidad o se cierra el proyecto; limpiar ramas y worktrees antiguos con su sí.
+- **Última bitácora:** F3 en main (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E27 · ajustes de accesibilidad y estados | F2 · 4 | integrado | ninguno |
 | E28 · pruebas de interfaz de Análisis | F2 · 4 | integrado | ninguno |
 | E29 · ajustes de la revisión final de F2 | F2 · 5 | integrado | ninguno |
-| E30 · README, licencia y herramientas de captura | F3 · 1 | integrado | revisión de la rama |
+| E30 · README, licencia y herramientas de captura | F3 · 1 | integrado | ninguno |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
