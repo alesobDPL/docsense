@@ -84,7 +84,7 @@ Hoy `/ingest` acepta un nombre con `/`. Después, `GET /collections/{c}/docs`, e
 
 **Contenido con datos (P16), en orden de lectura:**
 
-1. Cuatro `StatTile`: Documentos («3 de 5»), Páginas, Fragmentos y Palabras (ver la pregunta abierta 4).
+1. Cuatro `StatTile`: Documentos (solo la cifra, p. ej. «3»; ajustado en E29: `max_files` es un límite por subida, no un tope de la colección), Páginas, Fragmentos y Palabras (ver la pregunta abierta 4).
 2. `TopicMap` con `Legend` debajo, y `SimilarityHeatmap`.
 3. `DocTopicTable` y `KeyTerms`.
 
