@@ -2,61 +2,68 @@
 
 [Volver al inicio](../00-inicio.md)
 
-Visión general del sistema: componentes, cómo se conectan, stack aprobado y convenciones (dónde va cada cosa). Se mantiene al día cuando un ADR lo cambia.
+Visión general del sistema: componentes, cómo se conectan y configuración. Se mantiene al día cuando un ADR lo cambia.
 
-Estado: describe el **MVP existente** (en `main`), relevado el 2026-11-25. El rediseño de UI/UX y la funcionalidad destacada se decidirán en su spec; hasta entonces, nada de lo de abajo es un compromiso hacia adelante.
-
-Las reglas de alcance, calidad y proceso están en los [criterios de desarrollo](criterios-desarrollo.md).
+Estado: describe lo que hay en `main` tras F1 (interfaz Next.js con citas navegables) y F2 (pestaña Análisis), revisado el 2026-11-30. Las reglas de alcance, calidad y proceso están en los [criterios de desarrollo](criterios-desarrollo.md).
 
 ## Componentes
 
 ```
-Streamlit (frontend/app.py) ──HTTP──▶ FastAPI (backend/main.py)
-                                         │
-                ┌────────────────────────┼─────────────────────────┐
-                ▼                        ▼                         ▼
-     core/orchestrator.py          core/rag.py               core/pdf.py
-     intención · plan ·            recuperación híbrida      extracción por página
-     guardrails · citas            (embeddings + léxico)     chunking (tiktoken)
-                │                        │
-                ▼                        ▼
-          core/llm.py            core/vectorstore.py ──▶ vstore_chroma.py (./data/chroma)
-     OpenAI o FAKE_LLM                                   vstore_mini.py  (./data/mini_store)
+Navegador ──▶ Next.js (frontend/) ──/api/*──▶ FastAPI (backend/main.py)
+                                                  │
+                  ┌───────────────────────────────┼───────────────────────────┐
+                  ▼                               ▼                           ▼
+          core/orchestrator.py              core/rag.py                 core/pdf.py
+          intención · plan ·                recuperación híbrida        extracción por página
+          guardrails · citas                (embeddings + léxico)       chunking (tiktoken)
+                  │                               │
+                  ▼                               ▼
+            core/llm.py                  core/vectorstore.py ──▶ vstore_chroma.py (Chroma)
+       OpenAI o FAKE_LLM                                         vstore_mini.py   (almacén simple)
 ```
+
+Next.js reescribe `/api/*` hacia el backend (`BACKEND_URL`), así que el navegador solo habla con el puerto 3000.
 
 | Módulo | Responsabilidad |
 | --- | --- |
-| `backend/main.py` | Endpoints: `/healthz`, `/version`, `/ingest`, `/chat`, `/summary`, `/compare`, `/compare/global`, `/classify`, `/collections/{c}/docs` (GET), `/collections/{c}` (DELETE), `/debug/retrieval`. Además contiene la lógica de resumen, comparación y clasificación. |
-| `core/orchestrator.py` | `run_chat`: detecta la intención por palabras clave (answer/summarize/compare/classify), arma el plan de recuperación desde variables de entorno, reordena, aplica guardrails (confianza, cobertura, diversidad de fuentes), cae en un modo débil o se abstiene, y fuerza citas `(Doc:<título>, pág <n>)`. Devuelve métricas de tiempo. |
+| `frontend/app/` | Rutas: portada, espacio de trabajo de una colección (`/c/<colección>`: chat, fuentes y visor de PDF) y su pestaña Análisis (`/c/<colección>/analisis`). |
+| `frontend/components/`, `frontend/lib/` | Componentes de interfaz, cliente de la API y utilidades. |
+| `backend/main.py` | Crea la aplicación FastAPI, registra CORS (`CORS_ORIGINS`), los manejadores de error y los routers; en modo demo carga la colección ficticia al arrancar. |
+| `backend/routers/` | `ingest` (subida de PDFs), `chat`, `collections` (config, colecciones, documentos, archivo original, borrado), `analytics` (análisis de una colección), `herramientas` (resumen, comparación por pares y global, clasificación; exigen LLM habilitado) y `debug` (`/healthz`, `/version`, `/debug/retrieval`). |
+| `backend/schemas.py`, `backend/errores.py` | Contratos tipados de entrada y salida y errores con código estable. |
+| `backend/settings.py` | Configuración con Pydantic Settings, leída de variables de entorno o de `.env`. |
+| `backend/demo.py` | Colección ficticia, respuestas y análisis precalculados para usar la aplicación sin clave. |
+| `core/orchestrator.py` | `run_chat`: detecta la intención por palabras clave, arma el plan de recuperación, reordena, aplica guardrails (confianza, cobertura, diversidad de fuentes), cae en un modo débil o se abstiene, y fuerza citas con documento y página. |
 | `core/rag.py` | `retrieve`: búsqueda por embeddings más un refuerzo léxico para preguntas por entidades o cuando la confianza es baja. |
+| `core/citas.py`, `core/marcadores.py` | Resolución de las citas a documento, página y pasaje. |
+| `core/analisis.py`, `core/analisis_cache.py`, `core/nombres_temas.py` | Análisis de la colección: temas, similitud entre documentos, términos clave y estadísticas; caché del resultado y nombres de temas con el modelo (con respaldo si falla). |
 | `core/llm.py` | `embed` y `chat` con OpenAI; con `FAKE_LLM=1`, versiones deterministas para pruebas sin clave. |
 | `core/pdf.py` | Extracción con pdfplumber y chunks de 700 tokens con solape de 220. |
-| `core/vectorstore.py` | Elige el almacén según `VSTORE_BACKEND` (`chroma` o `mini`; por defecto `mini`). |
-| `frontend/app.py` | Una sola página: colección, subida de hasta 5 PDFs, lista de documentos, pestañas de resumen, comparación por pares, comparación global y clasificación, y chat. |
+| `core/vectorstore.py` | Elige el almacén según `VSTORE_BACKEND` (`chroma` por defecto o `mini`). |
 
 ## Flujos
 
-- **Ingesta:** PDF en memoria → páginas → chunks → embeddings → upsert con id `<hash_doc>|p<página>|c<chunk>|<hash_chunk>` y metadatos `doc_title`, `page`, `chunk_index`, `doc_id`.
+- **Ingesta:** PDF en memoria → páginas → chunks → embeddings → upsert con id `<hash_doc>|p<página>|c<chunk>|<hash_chunk>` y metadatos `doc_title`, `page`, `chunk_index`, `doc_id`. Cada subida admite hasta `MAX_FILES` archivos (5 por defecto).
 - **Chat:** pregunta → intención → plan → recuperación híbrida → reordenamiento → guardrails → síntesis con citas (reintenta si falta la cita).
-- **Comparación global:** centroides por documento → matriz de similitud coseno → umbral automático (P75) → pareja más similar, grupos (componentes conexas) y hasta 10 comparaciones redactadas por el LLM.
-- **Clasificación:** KMeans sobre los embeddings de los chunks, con k automático por silueta → nombre de cada tópico con el LLM → mezcla de tópicos por documento.
+- **Cita navegable:** la respuesta lleva las citas con documento, página y pasaje; la interfaz abre el PDF original en esa página y resalta el pasaje.
+- **Análisis:** embeddings de los fragmentos → agrupación en temas → mapa de calor de similitud entre documentos, términos clave y estadísticas por documento; el resultado se guarda en caché y los nombres de los temas los propone el modelo.
+- **Modo demo:** con `DEMO_MODE=1` la aplicación carga una colección ficticia con respuestas y análisis precalculados y no necesita clave.
 
 ## Configuración
 
-Variables en `.env` (ver `.env.example`): `OPENAI_API_KEY`, `VSTORE_BACKEND`, `RAG_TOPK`, `RERANK_TOPK`, `MIN_SCORE`, `MIN_MEAN_TOP`, `MIN_COVERAGE`, `MIN_DIVERSITY`, `MAX_CTX_CHARS`, `FORCE_CITATIONS`, `ALLOW_WEAK_FALLBACK`, `BACKEND_URL`, `APP_VERSION`.
+Variables de entorno, con sus valores por defecto en `.env.example`:
+
+- Modelo: `OPENAI_API_KEY`, `LLM_MODEL`, `EMBEDDING_MODEL`, `FAKE_LLM`.
+- Almacenamiento y demo: `DATA_DIR`, `VSTORE_BACKEND`, `DEMO_MODE`, `MAX_FILES`.
+- Recuperación y guardrails: `RAG_TOPK`, `RERANK_TOPK`, `MIN_SCORE`, `MIN_MEAN_TOP`, `MIN_COVERAGE`, `MIN_DIVERSITY`, `MAX_CTX_CHARS`, `ALLOW_WEAK_FALLBACK`.
+- Red: `BACKEND_URL` (frontend), `CORS_ORIGINS` (backend), `APP_VERSION`.
 
 ## Deuda técnica conocida
 
-- `/debug/retrieval` está definido dos veces en `backend/main.py`.
-- Los endpoints reciben `dict` sin modelos Pydantic; no hay contrato de API tipado.
-- `main.py` mezcla rutas con lógica de negocio (resumen, comparación, clasificación).
 - `rag.augment` y `rag.answer` no se usan.
 - El reordenamiento solo ordena por score (falta el cross-encoder).
 - La intención se detecta por palabras clave.
-- `@app.on_event("startup")` está obsoleto en FastAPI.
-- CORS abierto a todos, sin autenticación ni límites de uso.
-- Las llamadas al LLM son síncronas dentro de los endpoints: la comparación global y la clasificación pueden tardar.
+- Sin autenticación ni límites de uso.
+- Las llamadas al modelo son síncronas dentro de los endpoints: la comparación global, la clasificación y el nombrado de temas pueden tardar.
 - Sin OCR para PDFs escaneados.
-- Si no se define `VSTORE_BACKEND`, se usa el almacén `mini` en lugar de Chroma.
-- `requirements.txt` de la raíz es un volcado antiguo en UTF-16 que nada usa.
-- La UI es una sola página de Streamlit que muestra JSON y diccionarios crudos en varios lugares.
+- Las capturas de referencia de Playwright son de Windows; el job de CI corre con `--ignore-snapshots`.
