@@ -63,8 +63,9 @@ test("graba el flujo de una cita", async ({ context }, { project }) => {
   await expect(sources.getByRole("listitem")).toHaveCount(docsCount);
   await page.evaluate(() => document.fonts.ready);
 
-  // La demo responde desde disco. Retener la petición hasta que se pinte la carga
-  // permite grabarla sin sustituir la respuesta del servidor.
+  // La demo responde desde disco tan rápido que, sin retener la petición, la carga
+  // no se pintaría y el GIF no la mostraría. Retenemos /api/chat hasta ver el
+  // esqueleto «buscando» y luego llamamos a route.continue() sin sustituir la respuesta del servidor.
   let releaseChat!: () => void;
   const loadingVisible = new Promise<void>(resolve => { releaseChat = resolve; });
   await page.route("**/api/chat", async route => {

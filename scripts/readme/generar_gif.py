@@ -55,8 +55,7 @@ def main(argv=None):
         parser.error("Las marcas deben cumplir 0 <= inicio_s < fin_s y ser finitas.")
 
     try:
-        args.salida.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=args.salida.parent) as directory:
+        with tempfile.TemporaryDirectory() as directory:
             palette = Path(directory) / "paleta.png"
             gif = Path(directory) / "flujo-cita.gif"
             for command in construir_ordenes(
@@ -66,7 +65,8 @@ def main(argv=None):
             size = gif.stat().st_size
             if size > MAX_BYTES:
                 parser.error("El GIF supera 4 MB. Prueba --fps 8, luego --colores 96 y luego --ancho 800.")
-            gif.replace(args.salida)
+            args.salida.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(gif), str(args.salida))
     except (OSError, subprocess.CalledProcessError) as error:
         parser.error(f"No se pudo generar el GIF: {error}")
     print(f"{args.salida} ({size / 1024:.1f} KB)")
