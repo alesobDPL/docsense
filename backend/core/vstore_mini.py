@@ -110,6 +110,14 @@ def load_collection(collection_name):
     return _read_json(docs_path), _read_json(meta_path), _read_json(ids_path)
 
 
+def load_with_embeddings(collection: str) -> tuple[list[str], list[dict], list[str], list[list[float]]]:
+    docs, metas, ids = load_collection(collection)
+    if not ids:
+        return [], [], [], []
+    vecs_path, _, _, _ = _paths(collection)
+    return docs, metas, ids, np.load(vecs_path).tolist()
+
+
 def clear_collection(collection_name):
     for path in _paths(collection_name):
         path.unlink(missing_ok=True)

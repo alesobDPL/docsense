@@ -63,15 +63,20 @@ def embed(texts, model: str | None = None):
     return [item.embedding for item in response.data]
 
 
-def chat(messages, model: str | None = None, temperature: float = 0.2) -> str:
+def chat(
+    messages, model: str | None = None, temperature: float = 0.2,
+    response_format: dict | None = None,
+) -> str:
     require_llm_enabled()
     settings = get_settings()
     if settings.fake_llm:
         return _fake_chat(messages)
 
     client = _openai_client(require_api_key())
+    options = {} if response_format is None else {"response_format": response_format}
     return client.chat.completions.create(
         model=settings.llm_model if model is None else model,
         messages=messages,
         temperature=temperature,
+        **options,
     ).choices[0].message.content

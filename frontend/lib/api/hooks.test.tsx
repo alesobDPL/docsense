@@ -4,11 +4,17 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { textos } from "../textos";
 import { ApiError } from "./errores";
-import { useChat, useCollections, useConfig, useDocs, useIngest } from "./hooks";
-import type { ChatResponse } from "./types";
+import { useAnalytics, useChat, useCollections, useConfig, useDocs, useIngest, useRecalcular } from "./hooks";
+import type { Analytics, ChatResponse } from "./types";
 
 const mockFetch = vi.fn<typeof fetch>();
 const collection = "actas";
+const analyticsKey = ["analytics", collection];
+const analytics: Analytics = {
+  status: "insufficient", reason: "min_docs", fingerprint: null, computed_at: null,
+  stats: { docs: 1, pages: 2, chunks: 4, words: 75 },
+  topics: [], docs: [], points: [], similarity: { doc_ids: [], matrix: [] },
+};
 const question = "¿Cuándo se firmó el acta?";
 const answer: ChatResponse = {
   answer: "El acta se firmó el 3 de mayo.",
@@ -61,7 +67,64 @@ test.each(["", null])("useDocs no consulta sin colección (%j)", (value) => {
   expect(mockFetch).not.toHaveBeenCalled();
 });
 
-test("useIngest invalida los documentos de su colección y la lista de colecciones", async () => {
+test("useAnalytics espera la colección y mantiene vigente el análisis recibido", async () => {
+  const { queryClient, wrapper } = queryContext();
+  mockFetch.mockResolvedValueOnce(Response.json(analytics));
+  const { result, rerender } = renderHook((name: string | null) => useAnalytics(name), {
+    wrapper, initialProps: null as string | null,
+  });
+  expect(result.current.fetchStatus).toBe("idle");
+  expect(mockFetch).not.toHaveBeenCalled();
+  rerender(collection);
+  await waitFor(() => expect(result.current.isSuccess).toBe(true));
+  expect(result.current.isStale).toBe(false);
+  expect(queryClient.getQueryData(analyticsKey)).toEqual(analytics);
+});
+
+test("useAnalytics no reintenta el error HTTP 503", async () => {
+  const { wrapper } = queryContext();
+  mockFetch.mockResolvedValue(Response.json({ code: "missing_api_key" }, { status: 503 }));
+  const { result } = renderHook(() => useAnalytics(collection), { wrapper });
+
+  await waitFor(() => expect(result.current.isError).toBe(true));
+  expect(result.current.error).toBeInstanceOf(ApiError);
+  expect(result.current.error).toMatchObject({ status: 503, code: "missing_api_key" });
+  expect(mockFetch).toHaveBeenCalledTimes(1);
+});
+
+test("useAnalytics reintenta una vez tras un fallo de red", async () => {
+  const { wrapper } = queryContext();
+  mockFetch.mockRejectedValue(new TypeError("Fallo de red simulado"));
+  const { result } = renderHook(() => useAnalytics(collection), { wrapper });
+
+  await waitFor(() => expect(result.current.isError).toBe(true), { timeout: 2500 });
+  expect(result.current.error).toMatchObject({ status: 0, code: "network" });
+  expect(mockFetch).toHaveBeenCalledTimes(2);
+});
+
+test("useRecalcular conserva los datos si falla el cálculo", async () => {
+  const { queryClient, wrapper } = queryContext();
+  queryClient.setQueryData(analyticsKey, analytics);
+  mockFetch.mockResolvedValueOnce(Response.json({ code: "analytics_failed" }, { status: 500 }));
+  const { result } = renderHook(() => useRecalcular(collection), { wrapper });
+  await act(async () => {
+    await expect(result.current.mutateAsync()).rejects.toMatchObject({ code: "analytics_failed" });
+  });
+  expect(queryClient.getQueryData(analyticsKey)).toBe(analytics);
+});
+
+test("useRecalcular reemplaza los datos con la respuesta del nuevo cálculo", async () => {
+  const { queryClient, wrapper } = queryContext();
+  queryClient.setQueryData(analyticsKey, analytics);
+  const updated: Analytics = { ...analytics, reason: "min_chunks", stats: { docs: 2, pages: 4, chunks: 8, words: 150 } };
+  mockFetch.mockResolvedValueOnce(Response.json(updated));
+  const { result } = renderHook(() => useRecalcular(collection), { wrapper });
+  await act(async () => { await result.current.mutateAsync(); });
+  expect(mockFetch.mock.calls[0][0]).toBe("/api/collections/actas/analytics?refresh=1");
+  expect(queryClient.getQueryData(analyticsKey)).toEqual(updated);
+});
+
+test("useIngest invalida los documentos y el análisis de su colección y la lista de colecciones", async () => {
   const uploadResponse = { ok: true, chunks: 1, docs: ["acta"], doc_ids: ["a"] };
   vi.stubGlobal("XMLHttpRequest", vi.fn(function () {
     return {
@@ -78,6 +141,8 @@ test("useIngest invalida los documentos de su colección y la lista de coleccion
   const otherDocsKey = ["docs", "otra"];
   queryClient.setQueryData(docsKey, []);
   queryClient.setQueryData(otherDocsKey, []);
+  queryClient.setQueryData(analyticsKey, analytics);
+  queryClient.setQueryData(["analytics", "otra"], analytics);
   queryClient.setQueryData(["collections"], []);
   const { result } = renderHook(() => useIngest(collection), { wrapper });
 
@@ -88,6 +153,8 @@ test("useIngest invalida los documentos de su colección y la lista de coleccion
   expect(queryClient.getQueryState(docsKey)?.isInvalidated).toBe(true);
   expect(queryClient.getQueryState(["collections"])?.isInvalidated).toBe(true);
   expect(queryClient.getQueryState(otherDocsKey)?.isInvalidated).toBe(false);
+  expect(queryClient.getQueryState(analyticsKey)?.isInvalidated).toBe(true);
+  expect(queryClient.getQueryState(["analytics", "otra"])?.isInvalidated).toBe(false);
 });
 
 test.each(["s2", undefined])("useChat agrega pregunta y respuesta con sugerencia %j", async (suggestionId) => {

@@ -36,11 +36,16 @@ test("cada código de error tiene mensaje", () => {
   const codes = [
     "missing_api_key", "demo_read_only", "invalid_doc_id", "file_not_found",
     "not_pdf", "too_many_files", "empty_file", "no_text", "empty_question",
+    "invalid_collection", "analytics_failed", "invalid_request",
   ] as const;
 
   for (const code of codes) {
     expect(textos.errores[code]).toBeTruthy();
   }
+});
+
+test("el análisis indica cuántos fragmentos hay cuando son insuficientes", () => {
+  expect(textos.analisis.insuficiente.min_chunks(9)).toBe("Hacen falta al menos 20 fragmentos; ahora hay 9");
 });
 
 test("las preguntas desde títulos se limitan a cuatro", () => {

@@ -1,4 +1,77 @@
+from typing import Literal
+
 from pydantic import BaseModel
+
+
+ANALYTICS_MIN_DOCS = 2
+ANALYTICS_MIN_CHUNKS = 20
+
+
+class AnalyticsTerm(BaseModel):
+    term: str
+    weight: float
+
+
+class AnalyticsTopic(BaseModel):
+    id: int
+    label: str
+    size: int
+    color_slot: int | None
+    terms: list[AnalyticsTerm]
+
+
+class AnalyticsShare(BaseModel):
+    topic: int
+    share: float
+
+
+class AnalyticsDoc(BaseModel):
+    doc_id: str
+    doc_title: str
+    pages: int
+    chunks: int
+    words: int
+    topic_mix: list[AnalyticsShare]
+
+
+class AnalyticsPoint(BaseModel):
+    chunk_id: str
+    doc_id: str
+    page: int
+    topic: int
+    x: float
+    y: float
+
+
+class AnalyticsSimilarity(BaseModel):
+    doc_ids: list[str]
+    matrix: list[list[float]]
+
+
+class AnalyticsStats(BaseModel):
+    docs: int
+    pages: int
+    chunks: int
+    words: int
+
+
+class AnalyticsOut(BaseModel):
+    status: Literal["ok", "insufficient"]
+    reason: Literal["min_docs", "min_chunks"] | None
+    fingerprint: str | None
+    computed_at: str | None
+    stats: AnalyticsStats
+    topics: list[AnalyticsTopic]
+    docs: list[AnalyticsDoc]
+    points: list[AnalyticsPoint]
+    similarity: AnalyticsSimilarity
+
+    @classmethod
+    def insufficient(cls, reason: Literal["min_docs", "min_chunks"], stats: AnalyticsStats) -> "AnalyticsOut":
+        return cls(
+            status="insufficient", reason=reason, fingerprint=None, computed_at=None, stats=stats,
+            topics=[], docs=[], points=[], similarity=AnalyticsSimilarity(doc_ids=[], matrix=[]),
+        )
 
 
 class ConfigOut(BaseModel):

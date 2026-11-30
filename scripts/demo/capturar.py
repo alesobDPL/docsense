@@ -1,4 +1,4 @@
-"""Captura la colección y las cuatro respuestas desde los endpoints locales."""
+"""Captura la colección, las cuatro respuestas y el análisis desde los endpoints locales."""
 
 import argparse
 import json
@@ -39,7 +39,7 @@ def capture():
     from backend.main import create_app
     from backend.core import llm
     from backend.core.vectorstore import load_collection
-    from backend.schemas import DemoChatFile, DemoChunk, DemoCollectionFile
+    from backend.schemas import AnalyticsOut, DemoChatFile, DemoChunk, DemoCollectionFile
     from fastapi.testclient import TestClient
 
     sources = sorted((DEMO / "fuentes").glob("*.md"))
@@ -85,9 +85,18 @@ def capture():
             }
             chats.append(chat)
 
+        analysis = client.get(f"/collections/{COLLECTION}/analytics")
+        analysis.raise_for_status()
+        analytics = AnalyticsOut.model_validate(analysis.json())
+        if analytics.status != "ok":
+            reasons = {"min_docs": "faltan documentos", "min_chunks": "faltan fragmentos"}
+            reason = reasons.get(analytics.reason, "el backend no indicó el motivo")
+            raise ValueError(f"El análisis de la demo es insuficiente: {reason} ({analytics.reason}).")
+
     write_json(DEMO / "collection.json", collection.model_dump())
     for chat in chats:
         write_json(DEMO / "chat" / f"{chat.suggestion_id}.json", chat.model_dump())
+    write_json(DEMO / "analytics.json", analytics.model_dump())
 
 
 def capture_real():

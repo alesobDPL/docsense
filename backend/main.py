@@ -14,7 +14,7 @@ from backend import demo
 from backend.core import vectorstore
 from backend.core.llm import require_llm_enabled
 from backend.errores import ApiError, LlmDisabledError
-from backend.routers import chat, collections, debug, herramientas, ingest
+from backend.routers import analytics, chat, collections, debug, herramientas, ingest
 from backend.schemas import ErrorOut
 from backend.settings import get_settings
 
@@ -33,9 +33,9 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "DELETE"],
+        allow_headers=["Content-Type"],
     )
 
     @app.exception_handler(ApiError)
@@ -47,7 +47,7 @@ def create_app() -> FastAPI:
     async def handle_disabled_llm(request: Request, error: LlmDisabledError) -> JSONResponse:
         return await handle_api_error(request, ApiError(403, "demo_read_only", str(error)))
 
-    for router in (collections, ingest, chat, debug):
+    for router in (collections, ingest, chat, debug, analytics):
         app.include_router(router.router)
     # Estas herramientas capturan excepciones del modelo dentro de sus handlers.
     app.include_router(herramientas.router, dependencies=[Depends(require_llm_enabled)])

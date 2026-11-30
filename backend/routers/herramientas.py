@@ -2,12 +2,11 @@ from collections import Counter, defaultdict
 
 import numpy as np
 from fastapi import APIRouter, Body, HTTPException
-from sklearn.cluster import KMeans
-from sklearn.metrics import silhouette_score
 
 from backend.core.llm import chat as llm_chat
 from backend.core.llm import embed
 from backend.core.vectorstore import load_collection
+from backend.core.analisis import agrupar_temas
 from backend.errores import ApiError
 from backend.settings import get_settings
 
@@ -518,48 +517,18 @@ async def classify_topics(payload: dict = Body(...)):
     k_min = 2
     k_max = max(k_min, min(8, n_docs + 3, n_chunks - 1))
 
-    best_k = None
-    best_score = -1.0
-    scores = []
+    ks = range(k_min, k_max + 1)
+    grouping = agrupar_temas(embs, ks, random_state=random_state)
+    scores = [{"k": k, "silhouette": grouping.puntajes.get(k, -1.0)} for k in ks]
 
-    # evalúa silhouette por k
-    for k in range(k_min, k_max + 1):
-        try:
-            km = KMeans(n_clusters=k, n_init="auto", random_state=random_state)
-            labels = km.fit_predict(embs)
-            # silhouette puede fallar si 1 clúster o clusters muy pequeños → manejar
-            if len(set(labels)) < 2:
-                score = -1.0
-            else:
-                score = silhouette_score(embs, labels, metric="cosine")
-        except Exception:
-            score = -1.0
-        scores.append({"k": k, "silhouette": float(score)})
-        if score > best_score:
-            best_score = score
-            best_k = k
+    # Si la diferencia es pequeña, favorece el número de documentos.
+    target_score = grouping.puntajes.get(n_docs, -1.0)
+    if target_score >= 0 and n_docs != grouping.k:
+        if grouping.puntajes[grouping.k] - target_score <= 0.01:
+            grouping = agrupar_temas(embs, [n_docs], random_state=random_state)
 
-    # sesgo suave hacia k ≈ nº docs si hay empate o casi-empate (delta <= 0.01)
-    if n_docs >= k_min and n_docs <= k_max:
-        # busca el score de k cercano a n_docs
-        def get_score_for(k):
-            for s in scores:
-                if s["k"] == k:
-                    return s["silhouette"]
-            return -1.0
-
-        target_k = n_docs
-        target_score = get_score_for(target_k)
-        if target_score >= 0:
-            # si la diferencia es pequeña, favorece target_k
-            if (best_score - target_score) <= 0.01:
-                best_k = target_k
-
-    k = best_k if best_k is not None else min(max(3, n_docs), 8)
-
-    # clustering final con k elegido
-    km = KMeans(n_clusters=k, n_init="auto", random_state=random_state)
-    labels = km.fit_predict(embs)
+    k = grouping.k
+    labels = grouping.etiquetas
 
     # agrupar por cluster
     grouped = defaultdict(list)

@@ -25,6 +25,16 @@ class InvalidDocIdError(ApiError):
         super().__init__(400, "invalid_doc_id", "El identificador del documento no es válido.")
 
 
+class InvalidCollectionError(ApiError):
+    def __init__(self, message: str = "El nombre de la colección no es válido."):
+        super().__init__(400, "invalid_collection", message)
+
+
+class InvalidRequestError(ApiError):
+    def __init__(self, message: str = "La solicitud no es válida."):
+        super().__init__(400, "invalid_request", message)
+
+
 class FileNotFoundApiError(ApiError):
     def __init__(self):
         super().__init__(404, "file_not_found", "El documento no tiene un PDF guardado.")

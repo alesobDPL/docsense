@@ -4,7 +4,7 @@ import { textos } from "../../lib/textos";
 export const collection = "Ventisca Logística";
 export const demoPath = "/c/" + encodeURIComponent(collection);
 // Actualizar el doc_id si se regenera la colección de demo/.
-export const citation = { doc_id: "89e8ec774fbdbc92", doc_title: "manual-de-operacion" };
+export const citation = { doc_id: "84ed2d2f7dec1747", doc_title: "manual-de-operacion" };
 export const firstQuestion = textos.demo.sugeridas[0].text;
 
 export function chipOne(page: Page) {
@@ -17,7 +17,7 @@ export function viewer(page: Page) {
 
 // Actualizar el total de 3 páginas si se regenera el manual de demo/.
 export function pageOne(page: Page) {
-  return viewer(page).getByRole("region", { name: textos.visor.pagina(1, 3), exact: true });
+  return viewer(page).getByRole("region", { name: textos.visor.pagina(1, 12), exact: true });
 }
 
 export async function askFirstQuestion(page: Page) {
