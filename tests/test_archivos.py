@@ -45,17 +45,14 @@ def test_file_doc_id_invalido(client, doc_id):
     assert response.json()["code"] == "invalid_doc_id"
 
 
-def test_coleccion_con_barras_guarda_pdf_en_carpeta_derivada(client, pdf_texto, tmp_path):
-    collection = "../../x"
+def test_coleccion_con_barras_se_rechaza(client, pdf_texto, tmp_path):
     response = client.post(
-        "/ingest", data={"collection": collection}, files={"files": ("a.pdf", pdf_texto)}
+        "/ingest", data={"collection": "../../x"}, files={"files": ("a.pdf", pdf_texto)}
     )
-    assert response.status_code == 200
-    doc_id, = response.json()["doc_ids"]
-    saved = pdf_path(collection, doc_id)
-    assert saved.parent.parent == tmp_path / "files"
-    assert list(tmp_path.rglob("*.pdf")) == [saved]
-    assert client.get("/collections").json()[0]["name"] == collection
+    assert response.status_code == 400
+    assert response.json()["code"] == "invalid_collection"
+    assert list(tmp_path.rglob("*.pdf")) == []
+    assert client.get("/collections").json() == []
 
 
 def test_resubir_mismo_pdf_es_idempotente(client, pdf_texto):
