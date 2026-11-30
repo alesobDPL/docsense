@@ -88,7 +88,7 @@ function recalculateButton(page: Page) {
 async function expectAnalysisData(page: Page) {
   await expect(page.getByRole("heading", { name: labels.titulo, exact: true })).toBeVisible();
   for (const label of [labels.documentos, labels.paginas, labels.fragmentos, labels.palabras]) {
-    await expect(page.getByText(label, { exact: true })).toBeVisible();
+    await expect(page.locator("p").and(page.getByText(label, { exact: true }))).toBeVisible();
   }
   await expect(topicMap(page)).toBeVisible();
   await expect(page.getByRole("group", { name: labels.similitud, exact: true })).toBeVisible();
@@ -138,7 +138,8 @@ async function loadFailed(page: Page) {
   await page.route(isLoad, route => route.fulfill({ status: 503, json: { code: "missing_api_key" } }));
   await page.goto(analisisPath);
   const alert = page.getByRole("alert").filter({ hasText: textos.errores.missing_api_key });
-  await expect(alert.getByText(textos.errores.missing_api_key, { exact: true })).toBeVisible();
+  // useAnalytics reintenta la carga tres veces antes de mostrar el error.
+  await expect(alert.getByText(textos.errores.missing_api_key, { exact: true })).toBeVisible({ timeout: 15_000 });
   await expect(alert.getByRole("button", { name: labels.reintentar, exact: true })).toBeVisible();
 }
 

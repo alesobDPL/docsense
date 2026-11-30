@@ -21,7 +21,7 @@ test("Tab llega a la cita y Escape devuelve el foco al chip", async ({ page }) =
   await expect(chip).toBeFocused();
 });
 
-test("Tab llega al punto y Enter y Escape controlan el enlace al chat", async ({ page }, { project }) => {
+test("Tab llega al punto y Enter y Escape controlan el enlace al chat", async ({ page }) => {
   const { docs, topics, points } = await pantallasAnalisis.P18(page);
   const firstPoint = points[0];
   const doc = docs.find(({ doc_id }) => doc_id === firstPoint.doc_id)!;
@@ -40,7 +40,7 @@ test("Tab llega al punto y Enter y Escape controlan el enlace al chat", async ({
   await expect(link).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(link).toHaveCount(0);
-  if (!project.name.startsWith("movil-")) await expect(point).toBeFocused();
+  await expect(point).toBeFocused();
 
   await point.press("Enter");
   await expect(link).toBeVisible();
