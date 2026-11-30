@@ -1,12 +1,13 @@
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
+from itertools import chain, combinations
 from typing import Literal
 
 import numpy as np
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.metrics import silhouette_score
 
 from backend.core.palabras_vacias import PALABRAS_VACIAS
@@ -23,7 +24,8 @@ from backend.schemas import (
     AnalyticsTopic,
 )
 
-ANALISIS_VERSION = 1
+ANALISIS_VERSION = 2
+UMBRAL_TERMINO_COMUN = 0.5
 
 
 @dataclass
@@ -122,16 +124,54 @@ def nombre_de_respaldo(terms: list[AnalyticsTerm]) -> str:
     return name[:1].upper() + name[1:]
 
 
-def _topic_terms(topic_texts: list[str]) -> list[list[AnalyticsTerm]]:
-    vectorizer = TfidfVectorizer(
+def nombres_de_respaldo(terminos_por_tema: list[list[AnalyticsTerm]]) -> list[str]:
+    names = []
+    used = set()
+    for topic_id, terms in enumerate(terminos_por_tema):
+        fallback = f"Tema {topic_id + 1}"
+        candidates = chain(combinations(terms, 2), ((term,) for term in terms))
+        for candidate in candidates:
+            name = nombre_de_respaldo(list(candidate))
+            if name and name.casefold() not in used:
+                break
+        else:
+            name = fallback
+        names.append(name)
+        used.add(name.casefold())
+    return names
+
+
+def _topic_terms(texts_by_topic: list[list[str]]) -> list[list[AnalyticsTerm]]:
+    options = dict(
         lowercase=True,
-        stop_words=sorted(PALABRAS_VACIAS),
         token_pattern=r"(?u)\b[^\W\d_]{3,}\b",
+    )
+    topic_texts = [" ".join(texts) for texts in texts_by_topic]
+    counter = CountVectorizer(binary=True, stop_words=sorted(PALABRAS_VACIAS), **options)
+    try:
+        presence = counter.fit_transform(chain.from_iterable(texts_by_topic))
+    except ValueError:
+        return [[] for _ in topic_texts]
+
+    vocabulary = counter.get_feature_names_out()
+    common = np.ones(len(vocabulary), dtype=bool)
+    start = 0
+    for texts in texts_by_topic:
+        end = start + len(texts)
+        counts = np.asarray(presence[start:end].sum(axis=0)).ravel()
+        common &= counts >= len(texts) * UMBRAL_TERMINO_COMUN
+        start = end
+
+    stop_words = sorted(PALABRAS_VACIAS)
+    vectorizer = TfidfVectorizer(
+        stop_words=sorted(PALABRAS_VACIAS.union(vocabulary[common])),
+        **options,
     )
     try:
         weights = vectorizer.fit_transform(topic_texts)
     except ValueError:
-        return [[] for _ in topic_texts]
+        # Si el filtro vacía el vocabulario, conserva el cálculo original.
+        weights = vectorizer.set_params(stop_words=stop_words).fit_transform(topic_texts)
     vocabulary = vectorizer.get_feature_names_out()
     terms = []
     for row in weights:
@@ -179,11 +219,12 @@ def calcular_analisis(f: Fragmentos) -> AnalyticsOut:
     texts_by_topic = [[] for _ in label_order]
     for topic, text in zip(topic_ids, f.textos):
         texts_by_topic[topic].append(text)
-    all_terms = _topic_terms([" ".join(texts) for texts in texts_by_topic])
+    all_terms = _topic_terms(texts_by_topic)
+    names = nombres_de_respaldo(all_terms)
     topics = [
         AnalyticsTopic(
             id=topic,
-            label=nombre_de_respaldo(terms) or f"Tema {topic + 1}",
+            label=names[topic],
             size=int(sizes[label]),
             color_slot=topic if topic < 3 else None,
             terms=terms,

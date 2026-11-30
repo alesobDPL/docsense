@@ -53,8 +53,8 @@ def _unexpected_call(*args, **kwargs):
     pytest.fail("Se llamó una función inesperada")
 
 
-def _fallback(topic):
-    return analisis.nombre_de_respaldo(topic.terms) or f"Tema {topic.id + 1}"
+def _fallback(topics):
+    return analisis.nombres_de_respaldo([topic.terms for topic in topics])
 
 
 def test_primera_vez_calcula_y_guarda(client, populated_collection, monkeypatch):
@@ -68,8 +68,8 @@ def test_primera_vez_calcula_y_guarda(client, populated_collection, monkeypatch)
     assert result["fingerprint"] == hashlib.sha1(fingerprint_input).hexdigest()
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", result["computed_at"])
     assert json.loads(analytics_path("c1").read_text(encoding="utf-8")) == result
-    for topic in AnalyticsOut.model_validate(result).topics:
-        assert topic.label == _fallback(topic)
+    topics = AnalyticsOut.model_validate(result).topics
+    assert [topic.label for topic in topics] == _fallback(topics)
 
 
 def test_segunda_vez_sirve_cache(client, populated_collection, monkeypatch):
@@ -150,8 +150,7 @@ def test_nombres_del_modelo(client, populated_collection, monkeypatch, tmp_path)
     assert len(calls) == 1
     assert result.topics[0].label == "Seguridad de datos"
     assert result.topics[1].id == 1
-    for topic in result.topics[1:]:
-        assert topic.label == _fallback(topic)
+    assert [topic.label for topic in result.topics[1:]] == _fallback(result.topics)[1:]
 
 
 @pytest.mark.parametrize("raises", [False, True])
@@ -169,5 +168,4 @@ def test_nombres_json_invalido_o_excepcion(
     result = AnalyticsOut.model_validate(_get_analysis(client))
     assert result.status == "ok"
     assert result.topics
-    for topic in result.topics:
-        assert topic.label == _fallback(topic)
+    assert [topic.label for topic in result.topics] == _fallback(result.topics)
