@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-11-30T15:36:09Z",
+  "computed_at": "2026-11-30T17:54:50Z",
   "docs": [
     {
       "chunks": 12,
@@ -20,8 +20,25 @@
     },
     {
       "chunks": 12,
-      "doc_id": "cf27dec05b0ea7b6",
+      "doc_id": "84ed2d2f7dec1747",
       "doc_title": "manual-de-operacion",
+      "pages": 12,
+      "topic_mix": [
+        {
+          "share": 0.4167,
+          "topic": 0
+        },
+        {
+          "share": 0.5833,
+          "topic": 1
+        }
+      ],
+      "words": 681
+    },
+    {
+      "chunks": 12,
+      "doc_id": "7c5fe7cc7a97e6c2",
+      "doc_title": "politica-de-datos",
       "pages": 12,
       "topic_mix": [
         {
@@ -33,338 +50,321 @@
           "topic": 1
         }
       ],
-      "words": 680
-    },
-    {
-      "chunks": 12,
-      "doc_id": "7c5fe7cc7a97e6c2",
-      "doc_title": "politica-de-datos",
-      "pages": 12,
-      "topic_mix": [
-        {
-          "share": 0.6667,
-          "topic": 0
-        },
-        {
-          "share": 0.3333,
-          "topic": 1
-        }
-      ],
       "words": 663
     }
   ],
-  "fingerprint": "e4d4a36af493fdd27a03509e89cc130a67d66d0a",
+  "fingerprint": "541637da0b6dd44a30df34c581af5b7297aa72e4",
   "points": [
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0001|c0000|a20f1a4c5e28",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 1,
-      "topic": 1,
-      "x": 0.0432,
-      "y": -0.2648
+      "topic": 0,
+      "x": 0.0887,
+      "y": -0.2352
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0002|c0000|1b17d6370cdd",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 2,
       "topic": 0,
-      "x": 0.052,
-      "y": 0.2802
+      "x": 0.0103,
+      "y": 0.2585
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0003|c0000|b19bfcb771dc",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 3,
       "topic": 0,
-      "x": 0.3694,
-      "y": 0.0157
+      "x": 0.3436,
+      "y": 0.1087
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0004|c0000|8668ac209747",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 4,
-      "topic": 0,
-      "x": -0.0665,
-      "y": -0.2472
+      "topic": 1,
+      "x": -0.016,
+      "y": -0.2723
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0005|c0000|8b31090ad427",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 5,
       "topic": 0,
-      "x": -0.0621,
-      "y": 0.1069
+      "x": -0.112,
+      "y": 0.1018
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0006|c0000|b0a77dd74e2b",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 6,
-      "topic": 0,
-      "x": -0.004,
-      "y": 0.2715
+      "topic": 1,
+      "x": -0.0546,
+      "y": 0.2114
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0007|c0000|c978d3e657dd",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 7,
-      "topic": 1,
-      "x": 0.1632,
-      "y": 0.3239
+      "topic": 0,
+      "x": 0.0004,
+      "y": 0.3914
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0008|c0000|0fedd5a0f0df",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 8,
-      "topic": 0,
-      "x": -0.2088,
-      "y": -0.0382
+      "topic": 1,
+      "x": -0.1805,
+      "y": -0.0786
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0009|c0000|55e21b94e4fc",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 9,
-      "topic": 0,
-      "x": -0.0974,
-      "y": 0.2123
+      "topic": 1,
+      "x": -0.0618,
+      "y": 0.1014
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0010|c0000|4f80f2395867",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 10,
-      "topic": 1,
-      "x": -0.2109,
-      "y": 0.0416
+      "topic": 0,
+      "x": -0.2371,
+      "y": -0.0344
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0011|c0000|ac91c3476f95",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 11,
-      "topic": 1,
-      "x": -0.2209,
-      "y": -0.0814
+      "topic": 0,
+      "x": -0.1865,
+      "y": -0.1559
     },
     {
       "chunk_id": "7c5fe7cc7a97e6c2|p0012|c0000|ba5dfa8295fe",
       "doc_id": "7c5fe7cc7a97e6c2",
       "page": 12,
+      "topic": 1,
+      "x": -0.1701,
+      "y": -0.3136
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0001|c0000|cfeaeaa904c7",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 1,
       "topic": 0,
-      "x": -0.2205,
-      "y": -0.3113
+      "x": 0.229,
+      "y": -0.3049
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0002|c0000|86a78669593c",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 2,
+      "topic": 0,
+      "x": -0.0789,
+      "y": -0.0131
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0003|c0000|6f0392d7aeac",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 3,
+      "topic": 1,
+      "x": -0.195,
+      "y": -0.064
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0004|c0000|fa048c0e3318",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 4,
+      "topic": 1,
+      "x": 0.0178,
+      "y": -0.2552
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0005|c0000|1e4e52a70fac",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 5,
+      "topic": 1,
+      "x": -0.0891,
+      "y": 0.1695
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0006|c0000|f167d56fc9a9",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 6,
+      "topic": 1,
+      "x": -0.2454,
+      "y": 0.1047
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0007|c0000|e624caf0c575",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 7,
+      "topic": 0,
+      "x": 0.3285,
+      "y": -0.1566
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0008|c0000|63451336339d",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 8,
+      "topic": 0,
+      "x": 0.2852,
+      "y": 0.0296
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0009|c0000|0bc360abcd62",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 9,
+      "topic": 1,
+      "x": -0.0644,
+      "y": 0.3222
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0010|c0000|dcb8815953e9",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 10,
+      "topic": 0,
+      "x": -0.0056,
+      "y": -0.058
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0011|c0000|2cc9a7ab254f",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 11,
+      "topic": 1,
+      "x": 0.0059,
+      "y": 0.0295
+    },
+    {
+      "chunk_id": "84ed2d2f7dec1747|p0012|c0000|cfa9cbedb5cc",
+      "doc_id": "84ed2d2f7dec1747",
+      "page": 12,
+      "topic": 1,
+      "x": 0.3615,
+      "y": -0.0494
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0001|c0000|5f56ed0b1204",
       "doc_id": "8adbd7bf890cac3c",
       "page": 1,
       "topic": 0,
-      "x": 0.3195,
-      "y": 0.2655
+      "x": 0.1786,
+      "y": 0.3783
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0002|c0000|a1d8eea04c41",
       "doc_id": "8adbd7bf890cac3c",
       "page": 2,
       "topic": 1,
-      "x": -0.2176,
-      "y": 0.1242
+      "x": -0.2501,
+      "y": 0.0567
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0003|c0000|dd974c541fe6",
       "doc_id": "8adbd7bf890cac3c",
       "page": 3,
       "topic": 1,
-      "x": -0.3287,
-      "y": -0.0914
+      "x": -0.2881,
+      "y": -0.1855
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0004|c0000|21961d588466",
       "doc_id": "8adbd7bf890cac3c",
       "page": 4,
       "topic": 0,
-      "x": -0.0395,
-      "y": -0.1267
+      "x": 0.091,
+      "y": -0.2387
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0005|c0000|b17638e4ec34",
       "doc_id": "8adbd7bf890cac3c",
       "page": 5,
-      "topic": 0,
-      "x": 0.1147,
-      "y": -0.0553
+      "topic": 1,
+      "x": 0.0954,
+      "y": 0.0025
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0006|c0000|a4490792533b",
       "doc_id": "8adbd7bf890cac3c",
       "page": 6,
-      "topic": 1,
-      "x": 0.2816,
-      "y": -0.1598
+      "topic": 0,
+      "x": 0.3147,
+      "y": -0.0613
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0007|c0000|e433feed65ea",
       "doc_id": "8adbd7bf890cac3c",
       "page": 7,
-      "topic": 1,
-      "x": 0.3739,
-      "y": -0.1404
+      "topic": 0,
+      "x": 0.324,
+      "y": 0.0405
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0008|c0000|ea0c66547aad",
       "doc_id": "8adbd7bf890cac3c",
       "page": 8,
       "topic": 0,
-      "x": 0.0535,
-      "y": -0.0515
+      "x": 0.0563,
+      "y": -0.0044
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0009|c0000|8e8c15541636",
       "doc_id": "8adbd7bf890cac3c",
       "page": 9,
       "topic": 1,
-      "x": -0.2493,
-      "y": 0.1528
+      "x": -0.2853,
+      "y": 0.0657
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0010|c0000|1906f9838c8d",
       "doc_id": "8adbd7bf890cac3c",
       "page": 10,
-      "topic": 0,
-      "x": -0.2009,
-      "y": -0.1203
+      "topic": 1,
+      "x": -0.1241,
+      "y": -0.2116
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0011|c0000|722d59a30598",
       "doc_id": "8adbd7bf890cac3c",
       "page": 11,
-      "topic": 1,
-      "x": 0.0959,
-      "y": 0.2226
+      "topic": 0,
+      "x": 0.0148,
+      "y": 0.2546
     },
     {
       "chunk_id": "8adbd7bf890cac3c|p0012|c0000|8d97652edd21",
       "doc_id": "8adbd7bf890cac3c",
       "page": 12,
-      "topic": 0,
-      "x": -0.0434,
-      "y": 0.0273
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0001|c0000|cfeaeaa904c7",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 1,
-      "topic": 0,
-      "x": 0.1018,
-      "y": -0.3029
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0002|c0000|86a78669593c",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 2,
       "topic": 1,
-      "x": -0.05,
-      "y": -0.1061
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0003|c0000|6f0392d7aeac",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 3,
-      "topic": 1,
-      "x": -0.1475,
-      "y": -0.0954
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0004|c0000|fa048c0e3318",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 4,
-      "topic": 1,
-      "x": -0.0687,
-      "y": -0.2484
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0005|c0000|1e4e52a70fac",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 5,
-      "topic": 0,
-      "x": 0.0225,
-      "y": 0.0528
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0006|c0000|f167d56fc9a9",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 6,
-      "topic": 0,
-      "x": -0.2262,
-      "y": 0.2247
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0007|c0000|0b00109ebea0",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 7,
-      "topic": 1,
-      "x": -0.0177,
-      "y": 0.1045
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0008|c0000|63451336339d",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 8,
-      "topic": 0,
-      "x": 0.3114,
-      "y": -0.0525
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0009|c0000|0bc360abcd62",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 9,
-      "topic": 0,
-      "x": 0.0182,
-      "y": 0.3433
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0010|c0000|dcb8815953e9",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 10,
-      "topic": 0,
-      "x": 0.0533,
-      "y": -0.214
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0011|c0000|2cc9a7ab254f",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 11,
-      "topic": 1,
-      "x": -0.0222,
-      "y": 0.1148
-    },
-    {
-      "chunk_id": "cf27dec05b0ea7b6|p0012|c0000|cfa9cbedb5cc",
-      "doc_id": "cf27dec05b0ea7b6",
-      "page": 12,
-      "topic": 0,
-      "x": 0.3288,
-      "y": -0.1771
+      "x": -0.1011,
+      "y": 0.0657
     }
   ],
   "reason": null,
   "similarity": {
     "doc_ids": [
       "8adbd7bf890cac3c",
-      "cf27dec05b0ea7b6",
+      "84ed2d2f7dec1747",
       "7c5fe7cc7a97e6c2"
     ],
     "matrix": [
       [
         1.0,
-        0.0458,
+        0.0368,
         -0.035
       ],
       [
-        0.0458,
+        0.0368,
         1.0,
-        -0.0199
+        -0.0332
       ],
       [
         -0.035,
-        -0.0199,
+        -0.0332,
         1.0
       ]
     ]
@@ -373,87 +373,87 @@
     "chunks": 36,
     "docs": 3,
     "pages": 36,
-    "words": 2016
+    "words": 2017
   },
   "status": "ok",
   "topics": [
     {
       "color_slot": 0,
       "id": 0,
-      "label": "Demostración y documento",
-      "size": 21,
+      "label": "Datos y entrega",
+      "size": 18,
       "terms": [
         {
-          "term": "demostración",
-          "weight": 0.3722
-        },
-        {
-          "term": "documento",
-          "weight": 0.3722
-        },
-        {
-          "term": "ficticio",
-          "weight": 0.3722
-        },
-        {
           "term": "datos",
-          "weight": 0.1773
+          "weight": 0.2024
+        },
+        {
+          "term": "entrega",
+          "weight": 0.1771
         },
         {
           "term": "equipo",
-          "weight": 0.1418
+          "weight": 0.1771
         },
         {
-          "term": "informe",
-          "weight": 0.1418
+          "term": "lectura",
+          "weight": 0.1771
         },
         {
           "term": "política",
-          "weight": 0.1418
+          "weight": 0.1771
         },
         {
-          "term": "parte",
-          "weight": 0.1246
+          "term": "revisión",
+          "weight": 0.1771
+        },
+        {
+          "term": "anual",
+          "weight": 0.1518
+        },
+        {
+          "term": "carga",
+          "weight": 0.1518
         }
       ]
     },
     {
       "color_slot": 1,
       "id": 1,
-      "label": "Demostración y documento",
-      "size": 15,
+      "label": "Equipo y informe",
+      "size": 18,
       "terms": [
         {
-          "term": "demostración",
-          "weight": 0.3433
-        },
-        {
-          "term": "documento",
-          "weight": 0.3433
-        },
-        {
-          "term": "ficticio",
-          "weight": 0.3433
-        },
-        {
-          "term": "cierre",
-          "weight": 0.1602
-        },
-        {
           "term": "equipo",
-          "weight": 0.1602
-        },
-        {
-          "term": "muelle",
-          "weight": 0.1602
-        },
-        {
-          "term": "anual",
-          "weight": 0.1373
+          "weight": 0.2084
         },
         {
           "term": "informe",
-          "weight": 0.1373
+          "weight": 0.2084
+        },
+        {
+          "term": "datos",
+          "weight": 0.1824
+        },
+        {
+          "term": "manual",
+          "weight": 0.1824
+        },
+        {
+          "term": "operación",
+          "weight": 0.1824
+        },
+        {
+          "term": "responsable",
+          "weight": 0.1824
+        },
+        {
+          "term": "taller",
+          "weight": 0.1824
+        },
+        {
+          "term": "anual",
+          "weight": 0.1563
         }
       ]
     }

@@ -5,9 +5,9 @@
     "answer": "Respuesta de prueba [1].",
     "chunks_used": [
       {
-        "chunk_id": "cf27dec05b0ea7b6|p0002|c0000|86a78669593c",
+        "chunk_id": "84ed2d2f7dec1747|p0002|c0000|86a78669593c",
         "doc": "manual-de-operacion",
-        "doc_id": "cf27dec05b0ea7b6",
+        "doc_id": "84ed2d2f7dec1747",
         "page": 2,
         "score": 0.95
       },
@@ -19,16 +19,16 @@
         "score": 0.7
       },
       {
-        "chunk_id": "cf27dec05b0ea7b6|p0003|c0000|6f0392d7aeac",
+        "chunk_id": "84ed2d2f7dec1747|p0003|c0000|6f0392d7aeac",
         "doc": "manual-de-operacion",
-        "doc_id": "cf27dec05b0ea7b6",
+        "doc_id": "84ed2d2f7dec1747",
         "page": 3,
         "score": 0.7
       },
       {
-        "chunk_id": "cf27dec05b0ea7b6|p0005|c0000|1e4e52a70fac",
+        "chunk_id": "84ed2d2f7dec1747|p0005|c0000|1e4e52a70fac",
         "doc": "manual-de-operacion",
-        "doc_id": "cf27dec05b0ea7b6",
+        "doc_id": "84ed2d2f7dec1747",
         "page": 5,
         "score": 0.7
       },
@@ -49,8 +49,8 @@
     ],
     "citations": [
       {
-        "chunk_id": "cf27dec05b0ea7b6|p0002|c0000|86a78669593c",
-        "doc_id": "cf27dec05b0ea7b6",
+        "chunk_id": "84ed2d2f7dec1747|p0002|c0000|86a78669593c",
+        "doc_id": "84ed2d2f7dec1747",
         "doc_title": "manual-de-operacion",
         "highlight": {
           "page_height": 841.8898,

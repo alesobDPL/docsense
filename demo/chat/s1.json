@@ -5,16 +5,16 @@
     "answer": "Respuesta de prueba [1].",
     "chunks_used": [
       {
-        "chunk_id": "cf27dec05b0ea7b6|p0001|c0000|cfeaeaa904c7",
+        "chunk_id": "84ed2d2f7dec1747|p0001|c0000|cfeaeaa904c7",
         "doc": "manual-de-operacion",
-        "doc_id": "cf27dec05b0ea7b6",
+        "doc_id": "84ed2d2f7dec1747",
         "page": 1,
         "score": 0.95
       },
       {
-        "chunk_id": "cf27dec05b0ea7b6|p0002|c0000|86a78669593c",
+        "chunk_id": "84ed2d2f7dec1747|p0002|c0000|86a78669593c",
         "doc": "manual-de-operacion",
-        "doc_id": "cf27dec05b0ea7b6",
+        "doc_id": "84ed2d2f7dec1747",
         "page": 2,
         "score": 0.7
       },
@@ -26,9 +26,9 @@
         "score": 0.7
       },
       {
-        "chunk_id": "cf27dec05b0ea7b6|p0005|c0000|1e4e52a70fac",
+        "chunk_id": "84ed2d2f7dec1747|p0005|c0000|1e4e52a70fac",
         "doc": "manual-de-operacion",
-        "doc_id": "cf27dec05b0ea7b6",
+        "doc_id": "84ed2d2f7dec1747",
         "page": 5,
         "score": -0.9106
       },
@@ -40,17 +40,17 @@
         "score": -0.912
       },
       {
-        "chunk_id": "cf27dec05b0ea7b6|p0007|c0000|0b00109ebea0",
+        "chunk_id": "84ed2d2f7dec1747|p0010|c0000|dcb8815953e9",
         "doc": "manual-de-operacion",
-        "doc_id": "cf27dec05b0ea7b6",
-        "page": 7,
-        "score": -0.9284
+        "doc_id": "84ed2d2f7dec1747",
+        "page": 10,
+        "score": -0.9357
       }
     ],
     "citations": [
       {
-        "chunk_id": "cf27dec05b0ea7b6|p0001|c0000|cfeaeaa904c7",
-        "doc_id": "cf27dec05b0ea7b6",
+        "chunk_id": "84ed2d2f7dec1747|p0001|c0000|cfeaeaa904c7",
+        "doc_id": "84ed2d2f7dec1747",
         "doc_title": "manual-de-operacion",
         "highlight": {
           "page_height": 841.8898,

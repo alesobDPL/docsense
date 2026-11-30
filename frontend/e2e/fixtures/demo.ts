@@ -4,7 +4,7 @@ import { textos } from "../../lib/textos";
 export const collection = "Ventisca Logística";
 export const demoPath = "/c/" + encodeURIComponent(collection);
 // Actualizar el doc_id si se regenera la colección de demo/.
-export const citation = { doc_id: "cf27dec05b0ea7b6", doc_title: "manual-de-operacion" };
+export const citation = { doc_id: "84ed2d2f7dec1747", doc_title: "manual-de-operacion" };
 export const firstQuestion = textos.demo.sugeridas[0].text;
 
 export function chipOne(page: Page) {

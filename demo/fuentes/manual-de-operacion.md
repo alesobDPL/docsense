@@ -34,7 +34,7 @@ Comprueba que el identificador de cada sensor coincide con el de su estuche. Al 
 
 ## Relevo de turno
 
-Entrega al equipo entrante el listado de salidas pendientes, las reservas de muelle y los equipos prestados. Revisad juntos las prioridades y anotad quién se hará cargo de cada tarea abierta.
+Entrega al equipo entrante el listado de salidas pendientes, las reservas de muelle y los equipos prestados. Revisa con ellos las prioridades y anota quién se hará cargo de cada tarea abierta.
 
 ## Revisión de etiquetas
 
