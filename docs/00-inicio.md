@@ -7,9 +7,9 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 - **Fase:** implementación
 - **Funcionalidad activa:** F2 · pestaña Análisis (spec: [diseño](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) y [complemento](superpowers/specs/2026-11-29-f2-analisis-complemento-design.md), Aprobados 2026-11-29 · plan: [Aprobado 2026-11-29](superpowers/plans/2026-11-29-f2-analisis.md) · rama: `feat/analisis`). F1 está terminada y en `main` (`164347c`, empujado y con CI verde el 2026-11-29).
 - **Lote en curso:** lote 4 de F2 (ajustes y pruebas de interfaz de Análisis) cerrado: E26, E27 y E28 integrados. Los lotes 0 a 4 están integrados en `feat/analisis`.
-- **Último avance:** E28 (pruebas de Playwright de Análisis: estados, scroll horizontal, tooltips, axe y teclado) integrado tras una ronda de corrección; suite del conjunto verde (212 pruebas de frontend). Faltan la demo regenerada y las capturas de referencia.
+- **Último avance:** E28 integrado; manual de la demo corregido, `demo/` regenerada con los términos de la versión 2 y capturas de referencia de Análisis (win32) generadas, revisadas y commiteadas; Playwright de Análisis 54/54 estable.
 - **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** corregir el voseo del manual de la demo, regenerar `demo/`, generar las capturas de referencia y ejecutar la suite completa de Playwright.
+- **Siguiente paso:** cierre de F2: revisión visual final, revisión de toda la rama por el subagente Opus, ejecutar `python scripts/demo/capturar.py --real` (propietario, con su clave en `.env`), decidir merge a `main` (necesita el sí del propietario) y pasar a F3 (README).
 - **Última bitácora:** lote 0 de F2 integrado (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
