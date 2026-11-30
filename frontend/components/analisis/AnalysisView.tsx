@@ -107,7 +107,6 @@ export function AnalysisView({ coleccion }: { coleccion: string }) {
           data={data}
           date={date}
           demo={demo}
-          maxFiles={config.data?.max_files}
           busy={recalculation.isPending}
           fetching={analytics.isFetching}
           recalculate={recalculate}
@@ -124,12 +123,11 @@ export function AnalysisView({ coleccion }: { coleccion: string }) {
   );
 }
 
-function AnalysisContent({ coleccion, data, date, demo, maxFiles, busy, fetching, recalculate }: {
+function AnalysisContent({ coleccion, data, date, demo, busy, fetching, recalculate }: {
   coleccion: string;
   data: Analytics;
   date: string | null;
   demo: boolean;
-  maxFiles?: number;
   busy: boolean;
   fetching: boolean;
   recalculate: () => void;
@@ -143,7 +141,7 @@ function AnalysisContent({ coleccion, data, date, demo, maxFiles, busy, fetching
   const mapProps = { coleccion, docs, puntos: points, temas: topics, activos: activeTopics, docResaltado };
   const heatmapProps = { docs, similitud: similarity, docResaltado };
   const metrics = [
-    [labels.documentos, maxFiles === undefined ? numberFormat.format(stats.docs) : labels.documentosDe(stats.docs, maxFiles)],
+    [labels.documentos, numberFormat.format(stats.docs)],
     [labels.paginas, numberFormat.format(stats.pages)],
     [labels.fragmentos, numberFormat.format(stats.chunks)],
     [labels.palabras, numberFormat.format(stats.words)],

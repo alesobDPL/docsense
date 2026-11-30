@@ -6,8 +6,8 @@ from io import BytesIO
 import pytest
 from reportlab.pdfgen import canvas
 
-from backend.core import analisis, llm, vectorstore
-from backend.schemas import AnalyticsOut
+from backend.core import analisis, llm, nombres_temas, vectorstore
+from backend.schemas import AnalyticsOut, AnalyticsTopic
 from backend.settings import get_settings
 from backend.storage import analytics_path
 
@@ -136,7 +136,7 @@ def test_nombres_del_modelo(client, populated_collection, monkeypatch, tmp_path)
     _use_real_llm_settings(monkeypatch, tmp_path, with_key=True)
     calls = []
 
-    def chat(messages):
+    def chat(messages, **kwargs):
         calls.append(messages)
         return json.dumps({"temas": [
             {"id": 0, "nombre": " Seguridad de datos "},
@@ -153,13 +153,39 @@ def test_nombres_del_modelo(client, populated_collection, monkeypatch, tmp_path)
     assert [topic.label for topic in result.topics[1:]] == _fallback(result.topics)[1:]
 
 
+def test_nombres_pide_respuesta_json(monkeypatch, tmp_path):
+    _use_real_llm_settings(monkeypatch, tmp_path, with_key=True)
+    calls = []
+
+    def chat(messages, **kwargs):
+        calls.append(kwargs)
+        return '{"temas": []}'
+
+    monkeypatch.setattr(llm, "chat", chat)
+    nombres_temas.nombrar_temas([], {})
+    assert calls == [{"response_format": {"type": "json_object"}}]
+
+
+@pytest.mark.parametrize("label", ["json", ""])
+def test_nombres_acepta_json_entre_cercas(monkeypatch, tmp_path, label):
+    _use_real_llm_settings(monkeypatch, tmp_path, with_key=True)
+    topic = AnalyticsTopic(id=0, label="Respaldo", color_slot=0, size=1, terms=[])
+    payload = json.dumps({"temas": [{"id": 0, "nombre": "Seguridad de datos"}]})
+
+    def chat(messages, **kwargs):
+        return f"  ```{label}\n{payload}\n```  "
+
+    monkeypatch.setattr(llm, "chat", chat)
+    assert nombres_temas.nombrar_temas([topic], {}) == {0: "Seguridad de datos"}
+
+
 @pytest.mark.parametrize("raises", [False, True])
 def test_nombres_json_invalido_o_excepcion(
     client, populated_collection, monkeypatch, tmp_path, raises
 ):
     _use_real_llm_settings(monkeypatch, tmp_path, with_key=True)
 
-    def chat(messages):
+    def chat(messages, **kwargs):
         if raises:
             raise RuntimeError("Fallo simulado")
         return "no es json"

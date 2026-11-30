@@ -68,6 +68,21 @@ describe("Mapa de temas", () => {
     expect(screen.queryByRole("link", { name: analisis.abrirEnChat })).toBeNull();
   });
 
+  it("libera el punto fijado cuando se oculta su tema", () => {
+    const data = props();
+    const secondLabel = analisis.punto("D2", 4, "Ríos");
+    const { rerender } = render(<TopicMap {...data} />);
+    fireEvent.click(screen.getByRole("button", { name: firstLabel }));
+    expect(screen.getByRole("dialog")).toHaveTextContent(firstLabel);
+
+    rerender(<TopicMap {...data} activos={new Set([1])} />);
+    fireEvent.mouseEnter(screen.getByRole("button", { name: secondLabel }));
+    expect(screen.getByRole("tooltip")).toHaveTextContent(secondLabel);
+
+    rerender(<TopicMap {...data} />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("tabula cinco puntos y recorre 301 puntos con flechas", () => {
     const { rerender } = render(<TopicMap {...props(5)} />);
     expect(screen.getAllByRole("button")).toHaveLength(5);

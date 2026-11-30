@@ -81,6 +81,27 @@ test("useAnalytics espera la colección y mantiene vigente el análisis recibido
   expect(queryClient.getQueryData(analyticsKey)).toEqual(analytics);
 });
 
+test("useAnalytics no reintenta el error HTTP 503", async () => {
+  const { wrapper } = queryContext();
+  mockFetch.mockResolvedValue(Response.json({ code: "missing_api_key" }, { status: 503 }));
+  const { result } = renderHook(() => useAnalytics(collection), { wrapper });
+
+  await waitFor(() => expect(result.current.isError).toBe(true));
+  expect(result.current.error).toBeInstanceOf(ApiError);
+  expect(result.current.error).toMatchObject({ status: 503, code: "missing_api_key" });
+  expect(mockFetch).toHaveBeenCalledTimes(1);
+});
+
+test("useAnalytics reintenta una vez tras un fallo de red", async () => {
+  const { wrapper } = queryContext();
+  mockFetch.mockRejectedValue(new TypeError("Fallo de red simulado"));
+  const { result } = renderHook(() => useAnalytics(collection), { wrapper });
+
+  await waitFor(() => expect(result.current.isError).toBe(true), { timeout: 2500 });
+  expect(result.current.error).toMatchObject({ status: 0, code: "network" });
+  expect(mockFetch).toHaveBeenCalledTimes(2);
+});
+
 test("useRecalcular conserva los datos si falla el cálculo", async () => {
   const { queryClient, wrapper } = queryContext();
   queryClient.setQueryData(analyticsKey, analytics);

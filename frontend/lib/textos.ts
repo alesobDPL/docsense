@@ -80,7 +80,6 @@ export const textos = {
     recalcular: "Recalcular",
     reintentar: "Reintentar",
     documentos: "Documentos",
-    documentosDe: (n: number, max: number) => `${n} de ${max}`,
     paginas: "Páginas",
     fragmentos: "Fragmentos",
     palabras: "Palabras",

@@ -32,12 +32,18 @@ def nombrar_temas(
         {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
     ]
     try:
-        response = llm.chat(messages)
+        response = llm.chat(messages, response_format={"type": "json_object"})
     except Exception:
         logger.warning("Falló la llamada al modelo para nombrar los temas.")
         return {}
 
     try:
+        if isinstance(response, str):
+            response = response.strip()
+            if response.startswith("```"):
+                lines = response.splitlines()
+                if lines[-1].strip() == "```":
+                    response = "\n".join(lines[1:-1])
         data = json.loads(response)
     except (ValueError, TypeError, RecursionError):
         logger.warning("El modelo devolvió JSON inválido al nombrar los temas.")
