@@ -5,12 +5,12 @@ BACKEND = get_settings().vstore_backend.lower()
 
 if BACKEND == "chroma":
     from .vstore_chroma import (
-        upsert_chunks, query, load_collection, clear_collection, list_collections
+        upsert_chunks, query, load_collection, load_with_embeddings, clear_collection, list_collections
     )
 else:
     # tu mini-store actual
     from .vstore_mini import (
-        upsert_chunks, query, load_collection, clear_collection, list_collections
+        upsert_chunks, query, load_collection, load_with_embeddings, clear_collection, list_collections
     )
 
 
