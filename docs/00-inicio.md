@@ -9,7 +9,7 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 - **Lote en curso:** ninguno.
 - **Último avance:** F3 integrada en `main` tras la revisión de la rama y la prueba de la demo desde un clon limpio con Docker; README, licencia MIT, capturas y GIF nuevos, arquitectura al día; pytest 176 OK.
 - **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`), una barra del visor que se parte en dos filas en paneles estrechos y algunos ajustes menores de la revisión de F3.
-- **Siguiente paso:** decidir con el propietario si se abre una nueva funcionalidad o se cierra el proyecto; limpiar ramas y worktrees antiguos con su sí.
+- **Siguiente paso:** decidir con el propietario si se abre una nueva funcionalidad o se cierra el proyecto. Ramas y worktrees antiguos ya limpiados: solo queda `main`.
 - **Última bitácora:** F3 en main (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
