@@ -4,13 +4,13 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 
 ## Estado actual · actualizado 2026-11-30
 
-- **Fase:** implementación
-- **Funcionalidad activa:** ninguna; la hoja de ruta (F0 a F3) está completa. F3 · README definitivo está en `main` (`b5c2328`, empujado el 2026-11-30). F2 · pestaña Análisis, en `main` (`4076e0c`); F1, en `main` (`164347c`). Los ajustes menores de la revisión de F3 (E31) también están en `main` (`d3c87c0`, 2026-11-30).
+- **Fase:** cerrado (2026-11-30)
+- **Funcionalidad activa:** ninguna; la hoja de ruta (F0 a F3) está completa y en `main`. F3 · README definitivo (`b5c2328`), F2 · pestaña Análisis (`4076e0c`), F1 (`164347c`) y los ajustes menores de la revisión de F3, E31 (`d3c87c0`).
 - **Lote en curso:** ninguno.
-- **Último avance:** E31 integrado en `main`: el temporal del GIF ya no cae en `docs/img/`, el comentario de la grabación explica la espera del chat y el spec de F3 anota el estado de la demo en la captura de Análisis; pytest 178 OK.
-- **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** limpiar la rama y el worktree de E31 (con el sí del propietario) y decidir si se abre una nueva funcionalidad o se cierra el proyecto.
-- **Última bitácora:** F3 en main (2026-11-30, privada).
+- **Último avance:** E31 integrado en `main` y ramas y worktrees limpiados; CI en verde; pytest 178 OK. El propietario cerró el proyecto el 2026-11-30.
+- **Bloqueos:** ninguno. Deuda opcional: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`), barra del visor que se parte en dos filas en paneles estrechos, `.env.example` sin `FAKE_LLM` ni `MAX_FILES` y acción de Node 20 obsoleta.
+- **Siguiente paso:** ninguno. Para continuar, añadir una funcionalidad a la [hoja de ruta](hoja-de-ruta.md) y diseñarla.
+- **Última bitácora:** cierre del proyecto (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
