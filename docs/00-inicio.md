@@ -9,7 +9,7 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 - **Lote en curso:** F3 tiene un solo lote: E30 (README, licencia, herramientas de captura y pruebas del README) integrado en `feat/readme`; la tarea T2 (capturas, GIF y limpieza de `docs/img/`) está hecha y pendiente de revisión.
 - **Último avance:** E30 aceptado e integrado en `feat/readme`; generadas las capturas y el GIF de portada, eliminadas las imágenes de la interfaz anterior y actualizada la arquitectura; pytest 176 OK con el entorno completo.
 - **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** revisión de toda la rama `feat/readme` por el subagente Opus y prueba de la demo desde un clon limpio; después, merge a `main` y push con el sí del propietario.
+- **Siguiente paso:** la revisión de la rama y la prueba de la demo desde un clon limpio (Docker) ya están hechas, sin bloqueos; quedan ajustes menores; después, merge a `main` y push con el sí del propietario.
 - **Última bitácora:** F2 revisión final y E29 integrado (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |

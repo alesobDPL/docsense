@@ -51,7 +51,7 @@ Next.js reescribe `/api/*` hacia el backend (`BACKEND_URL`), así que el navegad
 
 ## Configuración
 
-Variables de entorno, con sus valores por defecto en `.env.example`:
+Variables de entorno (`.env.example` lista las habituales; el resto tiene valor por defecto en el código):
 
 - Modelo: `OPENAI_API_KEY`, `LLM_MODEL`, `EMBEDDING_MODEL`, `FAKE_LLM`.
 - Almacenamiento y demo: `DATA_DIR`, `VSTORE_BACKEND`, `DEMO_MODE`, `MAX_FILES`.
