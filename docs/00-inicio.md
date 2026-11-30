@@ -5,11 +5,11 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 ## Estado actual · actualizado 2026-11-30
 
 - **Fase:** implementación
-- **Funcionalidad activa:** F2 · pestaña Análisis (spec: [diseño](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) y [complemento](superpowers/specs/2026-11-29-f2-analisis-complemento-design.md), Aprobados 2026-11-29 · plan: [Aprobado 2026-11-29](superpowers/plans/2026-11-29-f2-analisis.md) · rama: `feat/analisis`). F1 está terminada y en `main` (`164347c`, empujado y con CI verde el 2026-11-29).
+- **Funcionalidad activa:** F3 · README definitivo (pendiente de diseño). F2 · pestaña Análisis está en `main` (`4076e0c`, empujado el 2026-11-30) (spec: [diseño](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) y [complemento](superpowers/specs/2026-11-29-f2-analisis-complemento-design.md), Aprobados 2026-11-29 · plan: [Aprobado 2026-11-29](superpowers/plans/2026-11-29-f2-analisis.md) · rama: `feat/analisis`). F1 está terminada y en `main` (`164347c`, empujado y con CI verde el 2026-11-29).
 - **Lote en curso:** lote 4 de F2 (ajustes y pruebas de interfaz de Análisis) cerrado: E26, E27 y E28 integrados. Los lotes 0 a 4 están integrados en `feat/analisis`.
 - **Último avance:** demo regenerada con la captura real del modelo (nombres de temas en JSON válido) y 12 capturas de Playwright actualizadas; antes, E29 integrado (ajustes R1–R4 de la revisión final: mosaico de documentos sin «de N», reintentos acotados, punto fijado liberado al ocultar su tema, nombres de temas en JSON) y capturas de Análisis regeneradas. Antes, E28 integrado; manual de la demo corregido, `demo/` regenerada con los términos de la versión 2 y capturas de referencia de Análisis (win32) generadas, revisadas y commiteadas; Playwright de Análisis 54/54 estable.
 - **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** cierre de F2: revisión de toda la rama hecha (sin bloqueos) y captura real de la demo hecha (2026-11-30), decidir merge a `main` (necesita el sí del propietario) y pasar a F3 (README).
+- **Siguiente paso:** cierre de F2: revisión de toda la rama hecha (sin bloqueos) y captura real de la demo hecha (2026-11-30), F2 mergeada y empujada a `main`; pasar a F3 (README).
 - **Última bitácora:** lote 0 de F2 integrado (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
