@@ -1,4 +1,4 @@
-﻿# docsense
+# docsense
 
 Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, comparaciones y clasificación por temas.
 
@@ -6,10 +6,10 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 
 - **Fase:** implementación
 - **Funcionalidad activa:** F2 · pestaña Análisis (spec: [diseño](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) y [complemento](superpowers/specs/2026-11-29-f2-analisis-complemento-design.md), Aprobados 2026-11-29 · plan: [Aprobado 2026-11-29](superpowers/plans/2026-11-29-f2-analisis.md) · rama: `feat/analisis`). F1 está terminada y en `main` (`164347c`, empujado y con CI verde el 2026-11-29).
-- **Lote en curso:** ninguno. El lote 2 de F2 (caché del análisis, nombres de temas, mapa de calor y tabla por documento) está cerrado: E22 y E23 integrados. Los lotes 0 (E17 y E18) y 1 (E19, E20 y E21) están integrados en `feat/analisis`.
-- **Último avance:** E23 integrado (mapa de calor de similitud y tabla por documento); suite completa verde (184 pruebas de frontend).
+- **Lote en curso:** lote 3 de F2 (demo del análisis y página `/c/[coleccion]/analisis`): E24 y E25 entregados y auditados, a la espera de la aceptación del propietario. Los lotes 0, 1 y 2 están integrados en `feat/analisis`.
+- **Último avance:** E24 (fuentes ampliadas a 12 páginas, `analytics.json` de la demo) y E25 (página de Análisis) entregados; sus pruebas, el build y Playwright pasan. La analítica de la demo generada con el modo falso no tiene valor: se regenerará con datos reales al cerrar F2.
 - **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** redactar los encargos del lote 3 (demo del análisis y página /c/[c]/analisis).
+- **Siguiente paso:** el propietario decide la aceptación de E24 y E25; después, lote 4 (accesibilidad, teclado y revisión final).
 - **Última bitácora:** lote 0 de F2 integrado (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
@@ -37,6 +37,8 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E21 · mapa de temas y tooltip | F2 · 1 | integrado | ninguno |
 | E22 · caché y nombres de temas | F2 · 2 | integrado | ninguno |
 | E23 · mapa de calor y tabla por documento | F2 · 2 | integrado | ninguno |
+| E24 · demo del análisis | F2 · 3 | entregado | aceptar (propietario) |
+| E25 · página de Análisis | F2 · 3 | entregado | aceptar (propietario) |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
