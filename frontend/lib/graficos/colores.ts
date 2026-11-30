@@ -9,5 +9,6 @@ export function pasoDeCalor(valor: number): number {
 }
 
 export function tintaSobreCalor(paso: number): string {
+  if (paso === 7) return "var(--calor-tinta-medio)";
   return paso <= 6 ? "var(--calor-tinta-baja)" : "var(--calor-tinta-alta)";
 }

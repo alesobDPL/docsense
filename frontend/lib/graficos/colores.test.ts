@@ -14,7 +14,8 @@ test("la rampa redondea el valor y lo acota a los pasos 1 a 13", () => {
   expect([0.1, 0.2, 0.24, 0.5, 0.8, 0.95].map(pasoDeCalor)).toEqual([1, 1, 2, 7, 13, 13]);
 });
 
-test("la tinta cambia entre los pasos 6 y 7", () => {
+test("la tinta distingue los pasos 6, 7 y 8", () => {
   expect(tintaSobreCalor(6)).toBe("var(--calor-tinta-baja)");
-  expect(tintaSobreCalor(7)).toBe("var(--calor-tinta-alta)");
+  expect(tintaSobreCalor(7)).toBe("var(--calor-tinta-medio)");
+  expect(tintaSobreCalor(8)).toBe("var(--calor-tinta-alta)");
 });

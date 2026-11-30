@@ -33,13 +33,14 @@
     --calor-5: #6da7ec;
     --calor-6: #5598e7;
     --calor-7: #3987e5;
-    --calor-8: #2a78d6;
+    --calor-8: #2975d3;
     --calor-9: #256abf;
     --calor-10: #1c5cab;
     --calor-11: #184f95;
     --calor-12: #104281;
     --calor-13: #0d366b;
     --calor-tinta-baja: var(--ink);
+    --calor-tinta-medio: var(--ink);
     --calor-tinta-alta: #ffffff;
     --danger: #B91C1C;
     --shadow-sm: 0 1px 2px rgba(28,25,23,.04);
@@ -74,7 +75,7 @@
     --calor-3: #184f95;
     --calor-4: #1c5cab;
     --calor-5: #256abf;
-    --calor-6: #2a78d6;
+    --calor-6: #2975d3;
     --calor-7: #3987e5;
     --calor-8: #5598e7;
     --calor-9: #6da7ec;
@@ -83,6 +84,7 @@
     --calor-12: #b7d3f6;
     --calor-13: #cde2fb;
     --calor-tinta-baja: #ffffff;
+    --calor-tinta-medio: var(--bg);
     --calor-tinta-alta: var(--bg);
     --danger: #F87171;
     --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
