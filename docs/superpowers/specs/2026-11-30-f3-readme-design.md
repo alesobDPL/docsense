@@ -95,7 +95,7 @@ Las capturas las produce un script de Playwright, no se hacen a mano. Así se pu
 | Archivo | Pantalla | Estado | Viewport | Tema | Recorte |
 | --- | --- | --- | --- | --- | --- |
 | `docs/img/cita-oscuro.png` | Espacio de trabajo con el visor | Primera pregunta sugerida respondida y la cita 1 abierta con el pasaje resaltado (P6 y P11) | 1440×900 | oscuro | ventana |
-| `docs/img/analisis-claro.png` | Análisis | Con datos (P16), sin tooltip abierto | 1440×900 | claro | página completa |
+| `docs/img/analisis-claro.png` | Análisis | Con datos (P16) en modo demo (P18, con el distintivo de demo en la barra, que es lo que ve quien levanta la demo), sin tooltip abierto | 1440×900 | claro | página completa |
 | `docs/img/movil-cita.png` | Pestaña «Fuente» en móvil | Cita 1 abierta con el pasaje resaltado | 390×844 | oscuro | ventana |
 
 - Factor de escala del dispositivo: 1.
