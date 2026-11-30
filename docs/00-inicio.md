@@ -5,11 +5,11 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 ## Estado actual · actualizado 2026-11-30
 
 - **Fase:** implementación
-- **Funcionalidad activa:** ninguna; la hoja de ruta (F0 a F3) está completa. F3 · README definitivo está en `main` (`b5c2328`, empujado el 2026-11-30). F2 · pestaña Análisis, en `main` (`4076e0c`); F1, en `main` (`164347c`). Ajustes menores de la revisión de F3 en la rama `feat/ajustes-readme`, sin llegar aún a `main`.
+- **Funcionalidad activa:** ninguna; la hoja de ruta (F0 a F3) está completa. F3 · README definitivo está en `main` (`b5c2328`, empujado el 2026-11-30). F2 · pestaña Análisis, en `main` (`4076e0c`); F1, en `main` (`164347c`). Los ajustes menores de la revisión de F3 (E31) también están en `main` (`d3c87c0`, 2026-11-30).
 - **Lote en curso:** ninguno.
-- **Último avance:** E31 integrado en `feat/ajustes-readme`: el temporal del GIF ya no cae en `docs/img/`, el comentario de la grabación explica la espera del chat y el spec de F3 anota el estado de la demo en la captura de Análisis; pytest 178 OK.
+- **Último avance:** E31 integrado en `main`: el temporal del GIF ya no cae en `docs/img/`, el comentario de la grabación explica la espera del chat y el spec de F3 anota el estado de la demo en la captura de Análisis; pytest 178 OK.
 - **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** merge de `feat/ajustes-readme` a `main` y push, con el sí del propietario; después, decidir si se abre una nueva funcionalidad o se cierra el proyecto.
+- **Siguiente paso:** limpiar la rama y el worktree de E31 (con el sí del propietario) y decidir si se abre una nueva funcionalidad o se cierra el proyecto.
 - **Última bitácora:** F3 en main (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
@@ -44,7 +44,7 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E28 · pruebas de interfaz de Análisis | F2 · 4 | integrado | ninguno |
 | E29 · ajustes de la revisión final de F2 | F2 · 5 | integrado | ninguno |
 | E30 · README, licencia y herramientas de captura | F3 · 1 | integrado | ninguno |
-| E31 · temporal del GIF y comentario de la grabación | F3 · 2 | integrado | merge a `main` |
+| E31 · temporal del GIF y comentario de la grabación | F3 · 2 | integrado | ninguno |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
