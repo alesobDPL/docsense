@@ -5,7 +5,10 @@ from pathlib import Path
 
 from backend.core.vectorstore import upsert_chunks
 from backend.errores import FileNotFoundApiError
-from backend.schemas import ChatResponse, CollectionOut, DemoChatFile, DemoCollectionFile, DocOut
+from backend.schemas import (
+    ANALYTICS_MIN_DOCS, AnalyticsOut, AnalyticsStats, ChatResponse, CollectionOut, DemoChatFile,
+    DemoCollectionFile, DocOut,
+)
 from backend.storage import validate_doc_id
 
 
@@ -19,6 +22,8 @@ class _LoadedDemo:
     collection: CollectionOut
     docs: dict[str, DocOut]
     answers: dict[str, ChatResponse]
+    analytics: AnalyticsOut | None
+    stats: AnalyticsStats
 
 
 _loaded: _LoadedDemo | None = None
@@ -49,8 +54,25 @@ def load_demo(dir: Path) -> None:
             [chunk.id for chunk in chunks],
             embed_fn=lambda _: [chunk.embedding for chunk in chunks],
         )
-    collection = CollectionOut(name=manifest.collection, docs=len(docs), chunks=len(chunks))
-    _loaded = _LoadedDemo(dir, collection, docs, answers)
+    try:
+        analytics = AnalyticsOut.model_validate_json((dir / "analytics.json").read_bytes())
+    except FileNotFoundError:
+        analytics = None
+    stats = AnalyticsStats(
+        docs=len(docs), pages=sum(doc.pages for doc in docs.values()),
+        chunks=len(chunks), words=sum(len(chunk.text.split()) for chunk in chunks),
+    )
+    collection = CollectionOut(name=manifest.collection, docs=stats.docs, chunks=stats.chunks)
+    _loaded = _LoadedDemo(dir, collection, docs, answers, analytics, stats)
+
+
+def demo_analytics(collection: str) -> AnalyticsOut:
+    if _loaded is None or collection != _loaded.collection.name:
+        return AnalyticsOut.insufficient("min_docs", AnalyticsStats(docs=0, pages=0, chunks=0, words=0))
+    if _loaded.analytics is not None:
+        return _loaded.analytics
+    stats = _loaded.stats
+    return AnalyticsOut.insufficient("min_docs" if stats.docs < ANALYTICS_MIN_DOCS else "min_chunks", stats)
 
 
 def demo_answer(suggestion_id: str | None) -> ChatResponse | None:

@@ -153,3 +153,40 @@ def test_legacy_llm_routes_return_read_only(demo_client):
         assert response.status_code == 403, path
         assert response.json()["code"] == "demo_read_only"
         assert response.json()["message"]
+
+
+def test_demo_sirve_analytics_y_ignora_refresh(demo_client, monkeypatch):
+    monkeypatch.setattr("backend.routers.analytics.obtener_analisis", unexpected_call)
+    expected = json.loads((FIXTURE_DIR / "analytics.json").read_text(encoding="utf-8"))
+    for query in ("", "?refresh=1"):
+        response = demo_client.get(f"/collections/demo/analytics{query}")
+        assert response.status_code == 200
+        assert response.json() == expected
+
+
+def test_demo_otra_coleccion_es_insuficiente(demo_client):
+    response = demo_client.get("/collections/otra/analytics")
+    assert response.status_code == 200
+    result = response.json()
+    assert result["status"] == "insufficient"
+    assert result["reason"] == "min_docs"
+    assert result["stats"] == {"docs": 0, "pages": 0, "chunks": 0, "words": 0}
+
+
+def test_demo_sin_archivo_usa_cifras_de_la_coleccion(tmp_path, monkeypatch):
+    manifest = (FIXTURE_DIR / "collection.json").read_bytes()
+    (tmp_path / "collection.json").write_bytes(manifest)
+    monkeypatch.setenv("DEMO_DIR", str(tmp_path))
+    with TestClient(create_app()) as client:
+        response = client.get("/collections/demo/analytics")
+    assert response.status_code == 200
+    result = response.json()
+    assert result["status"] == "insufficient"
+    assert result["reason"] == "min_docs"
+    collection = json.loads(manifest)
+    assert result["stats"] == {
+        "docs": len(collection["docs"]),
+        "pages": sum(doc["pages"] for doc in collection["docs"]),
+        "chunks": len(collection["chunks"]),
+        "words": sum(len(chunk["text"].split()) for chunk in collection["chunks"]),
+    }

@@ -3,7 +3,7 @@ import uuid
 from io import BytesIO
 
 import pdfplumber
-from fastapi import APIRouter, Form, UploadFile
+from fastapi import APIRouter, Form, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.routing import APIRoute
 from pdfminer.psparser import PSException
@@ -15,7 +15,7 @@ from backend.core.vectorstore import upsert_chunks
 from backend.errores import ApiError, DemoReadOnlyError
 from backend.schemas import IngestResponse
 from backend.settings import get_settings
-from backend.storage import _chunk_id, _sha1_hex, normalize_title, save_pdf
+from backend.storage import _chunk_id, _sha1_hex, normalize_title, save_pdf, validate_collection
 
 
 logger = logging.getLogger(__name__)
@@ -56,9 +56,12 @@ def _extract_chunks(data: bytes):
 
 
 @router.post("/ingest")
-async def ingest(collection: str = Form(""), files: list[UploadFile] | None = None) -> IngestResponse:
-    if not collection:
+async def ingest(
+    request: Request, collection: str = Form(""), files: list[UploadFile] | None = None
+) -> IngestResponse:
+    if not collection and "collection" not in await request.form():
         raise ApiError(400, "missing_collection", "El campo de colección es obligatorio.")
+    collection = validate_collection(collection)
     if not files:
         raise ApiError(400, "missing_files", "Debes subir al menos un PDF.")
     max_files = get_settings().max_files
