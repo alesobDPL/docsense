@@ -155,3 +155,68 @@ def test_ffmpeg_ausente(gif_script, monkeypatch, capsys):
     assert error.value.code != 0
     message = capsys.readouterr().err
     assert "ffmpeg" in message and "PATH" in message
+
+
+@pytest.fixture
+def gif_setup(gif_script, monkeypatch, tmp_path):
+    temporary = tmp_path / "temporal"
+    temporary.mkdir()
+    monkeypatch.setattr(gif_script.tempfile, "tempdir", str(temporary))
+    monkeypatch.setattr(gif_script.shutil, "which", lambda name: "ffmpeg")
+
+    inputs = tmp_path / "entrada"
+    inputs.mkdir()
+    video = inputs / "video.webm"
+    video.write_bytes(b"video")
+    marks = inputs / "marcas.json"
+    marks.write_text('{"inicio_s": 0, "fin_s": 1}', encoding="utf-8")
+
+    output = tmp_path / "img" / "flujo-cita.gif"
+    output.parent.mkdir()
+    arguments = ["--video", str(video), "--marcas", str(marks), "--salida", str(output)]
+
+    def stub_ffmpeg(gif_bytes):
+        parents = []
+
+        def run(command, *, check):
+            assert check is True
+            destination = Path(command[-1])
+            destination.write_bytes(gif_bytes if destination.suffix == ".gif" else b"paleta")
+            parents.append(destination.parent)
+            return gif_script.subprocess.CompletedProcess(command, 0)
+
+        monkeypatch.setattr(gif_script.subprocess, "run", run)
+        return parents
+
+    return arguments, output, temporary, stub_ffmpeg
+
+
+def test_gif_en_temporal_del_sistema(gif_script, gif_setup):
+    arguments, output, temporary, stub_ffmpeg = gif_setup
+    output.write_bytes(b"anterior")
+    parents = stub_ffmpeg(b"nuevo")
+
+    gif_script.main(arguments)
+
+    assert list(output.parent.iterdir()) == [output]
+    assert output.read_bytes() == b"nuevo"
+    assert len(parents) == 2
+    for parent in parents:
+        assert parent.is_relative_to(temporary)
+        assert not parent.is_relative_to(output.parent)
+    assert list(temporary.iterdir()) == []
+
+
+def test_gif_demasiado_grande(gif_script, gif_setup, capsys):
+    arguments, output, temporary, stub_ffmpeg = gif_setup
+    parents = stub_ffmpeg(b"g" * (gif_script.MAX_BYTES + 1))
+
+    with pytest.raises(SystemExit) as error:
+        gif_script.main(arguments)
+
+    assert error.value.code != 0
+    assert "--fps 8" in capsys.readouterr().err
+    assert list(output.parent.iterdir()) == []
+    assert list(temporary.iterdir()) == []
+    assert len(parents) == 2
+    assert all(parent.is_relative_to(temporary) for parent in parents)
