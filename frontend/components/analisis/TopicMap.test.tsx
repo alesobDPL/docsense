@@ -121,3 +121,19 @@ describe("Mapa de temas", () => {
     )).toEqual([["D1", "4", "Bosques"], ["D2", "12.345", "Bosques"]]);
   });
 });
+
+it("marca solo las filas del documento resaltado en la tabla del mapa", () => {
+  const data = props(3);
+  const { rerender } = render(<TopicMapTabla {...data} docResaltado="d2" />);
+  const table = screen.getByRole("table", { name: analisis.mapaDeTemas });
+  const [header, first, ...highlighted] = within(table).getAllByRole("row");
+  for (const row of highlighted) {
+    expect(row).toHaveAttribute("data-resaltado", "true");
+    expect(row).toHaveClass("bg-side");
+  }
+  expect(first).not.toHaveAttribute("data-resaltado");
+  expect(header).not.toHaveAttribute("data-resaltado");
+
+  rerender(<TopicMapTabla {...data} />);
+  expect(table.querySelector("[data-resaltado]")).toBeNull();
+});

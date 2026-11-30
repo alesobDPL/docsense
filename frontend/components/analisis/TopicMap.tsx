@@ -183,7 +183,13 @@ export function TopicMap(props: TopicMapProps) {
           );
         })}
       </svg>
-      <ChartTooltip abierto={Boolean(selected)} fijado={pinned !== null} ancla={anchor} onCerrar={close}>
+      <ChartTooltip
+        abierto={Boolean(selected)}
+        fijado={pinned !== null}
+        ancla={anchor}
+        titulo={textos.analisis.mapaDeTemas}
+        onCerrar={close}
+      >
         {selected && (
           <>
             <p>{textos.analisis.punto(selected.document, selected.point.page, selected.topic)}</p>
@@ -217,13 +223,20 @@ export function TopicMapTabla(props: TopicMapProps) {
         </tr>
       </thead>
       <tbody>
-        {visibleRows(props).map(({ point, document, topic }) => (
-          <tr key={point.chunk_id} className="border-b border-line">
-            <td className="p-2">{document}</td>
-            <td className="p-2">{pageFormat.format(point.page)}</td>
-            <td className="p-2">{topic}</td>
-          </tr>
-        ))}
+        {visibleRows(props).map(({ point, document, topic }) => {
+          const highlighted = point.doc_id === props.docResaltado;
+          return (
+            <tr
+              key={point.chunk_id}
+              className={highlighted ? "border-b border-line bg-side" : "border-b border-line"}
+              data-resaltado={highlighted ? "true" : undefined}
+            >
+              <td className="p-2">{document}</td>
+              <td className="p-2">{pageFormat.format(point.page)}</td>
+              <td className="p-2">{topic}</td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );

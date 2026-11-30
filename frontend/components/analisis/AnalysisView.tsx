@@ -28,6 +28,8 @@ const viewGrid = "grid gap-4 xl:grid-cols-[1.55fr_1fr]";
 const card = "min-w-0 rounded-card border border-line bg-surface p-4";
 const control = "min-h-11 min-w-11 max-w-full rounded-control border border-line-strong bg-surface px-3 text-ui focus-visible:outline-focus";
 
+const recalculateControl = `${control} disabled:opacity-60`;
+
 export function AnalysisView({ coleccion }: { coleccion: string }) {
   const config = useConfig();
   const collections = useCollections();
@@ -43,7 +45,14 @@ export function AnalysisView({ coleccion }: { coleccion: string }) {
   if (!data && analytics.isPending) {
     content = (
       <>
-        <h1 className="text-heading font-semibold">{labels.titulo}</h1>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h1 className="text-heading font-semibold">{labels.titulo}</h1>
+          {config.data?.demo === false && (
+            <button className={recalculateControl} type="button" disabled>
+              {labels.recalcular}
+            </button>
+          )}
+        </div>
         <p role="status" className="text-ink-2">{progressLabel}</p>
         <div className={statsGrid}>
           {Array.from({ length: 4 }, (_, index) => (
@@ -65,10 +74,13 @@ export function AnalysisView({ coleccion }: { coleccion: string }) {
   } else if (!data) {
     const error = analytics.error;
     content = (
-      <ErrorBanner
-        message={error instanceof ApiError ? mensajeDeError(error.code) : textos.errores.imprevisto}
-        onRetry={() => { void analytics.refetch(); }}
-      />
+      <>
+        <h1 className="text-heading font-semibold">{labels.titulo}</h1>
+        <ErrorBanner
+          message={error instanceof ApiError ? mensajeDeError(error.code) : textos.errores.imprevisto}
+          onRetry={() => { void analytics.refetch(); }}
+        />
+      </>
     );
   } else if (data.status === "insufficient") {
     content = (
@@ -151,7 +163,7 @@ function AnalysisContent({ coleccion, data, date, demo, maxFiles, busy, fetching
             {docs.map(doc => <option key={doc.doc_id} value={doc.doc_id}>{doc.doc_title}</option>)}
           </select>
           {!demo && (
-            <button className={`${control} disabled:opacity-60`} type="button" disabled={fetching || busy} onClick={recalculate}>
+            <button className={recalculateControl} type="button" disabled={fetching || busy} onClick={recalculate}>
               {labels.recalcular}
             </button>
           )}
