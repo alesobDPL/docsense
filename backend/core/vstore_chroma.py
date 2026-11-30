@@ -130,6 +130,19 @@ def load_collection(collection_name: str):
     return docs, metas, ids
 
 
+def load_with_embeddings(collection: str) -> tuple[list[str], list[dict], list[str], list[list[float]]]:
+    col = _get_collection(collection)
+    if col is None:
+        return [], [], [], []
+    got = col.get(include=["documents", "metadatas", "embeddings"])
+    embeddings = got.get("embeddings")
+    if hasattr(embeddings, "tolist"):
+        vectors = embeddings.tolist()
+    else:
+        vectors = [[float(value) for value in row] for row in (embeddings or [])]
+    return got.get("documents") or [], got.get("metadatas") or [], got.get("ids") or [], vectors
+
+
 def clear_collection(collection_name: str):
     try:
         _client().delete_collection(_collection_key(collection_name))
