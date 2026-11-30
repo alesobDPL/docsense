@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useViewport } from "@/components/workspace/useViewport";
 import { textos } from "@/lib/textos";
@@ -18,6 +18,26 @@ export function ChartTooltip({ abierto, fijado, ancla, children, onCerrar }: Cha
   const sheet = fijado && viewport === "movil";
   const contentId = useId();
   const dialog = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+
+    const { offsetWidth: width, offsetHeight: height } = element;
+    const parentWidth = element.parentElement?.clientWidth ?? 0;
+    const x = ancla?.x ?? 0;
+    const y = ancla?.y ?? 0;
+    const measured = width > 0 && height > 0 && parentWidth > 0;
+    const halfWidth = width / 2;
+    const left = measured
+      ? Math.min(Math.max(x, halfWidth), Math.max(parentWidth - halfWidth, parentWidth / 2))
+      : x;
+    const below = measured && y - height < 0;
+
+    element.style.left = `${left}px`;
+    element.style.top = `${below ? y + 8 : y}px`;
+    element.style.transform = below ? "translate(-50%, 0)" : "translate(-50%, -100%)";
+  });
 
   useEffect(() => {
     if (!abierto || sheet) return;
@@ -52,7 +72,7 @@ export function ChartTooltip({ abierto, fijado, ancla, children, onCerrar }: Cha
       role={fijado ? "dialog" : "tooltip"}
       aria-labelledby={fijado ? contentId : undefined}
       tabIndex={fijado ? -1 : undefined}
-      className={`absolute z-10 max-w-full rounded-control border border-line bg-surface p-2 text-ui text-ink shadow-pop ${fijado ? "focus-visible:outline-focus" : "pointer-events-none"}`}
+      className={`absolute z-10 w-max max-w-full rounded-control border border-line bg-surface p-2 text-ui text-ink shadow-pop ${fijado ? "focus-visible:outline-focus" : "pointer-events-none"}`}
       style={{
         left: ancla?.x ?? 0,
         top: ancla?.y ?? 0,
