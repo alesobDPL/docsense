@@ -2,7 +2,7 @@
 
 import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
-import { chat, getCollections, getConfig, getDocs, ingest, mensajeDeError } from "./client";
+import { chat, getAnalytics, getCollections, getConfig, getDocs, ingest, mensajeDeError } from "./client";
 import { ApiError } from "./errores";
 import type { ChatMessage, ChatRequest } from "./types";
 
@@ -18,6 +18,24 @@ export function useDocs(c: string | null) {
   return useQuery({ queryKey: ["docs", c], queryFn: c ? () => getDocs(c) : skipToken });
 }
 
+export function useAnalytics(collection: string | null) {
+  return useQuery({
+    queryKey: ["analytics", collection],
+    queryFn: collection === null ? skipToken : () => getAnalytics(collection),
+    staleTime: Infinity,
+  });
+}
+
+export function useRecalcular(collection: string) {
+  const queryClient = useQueryClient();
+  const key = ["analytics", collection];
+  return useMutation({
+    mutationKey: key,
+    mutationFn: () => getAnalytics(collection, true),
+    onSuccess: (analysis) => { queryClient.setQueryData(key, analysis); },
+  });
+}
+
 export function useIngest(c: string) {
   const queryClient = useQueryClient();
   return useMutation({
@@ -26,6 +44,7 @@ export function useIngest(c: string) {
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["docs", c] }),
+        queryClient.invalidateQueries({ queryKey: ["analytics", c] }),
         queryClient.invalidateQueries({ queryKey: ["collections"] }),
       ]);
     },

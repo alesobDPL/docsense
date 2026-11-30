@@ -1,6 +1,6 @@
 import { textos } from "../textos";
 import { ApiError } from "./errores";
-import type { ChatRequest, ChatResponse, Collection, Config, Doc, IngestResponse } from "./types";
+import type { Analytics, ChatRequest, ChatResponse, Collection, Config, Doc, IngestResponse } from "./types";
 
 const base = "/api";
 
@@ -53,6 +53,10 @@ export function getCollections(): Promise<Collection[]> {
 
 export function getDocs(c: string): Promise<Doc[]> {
   return readJson(`${collectionUrl(c)}/docs`);
+}
+
+export function getAnalytics(collection: string, refresh = false): Promise<Analytics> {
+  return readJson(`${collectionUrl(collection)}/analytics?refresh=${refresh ? 1 : 0}`);
 }
 
 export function fileUrl(c: string, docId: string): string {
