@@ -73,6 +73,66 @@ export type IngestResponse = {
   doc_ids: string[];
 };
 
+export type AnalyticsTerm = {
+  term: string;
+  weight: number;
+};
+
+export type AnalyticsTopic = {
+  id: number;
+  label: string;
+  size: number;
+  color_slot: number | null;
+  terms: AnalyticsTerm[];
+};
+
+export type AnalyticsShare = {
+  topic: number;
+  share: number;
+};
+
+export type AnalyticsDoc = {
+  doc_id: string;
+  doc_title: string;
+  pages: number;
+  chunks: number;
+  words: number;
+  topic_mix: AnalyticsShare[];
+};
+
+export type AnalyticsPoint = {
+  chunk_id: string;
+  doc_id: string;
+  page: number;
+  topic: number;
+  x: number;
+  y: number;
+};
+
+export type AnalyticsSimilarity = {
+  doc_ids: string[];
+  matrix: number[][];
+};
+
+export type AnalyticsStats = {
+  docs: number;
+  pages: number;
+  chunks: number;
+  words: number;
+};
+
+export type Analytics = {
+  status: "ok" | "insufficient";
+  reason: "min_docs" | "min_chunks" | null;
+  fingerprint: string | null;
+  computed_at: string | null;
+  stats: AnalyticsStats;
+  topics: AnalyticsTopic[];
+  docs: AnalyticsDoc[];
+  points: AnalyticsPoint[];
+  similarity: AnalyticsSimilarity;
+};
+
 export type ApiErrorBody = {
   code: string;
   message: string;

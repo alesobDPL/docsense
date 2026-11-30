@@ -9,6 +9,7 @@ import { ApiError } from "@/lib/api/errores";
 import type { ChatMessage, Citation, Collection } from "@/lib/api/types";
 import { textos } from "@/lib/textos";
 import { Workspace } from "./Workspace";
+import { WorkspaceHeader } from "./WorkspaceHeader";
 
 const collection = "Mis informes";
 const path = "/c/Mis%20informes";
@@ -295,6 +296,31 @@ test("P2 bloquea el chat durante la subida e indexación y muestra el resultado 
   ingest.mockRejectedValueOnce(new ApiError(400, "no_text", ""));
   upload("vacío.pdf");
   expect(await screen.findByText(textos.errores.no_text)).toBeVisible();
+});
+
+test("la cabecera marca Análisis como pestaña activa cuando se indica", () => {
+  render(<WorkspaceHeader collections={[]} current={collection} demo={false} activeTab="analisis" />, { wrapper: Providers });
+  expect(screen.getByRole("link", { name: textos.header.analisis })).toHaveAttribute("aria-current", "page");
+});
+
+test("el diálogo explica el nombre inválido y navega al corregirlo", async () => {
+  const user = userEvent.setup();
+  renderWorkspace();
+  await user.click(screen.getByRole("button", { name: textos.header.coleccion + ": " + collection }));
+  await user.click(screen.getByRole("menuitem", { name: textos.header.nuevaColeccion }));
+  const input = screen.getByRole("textbox", { name: textos.header.nombreColeccion });
+  const submit = screen.getByRole("button", { name: textos.header.crearColeccion });
+  await user.type(input, "a/b");
+  expect(screen.getByText(textos.header.nombreInvalido.caracteres)).toBeVisible();
+  expect(input).toHaveAccessibleDescription(textos.header.nombreInvalido.caracteres);
+  expect(submit).toBeDisabled();
+  await user.click(submit);
+  expect(router.push).not.toHaveBeenCalled();
+  await user.clear(input);
+  await user.type(input, " Ｇｕías ");
+  expect(submit).toBeEnabled();
+  await user.click(submit);
+  expect(router.push).toHaveBeenCalledWith("/c/Gu%C3%ADas");
 });
 
 test("el selector permite crear una colección con el nombre codificado", async () => {

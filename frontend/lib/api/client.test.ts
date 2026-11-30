@@ -4,6 +4,7 @@ import {
   chat,
   deleteCollection,
   fileUrl,
+  getAnalytics,
   getCollections,
   getConfig,
   getDocs,
@@ -43,6 +44,25 @@ describe("cliente de la API", () => {
       ["/api/collections", "GET"],
       ["/api/collections/mi%20col%2F..%2Fx/docs", "GET"],
     ]);
+  });
+
+  test("consulta el análisis de la colección codificada y pide recalcular solo si se indica", async () => {
+    const data = { status: "insufficient", reason: "min_docs" };
+    reply(200, data);
+    reply(200, data);
+    await expect(getAnalytics("Guías y notas")).resolves.toEqual(data);
+    await expect(getAnalytics("Guías y notas", true)).resolves.toEqual(data);
+    expect(mockFetch.mock.calls.map(([url]) => url)).toEqual([
+      "/api/collections/Gu%C3%ADas%20y%20notas/analytics?refresh=0",
+      "/api/collections/Gu%C3%ADas%20y%20notas/analytics?refresh=1",
+    ]);
+  });
+
+  test("el análisis conserva el código de un error 503", async () => {
+    reply(503, { code: "missing_api_key", message: "Falta la clave" });
+    const result = getAnalytics("Guías");
+    await expect(result).rejects.toBeInstanceOf(ApiError);
+    await expect(result).rejects.toMatchObject({ status: 503, code: "missing_api_key" });
   });
 
   test("fileUrl codifica la colección y el identificador del documento", () => {
