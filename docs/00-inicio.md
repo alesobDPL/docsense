@@ -6,10 +6,10 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 
 - **Fase:** implementación
 - **Funcionalidad activa:** F2 · pestaña Análisis (spec: [diseño](superpowers/specs/2026-11-26-interfaz-citas-analisis-design.md) y [complemento](superpowers/specs/2026-11-29-f2-analisis-complemento-design.md), Aprobados 2026-11-29 · plan: [Aprobado 2026-11-29](superpowers/plans/2026-11-29-f2-analisis.md) · rama: `feat/analisis`). F1 está terminada y en `main` (`164347c`, empujado y con CI verde el 2026-11-29).
-- **Lote en curso:** ninguno. El lote 3 de F2 (demo del análisis y página `/c/[coleccion]/analisis`) está cerrado: E24 y E25 integrados. Los lotes 0, 1 y 2 también están integrados en `feat/analisis`.
-- **Último avance:** E24 y E25 integrados; suite completa verde (203 pruebas de frontend). La analítica de la demo se generó con el modo falso y se regenerará con datos reales al cerrar F2.
+- **Lote en curso:** lote 4 de F2 (ajustes y pruebas de interfaz de Análisis). E26 y E27 integrados; E28 (pruebas de Playwright) entregado, en revisión. Los lotes 0 a 3 están integrados en `feat/analisis`.
+- **Último avance:** E26 (términos comunes y nombres de respaldo, análisis versión 2) y E27 (sheet de móvil, «Recalcular» en carga, `h1` en error, resaltado en tablas) integrados; suite del conjunto verde (212 pruebas de frontend). La analítica de la demo se regenerará tras E28 y con datos reales al cerrar F2.
 - **Bloqueos:** ninguno. Pendientes: capturas de Linux para CI (el job `e2e` corre con `--ignore-snapshots`) y una barra del visor que se parte en dos filas en paneles estrechos.
-- **Siguiente paso:** redactar los encargos del lote 4 (accesibilidad y teclado con Playwright, hallazgos menores de E21, E24 y E25).
+- **Siguiente paso:** revisar E28, integrarlo, regenerar `demo/` y generar las capturas de referencia.
 - **Última bitácora:** lote 0 de F2 integrado (2026-11-30, privada).
 
 | Encargo | Lote | Estado | Siguiente paso |
@@ -39,6 +39,9 @@ Chat con respuestas citadas sobre colecciones de PDFs: preguntas, resúmenes, co
 | E23 · mapa de calor y tabla por documento | F2 · 2 | integrado | ninguno |
 | E24 · demo del análisis | F2 · 3 | integrado | ninguno |
 | E25 · página de Análisis | F2 · 3 | integrado | ninguno |
+| E26 · términos comunes y nombres de respaldo | F2 · 4 | integrado | ninguno |
+| E27 · ajustes de accesibilidad y estados | F2 · 4 | integrado | ninguno |
+| E28 · pruebas de interfaz de Análisis | F2 · 4 | entregado | Claude: auditar y revisar |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
