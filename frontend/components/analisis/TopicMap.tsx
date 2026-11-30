@@ -51,6 +51,10 @@ export function TopicMap(props: TopicMapProps) {
   const [pinned, setPinned] = useState<string | null>(null);
   const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null);
   const rows = visibleRows(props);
+  const isVisible = (id: string) => rows.some(({ point }) => point.chunk_id === id);
+  if (pinned !== null && !isVisible(pinned)) setPinned(null);
+  if (hovered !== null && !isVisible(hovered)) setHovered(null);
+  if (focused !== null && !isVisible(focused)) setFocused(null);
   const grouped = rows.length > 300;
   const activeIndex = Math.max(0, rows.findIndex(({ point }) => point.chunk_id === active));
   const activeId = grouped ? rows[activeIndex].point.chunk_id : null;

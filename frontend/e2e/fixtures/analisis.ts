@@ -129,7 +129,7 @@ async function withData(page: Page) {
   ]);
   const { stats }: Analytics = await response.json();
   await expectAnalysisData(page);
-  await expect(page.getByText(labels.documentosDe(stats.docs, maxFiles), { exact: true })).toBeVisible();
+  await expect(page.getByText(new Intl.NumberFormat("es").format(stats.docs), { exact: true })).toBeVisible();
   await expect(recalculateButton(page)).toBeEnabled();
 }
 

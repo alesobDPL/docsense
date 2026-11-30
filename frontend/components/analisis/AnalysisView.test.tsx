@@ -107,11 +107,18 @@ test.each([false, true, undefined])("P15 muestra Recalcular deshabilitado solo f
   }
 });
 
+test("P16 muestra solo el número de documentos aunque supere el límite de subida", () => {
+  analytics.data = { ...data, stats: { ...data.stats, docs: 8 } };
+  render(<AnalysisView coleccion={collection} />);
+  expect(screen.getByText(textos.analisis.documentos).parentElement).toHaveTextContent(/^Documentos8$/);
+  expect(screen.queryByText("8 de 5")).not.toBeInTheDocument();
+});
+
 test("P16 muestra la fecha, las cifras y las cuatro vistas", () => {
   renderAnalysis();
   expect(screen.getByRole("heading", { name: labels.titulo, level: 1 })).toBeVisible();
   expect(screen.getByText(labels.subtitulo(300, date))).toBeVisible();
-  for (const value of ["3 de 5", "30", "300", "12.000"]) expect(screen.getByText(value)).toBeVisible();
+  for (const value of ["3", "30", "300", "12.000"]) expect(screen.getByText(value)).toBeVisible();
   for (const name of [labels.mapaDeTemas, labels.similitud, labels.terminosClave]) {
     expect(screen.getByRole("heading", { name })).toBeVisible();
   }
@@ -136,7 +143,7 @@ test("P17b conserva el análisis anterior y permite reintentar el recálculo", (
   renderAnalysis();
   const error = screen.getByRole("alert");
   expect(error).toHaveTextContent(labels.errorRecalcular(date));
-  expect(screen.getByText("3 de 5")).toBeVisible();
+  expect(screen.getByText("3", { exact: true })).toBeVisible();
   fireEvent.click(within(error).getByRole("button", { name: textos.app.reintentar }));
   expect(recalculation.mutate).toHaveBeenCalledOnce();
 });

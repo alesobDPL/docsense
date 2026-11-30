@@ -23,6 +23,8 @@ export function useAnalytics(collection: string | null) {
     queryKey: ["analytics", collection],
     queryFn: collection === null ? skipToken : () => getAnalytics(collection),
     staleTime: Infinity,
+    retry: (failureCount, error) =>
+      failureCount < 1 && !(error instanceof ApiError && error.status > 0),
   });
 }
 
